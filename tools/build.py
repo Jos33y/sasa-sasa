@@ -77,13 +77,22 @@ def build():
     concat("css", DIST / "assets/css/site.css")
     concat("js", DIST / "assets/js/site.js")
 
-    built, indexable = set(), set()
+    built, indexable, outputs = set(), set(), {}
+    sheet_paths = {s["path"]: s["key"] for s in SHEETS}
     for f in sorted((SRC / "pages").glob("*.html")):
         raw = f.read_text(encoding="utf-8")
         m = HEADER.match(raw)
         if not m:
             raise SystemExit(f"{f.name}: missing header block")
         meta = dict(line.split(": ", 1) for line in m.group(1).splitlines())
+        # Guards: two pages writing the same file, or an old page at a sheet's address without its sheet key.
+        out = output_path(meta)
+        if out in outputs:
+            raise SystemExit(f"{f.name} and {outputs[out]} both write {out.relative_to(DIST).as_posix()}. Remove one.")
+        outputs[out] = f.name
+        if meta["path"] in sheet_paths and meta.get("sheet") != sheet_paths[meta["path"]]:
+            raise SystemExit(f"{f.name} is at {meta['path']} but has no 'sheet: {sheet_paths[meta['path']]}' line. "
+                             f"If it is a page from the first build, delete it (a copy is in legacy/pages/).")
         write(meta, raw[m.end():])
         built.add(meta["path"])
         if not meta.get("noindex"):

@@ -24,3 +24,4 @@ html.menu-open{overflow:hidden}
   .masthead__menu{display:block}
 }
 @media (max-width:640px){.masthead{padding-top:20px}.masthead__brand img{height:38px}}
+@media (min-width:1900px){.masthead__brand img{height:56px}.masthead__nav ul{gap:34px}}

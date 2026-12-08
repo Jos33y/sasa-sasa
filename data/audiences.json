@@ -1,0 +1,46 @@
+{
+  "title": "Which door is yours?",
+  "lead": "Tell us who you are and we will take it from there.",
+  "audiences": [
+    {
+      "key": "landlords",
+      "title": "Landlords",
+      "fact": "Guaranteed rent for 2 to 5 years, or full management at 10%.",
+      "detail": "No voids and no agency set-up fees. We look after the tenants, the rent and the repairs.",
+      "link": "/uk-services/",
+      "cta": "Landlord services",
+      "icon": "key",
+      "door": "var(--ink)"
+    },
+    {
+      "key": "tenants",
+      "title": "Tenants and students",
+      "fact": "Rooms and homes with bills included.",
+      "detail": "Furnished rooms near universities and transport, and family homes for working professionals.",
+      "link": "/find-a-home/",
+      "cta": "Find a home",
+      "icon": "bed",
+      "door": "var(--door-red)"
+    },
+    {
+      "key": "investors",
+      "title": "Investors",
+      "fact": "Rent to rent and HMO consultations, and deal sourcing.",
+      "detail": "Talk through a deal with us one to one, and learn alongside others in the Investors Hub.",
+      "link": "/investors/",
+      "cta": "Investor services",
+      "icon": "chart",
+      "door": "var(--door-blue)"
+    },
+    {
+      "key": "nigeria",
+      "title": "Owners in Nigeria",
+      "fact": "Lettings, sales and management in Lagos.",
+      "detail": "For owners at home or abroad, with regular updates and a UK contact you can call.",
+      "link": "/nigeria-services/",
+      "cta": "Lagos services",
+      "icon": "globe",
+      "door": "var(--leaf-text)"
+    }
+  ]
+}

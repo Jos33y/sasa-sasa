@@ -1,0 +1,76 @@
+/* Home, detail C: a year on guaranteed rent.
+   Wide screens: the drawing sticks on the left while the five steps scroll past on the right.
+   Phones: the drawing sticks at the top and the steps scroll underneath.
+   The step state lives in data-step on .story (src/js/16-story.js). Without JS the final state shows. */
+.story{margin-top:var(--section);padding:0 var(--gutter)}
+.story__body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(32px,5vw,56px)}
+.story__stage{position:sticky;top:calc(var(--frame-inset) + 24px);align-self:start;border-top:1px solid var(--rule)}
+.story__stage .ledger12{position:relative;width:min(320px,64%);margin:-56px 0 0 auto}
+
+.story__steps ol{list-style:none;padding:0}
+.story__step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 32px 28px;border-left:1.5px solid var(--rule);position:relative;color:var(--muted);transition:color .4s ease}
+.story__step::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule);transition:background .3s,border-color .3s}
+.story__step.is-current{color:var(--ink)}
+.story__step.is-current::before,.story__step.is-done::before{background:var(--leaf);border-color:var(--leaf)}
+.story:not([data-step]) .story__step{color:var(--ink)}
+.story__month{font:500 var(--text-sm) var(--font-draft);color:var(--leaf-text)}
+.story__title{font-size:var(--text-h3);letter-spacing:-.02em;margin-top:6px}
+.story__text{margin-top:10px;max-width:40ch}
+.story__actions{padding:24px 0 0 28px}
+
+/* Windows: lit by default; dark in step 2 (the empty room). */
+.s-win{fill:var(--light);transition:fill .6s ease}
+.story[data-step="2"] .s-win--2{fill:var(--glass-off)}
+
+/* Annotations: one per step. They switch with the step, not on a timer. */
+.story .s-note,.story .s-note *{animation:none}
+.story .s-note{opacity:0;transition:opacity .4s ease}
+.story .s-note .d-note__dot{transform:none}
+.story .s-note .d-note__leader{stroke-dashoffset:0}
+.story .s-note text{opacity:1}
+.story:not([data-step]) .s-note--5,
+.story[data-step="1"] .s-note--1,.story[data-step="2"] .s-note--2,.story[data-step="3"] .s-note--3,
+.story[data-step="4"] .s-note--4,.story[data-step="5"] .s-note--5{opacity:1}
+
+/* The twelve-month ledger. */
+.ledger12__grid{list-style:none;padding:0;margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ledger12__grid li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:1px solid var(--rule);border-radius:8px;font:500 13px var(--font-draft)}
+.ledger12__tick{height:14px;transition:opacity .3s ease}
+.ledger12__tick svg{width:14px;height:14px;fill:none;stroke:var(--leaf);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.story[data-step] .ledger12__grid li:not(.is-paid) .ledger12__tick{opacity:0}
+.ledger12__grid li.is-paid{border-color:var(--leaf);background:var(--mint)}
+
+@media (max-width:860px){
+  .story__body{grid-template-columns:1fr;gap:0}
+  .story__stage{top:0;z-index:2;background-color:var(--paper);padding:calc(var(--frame-inset) + 14px) 0 12px}
+  .story__stage .drawing{max-height:34svh;width:auto;margin:0 auto}
+  .story__stage .ledger12{width:auto;margin:8px 0 0;padding:10px 14px}
+  .ledger12 .glass__title,.ledger12 .glass__note{display:none}
+  .ledger12__grid{grid-template-columns:repeat(12,1fr);gap:3px;margin-top:0}
+  .ledger12__grid li{font-size:11px;padding:4px 0}
+  .story__step{min-height:52vh}
+  .story .s-note text{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.story__step,.s-win,.story .s-note,.ledger12__tick{transition:none}}
+
+/* Wide screens: the sticky stage (drawing plus ledger) must always fit the screen height. */
+@media (min-width:861px){
+  .story__stage .drawing{max-height:calc(100svh - 330px);width:auto;max-width:100%;margin:0 auto}
+}
+@media (min-width:861px) and (max-height:820px){
+  .story__stage .drawing{max-height:calc(100svh - 230px)}
+  .story__stage .ledger12{padding:12px 14px 10px;margin-top:-40px}
+  .ledger12__grid{grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+  .ledger12__grid li{padding:3px 0;font-size:12px}
+  .story__step{min-height:70vh}
+}
+
+/* Phones held sideways: drawing sticky on the left, steps on the right, everything inside the short screen. */
+@media (min-width:600px) and (max-height:500px){
+  .story__body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .story__stage{top:0;padding:calc(var(--frame-inset) + 10px) 0 8px}
+  .story__stage .drawing{max-height:calc(100svh - 110px);width:auto;max-width:100%;margin:0 auto}
+  .story__stage .ledger12{margin:6px 0 0;padding:6px 8px}
+  .ledger12__grid li{font-size:10px;padding:2px 0}
+  .story__step{min-height:85svh}
+}

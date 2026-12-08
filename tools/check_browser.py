@@ -1,7 +1,7 @@
 """Browser checks for every built page, at phone and desktop width.
 
   console   no JavaScript errors
-  overflow  no sideways scrolling
+  overflow  no sideways scrolling, on every screen in DEVICES
   axe       no serious or critical accessibility issues (needs `npm install` for axe-core)
   shots     full-page screenshots saved to shots/ for review
 
@@ -17,7 +17,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST, SHOTS = ROOT / "dist", ROOT / "shots"
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
-WIDTHS = {"phone": (390, 844), "desktop": (1366, 900)}
+# The screens the site must look right on. Sizes are CSS viewports with the browser bar taken off.
+DEVICES = {
+    "samsung-a": {"viewport": (360, 740), "mobile": True, "scale": 3},
+    "iphone-xr": {"viewport": (414, 715), "mobile": True, "scale": 2},
+    "iphone-13-pro-max": {"viewport": (428, 746), "mobile": True, "scale": 3},
+    "tablet-portrait": {"viewport": (800, 1180), "mobile": True, "scale": 2},
+    "ipad-portrait": {"viewport": (820, 1100), "mobile": True, "scale": 2},
+    "ipad-landscape": {"viewport": (1180, 740), "mobile": True, "scale": 2},
+    "laptop-13": {"viewport": (1280, 650), "mobile": False, "scale": 1.5},
+    "laptop-13-zoom": {"viewport": (1536, 664), "mobile": False, "scale": 1.25},
+    "macbook-13": {"viewport": (1440, 790), "mobile": False, "scale": 2},
+    "monitor-27": {"viewport": (2560, 1300), "mobile": False, "scale": 1},
+    # Common sizes in between, so nothing breaks on screens we did not name.
+    "iphone-se": {"viewport": (375, 553), "mobile": True, "scale": 2},
+    "iphone-15": {"viewport": (393, 659), "mobile": True, "scale": 3},
+    "android-large": {"viewport": (412, 780), "mobile": True, "scale": 2.6},
+    "phone-landscape": {"viewport": (844, 340), "mobile": True, "scale": 3},
+    "ipad-mini": {"viewport": (768, 954), "mobile": True, "scale": 2},
+    "ipad-pro-portrait": {"viewport": (1024, 1290), "mobile": True, "scale": 2},
+    "ipad-pro-landscape": {"viewport": (1366, 950), "mobile": True, "scale": 2},
+    "laptop-hd": {"viewport": (1366, 650), "mobile": False, "scale": 1},
+    "laptop-hd-plus": {"viewport": (1600, 780), "mobile": False, "scale": 1},
+    "desktop-fhd": {"viewport": (1920, 960), "mobile": False, "scale": 1},
+    "ultrawide": {"viewport": (3440, 1300), "mobile": False, "scale": 1},
+}
 SETTLE_MS = 8000  # let the drawings finish before the screenshot
 
 
@@ -48,14 +72,16 @@ def main():
     problems = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for name, (w, h) in WIDTHS.items():
+        for name, dev in DEVICES.items():
+            w, h = dev["viewport"]
             for path in pages():
-                page = browser.new_page(viewport={"width": w, "height": h})
+                page = browser.new_page(viewport={"width": w, "height": h}, is_mobile=dev["mobile"],
+                                        has_touch=dev["mobile"], device_scale_factor=dev["scale"])
                 errors = []
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(base + path)
-                page.wait_for_timeout(SETTLE_MS if path == "/" else 1500)
+                page.wait_for_timeout(1500)
                 tag = f"{name} {path}"
                 problems += [f"{tag}: console error: {e}" for e in errors]
                 if page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"):

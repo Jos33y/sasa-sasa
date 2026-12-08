@@ -1,0 +1,25 @@
+/* Drawing callouts and labels, shared by every sheet.
+   .callout       the detail bubble: detail letter over the sheet number
+   .section-head  a section heading with its callout
+   .detail-label  the label under a detail drawing: bubble, title, text, tags */
+.callout{display:inline-grid;grid-template-rows:1fr 1fr;width:58px;height:58px;flex:none;border:1.5px solid var(--ink);border-radius:50%;overflow:hidden;font:500 16px/1 var(--font-draft);text-align:center}
+.callout b{display:grid;place-items:center;font-weight:500;border-bottom:1.5px solid var(--ink)}
+.callout i{display:grid;place-items:center;font-style:normal;color:var(--leaf-text)}
+.callout--sm{width:44px;height:44px;font-size:14px}
+
+.section-head{display:flex;gap:22px;align-items:flex-start}
+.section-head__title{font-size:var(--text-h2);letter-spacing:-.03em;max-width:16ch}
+.section-head__lead{font-size:var(--text-lead);max-width:44ch;margin-top:14px}
+
+.detail-label{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px 22px;align-items:center;padding-top:14px}
+.detail-label__title h3{font-size:var(--text-h3);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.detail-label__title span{display:block;margin-top:6px;font:400 14px var(--font-draft);color:var(--leaf-text)}
+.detail-label__text{font-size:var(--text-sm);max-width:44ch}
+.detail-label__tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;justify-content:flex-end}
+.detail-label__tags li{font:500 13px var(--font-draft);border:1px solid var(--rule);border-radius:var(--radius-pill);padding:3px 10px;white-space:nowrap}
+@media (max-width:980px){
+  .detail-label{grid-template-columns:auto 1fr}
+  .detail-label__text,.detail-label__tags{grid-column:1 / -1}
+  .detail-label__tags{justify-content:flex-start}
+}
+@media (max-width:640px){.callout{width:48px;height:48px;font-size:14px}.section-head{gap:16px}}

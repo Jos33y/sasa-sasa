@@ -47,11 +47,12 @@ class Drawing:
         self.layers["glass"].append(f'<path class="{cls}" d="{d}" style="--l:{light_delay:.2f}s"/>')
 
     # ---- drafting conventions -------------------------------------------
-    def note(self, px, py, lx, ly, text, delay, anchor="start"):
-        """Annotation: a dot on the drawing, a leader line, and a label."""
+    def note(self, px, py, lx, ly, text, delay, anchor="start", cls=""):
+        """Annotation: a dot on the drawing, a leader line, and a label. cls adds classes for state-driven notes."""
         tx = lx + (8 if anchor == "start" else -8)
+        klass = f"d-note {cls}".strip()
         self.layers["over"].append(
-            f'<g class="d-note" style="--d:{delay:.2f}s">'
+            f'<g class="{klass}" style="--d:{delay:.2f}s">'
             f'<circle cx="{_n(px)}" cy="{_n(py)}" r="4.5" class="d-note__dot"/>'
             f'<path class="d-note__leader" pathLength="1" d="M{_n(px)} {_n(py)}L{_n(lx)} {_n(ly)}"/>'
             f'<text x="{_n(tx)}" y="{_n(ly + 6)}" text-anchor="{anchor}">{escape(text)}</text></g>')
@@ -79,16 +80,22 @@ class Drawing:
         self.layers[layer].append(svg)
 
     # ---- output ----------------------------------------------------------
-    def svg(self, extra_class=""):
-        tid = f"dt-{self.name}"
+    def svg(self, extra_class="", decorative=False):
+        """decorative=True hides the drawing from assistive tech when nearby text already says it all."""
         body = "".join(self.layers["wash"]) + "".join(self.layers["glass"]) + "".join(self.layers["ink"])
         cls = f"drawing drawing--{self.name} {extra_class}".strip()
-        return (f'<svg class="{cls}" viewBox="0 0 {self.width} {self.height}" '
-                f'role="img" aria-labelledby="{tid}"><title id="{tid}">{escape(self.title)}</title>'
+        if decorative:
+            label = 'aria-hidden="true" focusable="false"'
+        else:
+            tid = f"dt-{self.name}"
+            label = f'role="img" aria-labelledby="{tid}"><title id="{tid}">{escape(self.title)}</title'
+        return (f'<svg class="{cls}" viewBox="0 0 {self.width} {self.height}" {label}>'
                 f'<g class="d-lines">{body}</g>{"".join(self.layers["over"])}</svg>')
 
 
-def build(name):
-    """Returns the SVG for a named drawing module, e.g. build('terrace')."""
+def build(spec):
+    """Returns the SVG for a drawing module: 'terrace', or 'bridges:clifton' to pass an argument to draw()."""
     from importlib import import_module
-    return import_module(f"sasa.drawing.{name}").draw()
+    name, _, arg = spec.partition(":")
+    mod = import_module(f"sasa.drawing.{name}")
+    return mod.draw(arg) if arg else mod.draw()

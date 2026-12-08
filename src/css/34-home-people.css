@@ -1,0 +1,32 @@
+/* Home, detail E: the founder and what clients say. Plain and personal: a real portrait, real names. */
+.people{margin-top:var(--section);padding:0 var(--gutter)}
+.people__founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.people__portrait{margin:0;border:1.5px solid var(--ink);padding:10px;max-width:460px;background:var(--paper)}
+.people__portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.people__portrait figcaption{font:400 14px var(--font-draft);color:var(--leaf-text);padding-top:8px}
+.people__name{font-size:var(--text-h2);letter-spacing:-.03em;line-height:1}
+.people__creds{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:14px}
+.people__creds li{font:500 14px var(--font-draft);border:1px solid var(--rule);border-radius:var(--radius-pill);padding:3px 11px}
+.people__bio{margin-top:20px;display:grid;gap:14px;max-width:52ch}
+.people__bio p:first-child{font-size:var(--text-lead)}
+.people__about .actions{margin-top:26px}
+
+.people__subtitle{font-size:var(--text-h3);letter-spacing:-.02em;margin-top:clamp(56px,7vw,96px)}
+.people__quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:20px}
+.quote{margin:0;border-top:1.5px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.quote blockquote{margin:0;position:relative;padding-top:30px}
+.quote blockquote::before{content:"\201C";position:absolute;top:-12px;left:-2px;font:800 64px/1 var(--font-head);color:var(--leaf)}
+.quote blockquote p{font-size:var(--text-base);line-height:1.6}
+.quote figcaption{margin-top:auto}
+.quote figcaption strong{display:block;font:600 16px var(--font-head)}
+.quote figcaption span{font:400 14px var(--font-draft);color:var(--leaf-text)}
+
+@media (max-width:860px){
+  .people__founder{grid-template-columns:1fr}
+  .people__portrait{max-width:300px}
+  .people__quotes{grid-template-columns:1fr;gap:28px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .people__founder{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .people__portrait{max-width:240px}
+}

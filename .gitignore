@@ -4,3 +4,8 @@ node_modules/
 __pycache__/
 SASA-confirmations.md
 DEPLOY.md
+*.backup-s*
+payload/
+cleanup-s*.ps1
+sasa-s*.zip
+.idea/

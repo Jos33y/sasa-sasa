@@ -12,3 +12,4 @@
 /* Appears once the visitor scrolls past the top, where the masthead already offers WhatsApp. */
 .wa{transition:opacity .3s,transform .3s var(--ease-out),visibility .3s}
 .js .wa:not(.is-shown){opacity:0;visibility:hidden;transform:translateY(12px)}
+@media (max-height:500px){.wa__toggle{width:46px;height:46px}.wa__toggle svg{width:22px;height:22px}}

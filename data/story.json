@@ -1,0 +1,12 @@
+{
+  "title": "A year on guaranteed rent.",
+  "lead": "What happens to your home, and your money, over twelve months with us.",
+  "cta": { "text": "Ask about guaranteed rent", "wa": "Hello SASA Properties, I am a landlord and I would like to ask about guaranteed rent for my property." },
+  "steps": [
+    { "month": 1,  "title": "We lease your home.", "text": "We agree a lease with you for 2 to 5 years and pay your rent on the same day every month. There are no agency set-up fees." },
+    { "month": 3,  "title": "A room falls empty.", "text": "A tenant moves on and the room sits empty for a few weeks. Your rent still arrives in full. Empty rooms are our risk, not yours." },
+    { "month": 5,  "title": "A tap starts leaking.", "text": "Day to day repairs and maintenance are on us, at no cost to you. The roof, windows, boiler and structure stay with you as the owner." },
+    { "month": 8,  "title": "Inspection day.", "text": "We inspect your home on a regular schedule, so small problems are caught early and you always know how it is being kept." },
+    { "month": 12, "title": "Twelve months, twelve payments.", "text": "Every month paid, no fees taken and no tenant calls for you to answer. That is guaranteed rent." }
+  ]
+}

@@ -25,6 +25,8 @@
   --door-blue:#1F4E79;
   --drawing-slate:#8FA3A0;
   --drawing-brick:#C9A38A;
+  --water:#D3E6EE;
+  --stone:#E8DFCC;
 
   /* type */
   --font-head:"Jakarta","Inter",system-ui,sans-serif;
@@ -54,3 +56,18 @@
   --dur-draw:1.15s;
 }
 @media (max-width:640px){:root{--frame-inset:8px}}
+
+/* Large monitors (27 inch and up): a wider sheet and larger type, so the page fills the screen
+   instead of sitting small in the middle. */
+@media (min-width:1900px){
+  :root{
+    --max:1760px;
+    --gutter:56px;
+    --text-sm:16px;
+    --text-base:19px;
+    --text-lead:22px;
+    --text-h1:clamp(46px,5.6vw,150px);
+    --text-h2:clamp(32px,3.4vw,76px);
+    --text-h3:clamp(22px,1.5vw,34px);
+  }
+}

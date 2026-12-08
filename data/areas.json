@@ -1,0 +1,65 @@
+{
+  "intro": {
+    "title": "Where we work.",
+    "lead": "South Wales, Bristol and Lagos. Wherever your property is, you deal with the same team and get the same standard of care."
+  },
+  "areas": [
+    {
+      "key": "pontypridd",
+      "name": "Treforest and Pontypridd",
+      "bridge": "The Old Bridge, Pontypridd",
+      "line": "Furnished rooms near the university and the station, with every bill included.",
+      "towns": [
+        "Treforest",
+        "Pontypridd",
+        "Rhondda Cynon Taf"
+      ],
+      "from": "Cardiff",
+      "distance": "about 12 miles",
+      "ask": "Treforest or Pontypridd"
+    },
+    {
+      "key": "newport",
+      "name": "Newport",
+      "bridge": "The Transporter Bridge, Newport",
+      "line": "Family homes and shared houses for working professionals, on guaranteed rent or full management.",
+      "towns": [
+        "Newport",
+        "NP19",
+        "NP20"
+      ],
+      "from": "Cardiff",
+      "distance": "about 12 miles",
+      "ask": "Newport"
+    },
+    {
+      "key": "clifton",
+      "name": "Bristol",
+      "bridge": "Clifton Suspension Bridge, Bristol",
+      "line": "Homes and rooms across the city for professionals and students, managed from letting to inspection.",
+      "towns": [
+        "Fishponds",
+        "Patchway",
+        "Bristol"
+      ],
+      "from": "Cardiff",
+      "distance": "about 45 miles",
+      "ask": "Bristol"
+    },
+    {
+      "key": "lekki",
+      "name": "Lagos",
+      "bridge": "Lekki-Ikoyi Link Bridge, Lagos",
+      "line": "Lettings, sales and management for owners at home or abroad, with a UK contact you can call.",
+      "towns": [
+        "Lekki",
+        "Sangotedo",
+        "Yaba",
+        "Gbagada"
+      ],
+      "from": "Cardiff",
+      "distance": "about 3,100 miles",
+      "ask": "Lagos"
+    }
+  ]
+}

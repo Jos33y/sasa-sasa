@@ -1,0 +1,22 @@
+SASA site patch: Home, detail E (meet the founder, what clients say)
+Extract into the sasa-site folder and replace existing files.
+
+Home order is now: A hero, B which door is yours, C a year on guaranteed rent, D where we work,
+E meet the founder.
+
+Added
+  data/people.json                 founder bio, qualifications, links, and the three testimonials
+  src/css/34-home-people.css       founder layout and testimonial quotes
+
+Changed
+  tools/sasa/components.py         founder_section()
+  tools/sasa/render.py             {{founder_section:E}}
+  src/pages/01-home.html           adds {{founder_section:E}}
+  SASA-confirmations.md            testimonials and the Instagram email marked resolved (33 points left)
+
+Removed
+  nothing
+
+Then run:
+  python tools\build.py
+  python -m http.server 8000 --directory dist
