@@ -1,0 +1,25 @@
+{
+  "_how": "Studio-managed. Add a listing when Baba sends one on WhatsApp, remove it when he says it is let. Fields: area, type, rent, included, team (uk or ng), post (the Instagram post link).",
+  "title": "Listings.",
+  "lead": "Rooms and homes to let in the UK, and property in Lagos. Each listing links to its Instagram post, with the photos and video.",
+  "empty": "New listings go up on Instagram first. Follow the account for your country to see them as they come in.",
+  "feeds": [
+    {
+      "site": "instagram",
+      "label": "UK listings",
+      "handle": "@sasapropertiesuk",
+      "where": "Cardiff, South Wales and Bristol"
+    },
+    {
+      "site": "instagram_nigeria",
+      "label": "Lagos listings",
+      "handle": "@sasapropertiesnigeria",
+      "where": "Lekki, Sangotedo, Yaba and Gbagada"
+    }
+  ],
+  "ask": {
+    "text": "Tell us what you are looking for",
+    "wa": "Hello SASA Properties, I am looking for a property. Here is what I need:"
+  },
+  "listings": []
+}

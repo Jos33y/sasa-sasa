@@ -72,6 +72,38 @@ def guides(letter="F"):
             f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p></section>')
 
 
+def listings(letter="G"):
+    """Home: listings. A schedule of current listings from data/listings.json, each linking to its Instagram post,
+    then the two Instagram accounts where new listings go up first. With no listings, the accounts lead."""
+    import json
+    from .config import DATA, wa_url
+    from .icons import icon
+    data = json.loads((DATA / "listings.json").read_text(encoding="utf-8"))
+    rows = "".join(
+        f'<tr><th scope="row" data-label="Area">{escape(l["area"])}</th><td data-label="Type">{escape(l["type"])}</td>'
+        f'<td data-label="Rent">{escape(l["rent"])}</td><td data-label="Included">{escape(l["included"])}</td>'
+        f'<td><a href="{escape(l["post"])}" target="_blank" rel="noopener">Photos and video'
+        f'<span class="visually-hidden">, {escape(l["type"])} in {escape(l["area"])} (opens Instagram)</span></a></td></tr>'
+        for l in data["listings"])
+    table = (f'<table class="schedule"><caption class="visually-hidden">Current listings</caption><thead><tr>'
+             f'<th scope="col">Area</th><th scope="col">Type</th><th scope="col">Rent</th><th scope="col">Included</th>'
+             f'<th scope="col"><span class="visually-hidden">Post</span></th></tr></thead><tbody>{rows}</tbody></table>'
+             if rows else f'<p class="listings__empty">{escape(data["empty"])}</p>')
+    feeds = "".join(
+        f'<li><a class="feed" href="{SITE["social"][f["site"]]}" target="_blank" rel="noopener">'
+        f'<span class="feed__icon">{icon("instagram")}</span>'
+        f'<span class="feed__text"><span class="feed__label">{escape(f["label"])}</span>'
+        f'<span class="feed__where">{escape(f["where"])}</span></span>'
+        f'<span class="feed__handle">{escape(f["handle"])}</span></a></li>'
+        for f in data["feeds"])
+    ask = data["ask"]
+    return (f'<section class="listings" aria-labelledby="listings-title">'
+            f'{section_head(letter, data["title"], data["lead"], heading_id="listings-title")}'
+            f'<div class="listings__body">{table}<ul class="listings__feeds">{feeds}</ul>'
+            f'<p class="listings__ask"><a class="btn btn--line" href="{wa_url("uk", ask["wa"])}" data-wa="uk">'
+            f'{icon("whatsapp")}{escape(ask["text"])}</a></p></div></section>')
+
+
 def audiences(letter="B"):
     """Home: one door per visitor. The whole card is the link; hovering or focusing it opens the door."""
     import json
