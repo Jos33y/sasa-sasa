@@ -1,0 +1,26 @@
+/* Home, detail H: talk to us. The one dark panel on the page, so the way to get in touch is unmissable.
+   Each team: who it covers, the number (tap to call), WhatsApp and Call. Then consultation, email, office. */
+.talk{margin-top:var(--section);padding:0 var(--gutter)}
+.talk__panel{background:var(--ink);color:var(--white);padding:clamp(28px,5vw,72px)}
+.talk__panel :focus-visible{outline-color:var(--leaf-light)}
+.talk .callout{border-color:var(--white)}
+.talk .callout b{border-color:var(--white)}
+.talk .callout i{color:var(--leaf-light)}
+.talk .section-head__lead{color:rgba(255,255,255,.86)}
+
+.talk__teams{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.team{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:20px;border-top:1.5px solid rgba(255,255,255,.4)}
+.team__label{font-size:var(--text-h3);letter-spacing:-.02em}
+.team__where{font-size:var(--text-sm);color:rgba(255,255,255,.8)}
+.team__number{font:800 clamp(26px,3.2vw,46px)/1.1 var(--font-head);letter-spacing:-.02em;color:var(--white);text-decoration:none;margin:6px 0 12px;white-space:nowrap}
+.team__number:hover{color:var(--leaf-light)}
+
+.talk__more{list-style:none;padding:0;margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:1px solid rgba(255,255,255,.22);
+  display:flex;flex-wrap:wrap;gap:12px 36px;font-size:var(--text-sm)}
+.talk__more li{display:inline-flex;align-items:center;gap:10px}
+.talk__more svg{width:18px;height:18px;flex:none;color:var(--leaf-light)}
+.talk__more a{display:inline-flex;align-items:center;gap:10px;color:var(--white);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:5px}
+.talk__more a:hover{text-decoration-color:var(--leaf-light)}
+
+@media (max-width:760px){.talk__teams{grid-template-columns:1fr}}
+@media (max-width:640px){.talk{padding:0 calc(var(--gutter) * .5)}.talk__more{flex-direction:column}}

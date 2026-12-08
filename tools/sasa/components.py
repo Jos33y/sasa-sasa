@@ -104,6 +104,32 @@ def listings(letter="G"):
             f'{icon("whatsapp")}{escape(ask["text"])}</a></p></div></section>')
 
 
+def talk(letter="H"):
+    """Home: talk to us. The closing call to action: one panel per team with the number, WhatsApp and call,
+    then the consultation link, email and office address."""
+    import json
+    from .config import DATA, wa_url
+    from .icons import icon
+    data = json.loads((DATA / "contact.json").read_text(encoding="utf-8"))
+    ph, a = SITE["phones"], SITE["address"]
+    teams = "".join(
+        f'<li class="team"><h3 class="team__label">{escape(t["label"])}</h3>'
+        f'<p class="team__where">{escape(t["where"])}</p>'
+        f'<a class="team__number" href="tel:{ph[t["key"]]["tel"]}">{escape(ph[t["key"]]["display"])}</a>'
+        f'<div class="actions"><a class="btn btn--paper" href="{wa_url(t["key"])}" data-wa="{t["key"]}">{icon("whatsapp")}WhatsApp</a>'
+        f'<a class="btn btn--outline-light" href="tel:{ph[t["key"]]["tel"]}">{icon("phone")}Call</a></div></li>'
+        for t in data["teams"])
+    return (f'<section class="talk" aria-labelledby="talk-title" data-hide-wa><div class="talk__panel">'
+            f'{section_head(letter, data["title"], data["lead"], heading_id="talk-title")}'
+            f'<ul class="talk__teams">{teams}</ul>'
+            f'<ul class="talk__more">'
+            f'<li><a href="{SITE["social"]["calendly"]}" target="_blank" rel="noopener">{icon("calendar")}{escape(data["consult"])}</a></li>'
+            f'<li><a href="mailto:{SITE["email"]}">{icon("mail")}{escape(SITE["email"])}</a></li>'
+            f'<li>{icon("pin")}<span><span class="visually-hidden">{escape(data["office"])}: </span>'
+            f'{escape(a["street"])}, {escape(a["locality"])} {escape(a["postcode"])}</span></li></ul>'
+            f'</div></section>')
+
+
 def audiences(letter="B"):
     """Home: one door per visitor. The whole card is the link; hovering or focusing it opens the door."""
     import json

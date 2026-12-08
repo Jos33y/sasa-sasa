@@ -152,8 +152,9 @@ def footer():
   </div>
   <div class="colophon__base">
     <table class="colophon__block">
-      <tr><td><small>Client</small><b>{SITE['legal_name']}, trading as {SITE['name']}</b></td>
+      <tr><td><small>Company</small><b>{SITE['legal_name']}, trading as {SITE['name']}</b></td>
       <td><small>Registered in England and Wales</small><b>Company {SITE['company_number']}</b></td>
+      <td><small>Registered office</small><b>{SITE['registered_office']}</b></td>
       <td><small>Registered in Nigeria</small><b>RC {SITE['nigeria_rc']}</b></td></tr>
     </table>
     {_scale_bar()}

@@ -21,10 +21,22 @@
   document.querySelectorAll('[data-open-wa]').forEach(function (el) {
     el.addEventListener('click', function (e) { e.preventDefault(); set(true); });
   });
+  // Hidden while a section marked [data-hide-wa] is on screen: it already offers WhatsApp, and the button would sit on it.
+  var covering = [];
   function reveal() {
     var past = window.scrollY > window.innerHeight * 0.6;
     var short = document.documentElement.scrollHeight <= window.innerHeight * 1.4;
-    wa.classList.toggle('is-shown', past || short || !panel.hidden);
+    wa.classList.toggle('is-shown', ((past || short) && !covering.length) || !panel.hidden);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        covering = covering.filter(function (el) { return el !== e.target; });
+        if (e.isIntersecting) covering.push(e.target);
+      });
+      reveal();
+    }, { rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('[data-hide-wa]').forEach(function (el) { io.observe(el); });
   }
   window.addEventListener('scroll', reveal, { passive: true });
   reveal();

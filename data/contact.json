@@ -1,0 +1,18 @@
+{
+  "title": "Talk to us.",
+  "lead": "Message or call the team for your country, or book a consultation.",
+  "teams": [
+    {
+      "key": "uk",
+      "label": "UK team",
+      "where": "For property in the UK"
+    },
+    {
+      "key": "ng",
+      "label": "Lagos team",
+      "where": "For property in Nigeria"
+    }
+  ],
+  "consult": "Book a consultation",
+  "office": "Office"
+}

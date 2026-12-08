@@ -4,4 +4,9 @@
 .btn--solid:hover{background:var(--ink-deep);border-color:var(--ink-deep)}
 .btn--line{background:transparent;color:var(--ink)}
 .btn--line:hover{background:var(--ink);color:var(--white)}
+/* On dark panels */
+.btn--paper{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn--paper:hover{background:var(--leaf-light);border-color:var(--leaf-light)}
+.btn--outline-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+.btn--outline-light:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}

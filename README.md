@@ -42,4 +42,4 @@ public/    Fonts, images and icons
 
 Designed and built by **The Brick Dev Studios**.
 
-© B&O Sasa Global Limited, trading as SASA Properties. All rights reserved.
+© SASA Property Group Ltd, trading as SASA Properties. All rights reserved.
