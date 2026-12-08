@@ -1,0 +1,13 @@
+/* The fixed drawing border with grid references. Stays still on every page. */
+.frame{position:fixed;inset:var(--frame-inset);border:1.5px solid var(--ink);pointer-events:none;z-index:40;view-transition-name:frame}
+.frame::before{content:"";position:absolute;inset:8px;border:1px solid var(--rule)}
+.frame__ref{position:absolute;display:flex;justify-content:space-around;font:500 12px/1 var(--font-draft);color:var(--muted)}
+.frame__ref span{background:var(--paper);padding:0 4px}
+.frame__ref--top,.frame__ref--bottom{left:8px;right:8px;height:0}
+.frame__ref--top{top:-1px}
+.frame__ref--bottom{bottom:9px}
+.frame__ref--left,.frame__ref--right{top:8px;bottom:8px;width:0;flex-direction:column;align-items:center}
+.frame__ref--left{left:0}
+.frame__ref--right{right:0}
+.frame__ref--top span,.frame__ref--bottom span{transform:translateY(-50%)}
+@media (max-width:640px){.frame__ref--left,.frame__ref--right{display:none}.frame::before{inset:5px}}

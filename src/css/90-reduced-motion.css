@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .d-ink,.d-note__leader{stroke-dashoffset:0}
+  .d-wash,.d-fade,.d-note text,.ledger,.ledger__paid{opacity:1;transform:none}
+  .d-note__dot{transform:none}
+  .d-glass.glow{fill:var(--light)}
+  .d-board__face--a{display:none}
+  .d-board__face--b{transform:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}

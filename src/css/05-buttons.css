@@ -1,0 +1,7 @@
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 var(--text-sm) var(--font-head);text-decoration:none;padding:13px 20px;border-radius:var(--radius-pill);border:1.5px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--solid{background:var(--ink);color:var(--white)}
+.btn--solid:hover{background:var(--ink-deep);border-color:var(--ink-deep)}
+.btn--line{background:transparent;color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:var(--white)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}

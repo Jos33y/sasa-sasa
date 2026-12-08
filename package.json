@@ -1,0 +1,12 @@
+{
+  "name": "sasa-site",
+  "private": true,
+  "description": "Dev tools only. The site itself has no Node dependencies.",
+  "scripts": {
+    "build": "python tools/build.py",
+    "check": "python tools/check_browser.py"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}

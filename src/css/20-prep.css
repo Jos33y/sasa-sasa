@@ -1,0 +1,5 @@
+/* Placeholder for sheets not drawn yet. */
+.prep{padding:var(--section) var(--gutter) 40px;display:grid;gap:24px;justify-items:start}
+.prep__title{font-size:var(--text-h1);line-height:.95;letter-spacing:-.035em}
+.prep__lead{font-size:var(--text-lead);max-width:40ch}
+.prep .title-block{margin-top:40px}

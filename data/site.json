@@ -1,0 +1,45 @@
+{
+  "url": "https://bosasaglobal.com",
+  "name": "SASA Properties",
+  "legal_name": "B&O Sasa Global Limited",
+  "tagline": "Your Property, Our Priority.",
+  "company_number": "12775401",
+  "nigeria_rc": "1678908",
+  "founded": "2020-07-28",
+  "founder": {
+    "name": "Babatunde Agbosasa",
+    "credentials": "MSc Real Estate Management, MBA",
+    "photo": "/assets/img/photos/founder"
+  },
+  "address": {
+    "street": "169 City Road",
+    "locality": "Cardiff",
+    "postcode": "CF24 3JB",
+    "country": "GB"
+  },
+  "phones": {
+    "uk": { "display": "+44 7523 624880", "tel": "+447523624880", "wa": "447523624880" },
+    "ng": { "display": "+234 806 058 7514", "tel": "+2348060587514", "wa": "2348060587514" }
+  },
+  "email": "admin@bosasaglobal.com",
+  "wa_default_text": "Hello SASA Properties, I found you on your website and I would like to ask about your services.",
+  "social": {
+    "instagram": "https://www.instagram.com/sasapropertiesuk/",
+    "instagram_founder": "https://www.instagram.com/baba_sasaproperties25/",
+    "instagram_nigeria": "https://www.instagram.com/sasapropertiesnigeria/",
+    "telegram": "https://t.me/+0ZC2FDgvUFpiMGNk",
+    "calendly": "https://calendly.com/bosasagloballimited"
+  },
+  "memberships": ["Property Redress Scheme", "NRLA", "ICO registered", "Rent Smart Wales", "LASRERA", "AEAN"],
+  "areas_served": ["Cardiff", "Newport", "Bristol", "South Wales", "Lagos"],
+  "sheets": [
+    { "key": "home", "path": "/", "label": "Home", "drawing": "Street elevation, Cardiff", "type": "Elevation", "scale": "1:100" },
+    { "key": "landlords", "path": "/uk-services/", "label": "Landlords", "drawing": "Section through a let home", "type": "Section", "scale": "1:50" },
+    { "key": "rent", "path": "/find-a-home/", "label": "Find a home", "drawing": "Floor plan, shared house", "type": "Floor plan", "scale": "1:50" },
+    { "key": "investors", "path": "/investors/", "label": "Investors", "drawing": "Site plan and appraisal", "type": "Site plan", "scale": "1:500" },
+    { "key": "nigeria", "path": "/nigeria-services/", "label": "Nigeria", "drawing": "Location survey, Lagos", "type": "Survey", "scale": "1:2500" },
+    { "key": "learn", "path": "/learn/", "label": "Learn", "drawing": "Detail sheets", "type": "Details", "scale": "1:5" },
+    { "key": "about", "path": "/about/", "label": "About", "drawing": "As-built record", "type": "Record", "scale": "1:100" },
+    { "key": "faq", "path": "/faq/", "label": "FAQ", "drawing": "Schedule of questions", "type": "Schedule", "scale": "Not to scale" }
+  ]
+}

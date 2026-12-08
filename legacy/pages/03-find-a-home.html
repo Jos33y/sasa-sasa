@@ -1,0 +1,207 @@
+<!--
+path: /find-a-home/
+title: Rooms and Homes to Rent in Cardiff, Newport and Bristol | SASA Properties
+description: Rooms in shared houses and 1, 2 and 3 bedroom homes to rent in Cardiff, Newport, Bristol and South Wales. Student friendly, including international students. Request accommodation online.
+nav: rent
+js: /assets/js/apply.js
+-->
+<section class="page-hero">
+<div class="wrap">
+<div class="reveal">
+<p class="eyebrow">Find a home</p>
+<h1>Rooms and homes to rent in Cardiff, Newport and Bristol.</h1>
+<p class="lead">Tell us what you are looking for and we will come back to you with the rooms and properties we have available. Working professionals, couples, families and students all welcome.</p>
+<div class="btn-row" style="margin-top: 2rem">
+<a class="btn btn--primary" href="#apply">{{icon:clipboard}}Start your request</a>
+<a class="btn btn--ghost" href="https://www.instagram.com/sasapropertiesuk/" target="_blank" rel="noopener">{{icon:instagram}}See current listings</a>
+</div>
+</div>
+<div class="art reveal"><img src="/assets/img/terrace.svg" alt="Illustration of colourful terraced houses with a To Let board" width="760" height="360"></div>
+</div>
+</section>
+
+<section class="section section--white">
+<div class="wrap">
+<div class="services reveal-stagger">
+<article class="service"><span class="icon">{{icon:bed}}</span><h3>Rooms in shared houses</h3><p>Furnished rooms in well kept HMOs, often with all bills and council tax included.</p></article>
+<article class="service"><span class="icon">{{icon:home}}</span><h3>1, 2 and 3 bedroom homes</h3><p>Houses and flats for professionals, couples and families across South Wales and Bristol.</p></article>
+<article class="service"><span class="icon">{{icon:users}}</span><h3>Student accommodation</h3><p>Student friendly rooms near universities in Cardiff, Newport and Bristol, for UK and international students.</p></article>
+</div>
+</div>
+</section>
+
+<section class="section section--forest" id="students">
+<div class="wrap split">
+<div class="reveal">
+<p class="eyebrow">Studying in the UK?</p>
+<h2>Accommodation for international students.</h2>
+<p class="lead">Arriving in a new country is a lot to organise. We help students find safe, comfortable rooms in the Bristol, Cardiff and Newport areas, and we explain every step of renting in the UK.</p>
+<ul class="checks">
+<li>{{icon:check-circle}}<div><strong>Accessible</strong><span>Talk to us on WhatsApp before you even land.</span></div></li>
+<li>{{icon:check-circle}}<div><strong>Swift</strong><span>Clear answers and quick matches to what is available.</span></div></li>
+<li>{{icon:check-circle}}<div><strong>Reliable and professional</strong><span>A registered company, with every agreement in writing.</span></div></li>
+</ul>
+<div class="btn-row">
+<a class="btn btn--light" href="#apply">{{icon:clipboard}}Request a room</a>
+<a class="btn btn--outline-light" href="#" data-wa="uk" data-wa-text="Hello SASA Properties, I am a student and I am looking for accommodation.">{{icon:whatsapp}}Ask on WhatsApp</a>
+</div>
+</div>
+<div class="panel panel--glass reveal">
+<h3>What students usually need</h3>
+<ul class="doc-list">
+<li>{{icon:check}}Passport</li>
+<li>{{icon:check}}Visa, biometric residence permit or share code</li>
+<li>{{icon:check}}Confirmation of Acceptance for Studies (CAS)</li>
+<li>{{icon:check}}Proof of funds, such as a maintenance loan or bank statements</li>
+<li>{{icon:check}}A UK guarantor, if you have one</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="apply">
+<div class="wrap apply-grid">
+<aside class="apply-aside reveal">
+<p class="eyebrow">Accommodation request</p>
+<h2>Tell us what you need.</h2>
+<p class="lead">It takes about 5 minutes. We will come back to you with properties and rooms that match.</p>
+<div class="panel" style="margin-top: 2rem">
+<h3>Documents we will ask for</h3>
+<p class="muted small" style="margin-bottom: 1rem">You do not need to upload anything now. We will ask you to email these to admin@bosasaglobal.com.</p>
+<ul class="doc-list doc-list--dark">
+<li>{{icon:check}}Passport (everyone)</li>
+<li>{{icon:check}}Biometric permit, visa or share code (non-British applicants)</li>
+<li>{{icon:check}}Three months of bank statements and payslips</li>
+<li>{{icon:check}}CAS letter or employment letter</li>
+</ul>
+</div>
+</aside>
+
+<div class="apply-card reveal">
+<ol class="stepper" aria-label="Form progress">
+<li class="is-current" data-step-dot="1"><span>1</span><em>Your search</em></li>
+<li data-step-dot="2"><span>2</span><em>About you</em></li>
+<li data-step-dot="3"><span>3</span><em>References</em></li>
+<li data-step-dot="4"><span>4</span><em>Confirm</em></li>
+</ol>
+<div class="stepper-bar" aria-hidden="true"><span></span></div>
+
+<form id="apply-form" class="apply-form" novalidate data-endpoint="" data-email="admin@bosasaglobal.com" data-whatsapp="447523624880">
+
+<fieldset class="apply-step is-active" data-step="1">
+<legend tabindex="-1">Your search</legend>
+<div class="field"><label for="a-area">Which area are you looking to live in? <span class="req">*</span></label><input id="a-area" name="area" placeholder="For example Cathays, Cardiff or Newport city centre" required></div>
+<div class="field">
+<span class="label">What are you looking for? <span class="req">*</span></span>
+<div class="choices choices--cards" role="radiogroup">
+<label class="choice"><input type="radio" name="type" value="Room in a shared house" required><span>{{icon:bed}}Room in a shared house</span></label>
+<label class="choice"><input type="radio" name="type" value="1 bedroom home"><span>{{icon:home}}1 bedroom</span></label>
+<label class="choice"><input type="radio" name="type" value="2 bedroom home"><span>{{icon:home}}2 bedrooms</span></label>
+<label class="choice"><input type="radio" name="type" value="3 or more bedroom home"><span>{{icon:home}}3 or more</span></label>
+</div>
+</div>
+<div class="field-row">
+<div class="field"><label for="a-move">When are you looking to move? <span class="req">*</span></label>
+<select id="a-move" name="move" required>
+<option value="">Please choose</option>
+<option>As soon as possible</option>
+<option>Within 1 month</option>
+<option>In 1 to 3 months</option>
+<option>In more than 3 months</option>
+</select></div>
+<div class="field"><label for="a-budget">Monthly budget (£) <span class="req">*</span></label><input id="a-budget" name="budget" type="number" inputmode="numeric" min="100" step="10" placeholder="For example 550" required></div>
+</div>
+<div class="field">
+<span class="label">Could you pay 2 months' rent upfront if needed? <span class="req">*</span></span>
+<div class="choices" role="radiogroup">
+<label class="choice choice--pill"><input type="radio" name="upfront" value="Yes" required><span>Yes</span></label>
+<label class="choice choice--pill"><input type="radio" name="upfront" value="No"><span>No</span></label>
+<label class="choice choice--pill"><input type="radio" name="upfront" value="Maybe"><span>Maybe</span></label>
+</div>
+</div>
+</fieldset>
+
+<fieldset class="apply-step" data-step="2" hidden>
+<legend tabindex="-1">About you</legend>
+<div class="field"><label for="a-name">Full name <span class="req">*</span></label><input id="a-name" name="name" autocomplete="name" required></div>
+<div class="field-row">
+<div class="field"><label for="a-email">Email <span class="req">*</span></label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="a-phone">Phone or WhatsApp number <span class="req">*</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 or +234" required></div>
+</div>
+<div class="field">
+<span class="label">Work status <span class="req">*</span></span>
+<div class="choices" role="radiogroup">
+<label class="choice choice--pill"><input type="radio" name="work" value="Full time" required><span>Full time</span></label>
+<label class="choice choice--pill"><input type="radio" name="work" value="Part time"><span>Part time</span></label>
+<label class="choice choice--pill"><input type="radio" name="work" value="Student"><span>Student</span></label>
+<label class="choice choice--pill"><input type="radio" name="work" value="Unemployed"><span>Unemployed</span></label>
+</div>
+</div>
+<div class="field-row">
+<div class="field"><label for="a-job" data-label-default="Occupation or job title" data-label-student="Course of study">Occupation or job title <span class="req">*</span></label><input id="a-job" name="occupation" required></div>
+<div class="field"><label for="a-employer" data-label-default="Employer" data-label-student="University or college">Employer <span class="req">*</span></label><input id="a-employer" name="employer" required></div>
+</div>
+<div class="field">
+<span class="label">Gender <span class="optional">(optional)</span></span>
+<div class="choices" role="radiogroup">
+<label class="choice choice--pill"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+<label class="choice choice--pill"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+<label class="choice choice--pill"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+<label class="choice choice--pill"><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div>
+</div>
+</fieldset>
+
+<fieldset class="apply-step" data-step="3" hidden>
+<legend tabindex="-1">Household and references</legend>
+<div class="field"><label for="a-details">Who will be living with you? <span class="req">*</span></label><textarea id="a-details" name="household" rows="3" placeholder="For example just me, a couple, a family with two children, or one small dog" required></textarea></div>
+<div class="field"><label for="a-landlord">Current landlord's name and phone number <span class="req">*</span></label><input id="a-landlord" name="landlord" placeholder="Or write: first time renting in the UK" required></div>
+<div class="field"><label for="a-guarantor">Guarantor <span class="req">*</span></label><textarea id="a-guarantor" name="guarantor" rows="3" placeholder="Name, address, email, phone and their relationship to you. Write none if you do not have one." required></textarea></div>
+<div class="field"><label for="a-emergency">Emergency contact <span class="req">*</span></label><textarea id="a-emergency" name="emergency" rows="3" placeholder="Name, address, email, phone and their relationship to you" required></textarea></div>
+</fieldset>
+
+<fieldset class="apply-step" data-step="4" hidden>
+<legend tabindex="-1">Check and send</legend>
+<p class="muted small">Please check your details. Use Edit to change anything.</p>
+<div class="review" data-review></div>
+<label class="check"><input type="checkbox" name="documents" value="Yes" required><span>I understand I will need to email my documents (passport, visa or share code if non-British, 3 months of bank statements and payslips, and a CAS or employment letter) to admin@bosasaglobal.com.</span></label>
+<label class="check"><input type="checkbox" name="declaration" value="Yes" required><span><strong>Declaration.</strong> I declare that the information I have provided is accurate. I authorise SASA Properties to contact my references and the people named in this request, and to carry out the checks needed to assess my suitability as a tenant.</span></label>
+<p class="muted small">We use these details only to find you a home and to check your suitability as a tenant. See our <a href="/privacy/">privacy notice</a>.</p>
+</fieldset>
+
+<div class="apply-done" data-done hidden tabindex="-1">
+<div class="done-icon">{{icon:check}}</div>
+<h3>Your request is ready.</h3>
+<p class="muted" data-done-text>Thank you. We will be in touch with available rooms and properties.</p>
+<div class="btn-row" data-send-choices>
+<a class="btn btn--primary" href="#" data-send="email">{{icon:mail}}Send by email</a>
+<a class="btn btn--wa" href="#" data-send="whatsapp">{{icon:whatsapp}}Send on WhatsApp</a>
+</div>
+<p class="muted small" data-send-note>Your email or WhatsApp app opens with the request filled in. Press send there to submit it.</p>
+</div>
+
+<p class="form-error" role="alert" aria-live="assertive"></p>
+<div class="apply-nav">
+<button class="btn btn--ghost" type="button" data-back hidden>Back</button>
+<button class="btn btn--primary" type="submit" data-next>Continue{{icon:arrow}}</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section section--white">
+<div class="wrap">
+<div class="section-head reveal">
+<p class="eyebrow">Questions</p>
+<h2>Renting with us</h2>
+</div>
+<div class="faq reveal">
+<details><summary>Are bills included?</summary><p>For most rooms in our shared houses, yes, including council tax. For whole homes it depends on the property. Each listing says exactly what is included.</p></details>
+<details><summary>Do you accept international students?</summary><p>Yes. We regularly house international students. You will need your passport, visa or share code and your CAS letter.</p></details>
+<details><summary>Do I need a guarantor?</summary><p>A guarantor helps, especially for students and first time renters. If you do not have one, tell us in the form and we will explain your options.</p></details>
+<details><summary>Can I see the property first?</summary><p>Yes. We arrange viewings in person, and video walkthroughs if you are not yet in the UK.</p></details>
+<details><summary>Where can I see what is available now?</summary><p>We post new rooms and homes on <a href="https://www.instagram.com/sasapropertiesuk/" target="_blank" rel="noopener">Instagram</a> as soon as they are ready.</p></details>
+</div>
+</div>
+</section>

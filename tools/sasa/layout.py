@@ -1,0 +1,183 @@
+"""The shared exterior: head, sheet frame, navigation, title block, footer and
+WhatsApp panel. Every page is wrapped in exactly this markup."""
+import json
+from html import escape
+
+from .config import SITE, SHEETS, SHEET_BY_KEY, VERSION, sheet_number, wa_url
+from .icons import icon
+
+NAV_KEYS = ["landlords", "rent", "investors", "nigeria", "learn", "about"]
+GRID_COLS, GRID_ROWS = "ABCDEF", "1234"
+
+
+def _schema(meta):
+    if meta["path"] != "/":
+        return ""
+    a = SITE["address"]
+    data = {
+        "@context": "https://schema.org", "@type": "RealEstateAgent",
+        "name": SITE["name"], "legalName": SITE["legal_name"], "slogan": SITE["tagline"],
+        "url": SITE["url"] + "/", "logo": SITE["url"] + "/assets/img/sasa-horizontal-colour.svg",
+        "image": SITE["url"] + "/assets/img/og-image.png",
+        "telephone": SITE["phones"]["uk"]["tel"], "email": SITE["email"], "foundingDate": SITE["founded"],
+        "address": {"@type": "PostalAddress", "streetAddress": a["street"], "addressLocality": a["locality"],
+                    "postalCode": a["postcode"], "addressCountry": a["country"]},
+        "areaServed": SITE["areas_served"],
+        "founder": {"@type": "Person", "name": SITE["founder"]["name"]},
+        "sameAs": [SITE["social"]["instagram"], SITE["social"]["instagram_founder"], SITE["social"]["instagram_nigeria"]],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, separators=(",", ":"))}</script>'
+
+
+def head(meta):
+    url = SITE["url"] + meta["path"]
+    title, desc = escape(meta["title"]), escape(meta["description"])
+    robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
+    return f"""<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+{robots}
+<meta name="theme-color" content="#F6F5F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE['url']}/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
+<script>document.documentElement.className='js';</script>
+{_schema(meta)}
+</head>
+<body data-sheet="{meta.get('sheet', '')}">"""
+
+
+def frame():
+    """The fixed drawing border with grid references. It never moves."""
+    cols = "".join(f"<span>{c}</span>" for c in GRID_COLS)
+    rows = "".join(f"<span>{r}</span>" for r in GRID_ROWS)
+    return (f'<div class="frame" aria-hidden="true">'
+            f'<div class="frame__ref frame__ref--top">{cols}</div><div class="frame__ref frame__ref--bottom">{cols}</div>'
+            f'<div class="frame__ref frame__ref--left">{rows}</div><div class="frame__ref frame__ref--right">{rows}</div>'
+            f'</div>')
+
+
+def _register(active):
+    """Mobile menu: the drawing register, every sheet listed by number."""
+    items = []
+    for i, s in enumerate(SHEETS, 1):
+        cur = ' aria-current="page"' if s["key"] == active else ""
+        items.append(f'<li><a href="{s["path"]}"{cur}><span class="register__no">{i:02d}</span>'
+                     f'<span class="register__label">{s["label"]}</span>'
+                     f'<span class="register__type">{s["type"]}</span></a></li>')
+    return "".join(items)
+
+
+def header(active):
+    cur = ' aria-current="page"'
+    links = "".join(
+        f'<li><a href="{SHEET_BY_KEY[k]["path"]}"{cur if k == active else ""}>{SHEET_BY_KEY[k]["label"]}</a></li>'
+        for k in NAV_KEYS)
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="masthead__brand" href="/" aria-label="{SITE['name']} home"><img src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="118" height="48"></a>
+  <nav class="masthead__nav" aria-label="Main"><ul>{links}</ul></nav>
+  <a class="btn btn--solid masthead__cta" href="{wa_url('uk')}" data-wa="uk">{icon('whatsapp')}WhatsApp us</a>
+  <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="register">Menu</button>
+</header>
+<div class="register" id="register" hidden>
+  <p class="register__title">Drawing register</p>
+  <ol class="register__list">{_register(active)}</ol>
+  <a class="btn btn--solid" href="{wa_url('uk')}" data-wa="uk">{icon('whatsapp')}Message us on WhatsApp</a>
+</div>"""
+
+
+def title_block(key, status="", issued="December 2026", replay=False):
+    """The drawing title block. Shared by every sheet; morphs between pages."""
+    s = SHEET_BY_KEY[key]
+    no, total = sheet_number(key)
+    last = ('<td><button class="title-block__replay" type="button" data-replay>Replay drawing</button></td>'
+            if replay else f'<td><small>Type</small><b>{s["type"]}</b></td>')
+    return f"""<table class="title-block" aria-label="Drawing details">
+<tr><td colspan="2"><small>Project</small><b>{SITE['name']}</b></td><td><small>Sheet</small><b><span data-sheet-no="{no}">{no}</span> of {total}</b></td></tr>
+<tr><td><small>Drawing</small><b>{s['drawing']}</b></td><td class="title-block__opt"><small>Scale</small><b>{s['scale']}</b></td><td><small>Status</small><b>{status or 'Issued'}</b></td></tr>
+<tr><td colspan="2"><small>Issued</small><b>{issued}</b></td>{last}</tr>
+</table>"""
+
+
+def _scale_bar():
+    ticks = "".join(f'<span style="--i:{i}"></span>' for i in range(5))
+    return f'<div class="scale-bar" aria-hidden="true"><div class="scale-bar__bar">{ticks}</div><div class="scale-bar__labels"><span>0</span><span>5m</span><span>10m</span></div></div>'
+
+
+def footer():
+    a, ph = SITE["address"], SITE["phones"]
+    members = "".join(f"<li>{escape(m)}</li>" for m in SITE["memberships"])
+    sheets = "".join(f'<li><a href="{s["path"]}">{s["label"]}</a></li>' for s in SHEETS[1:])
+    return f"""<footer class="colophon">
+  <div class="colophon__grid">
+    <div class="colophon__brand">
+      <img src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="148" height="60" loading="lazy">
+      <p>{SITE['tagline']} Letting, management and guaranteed rent across South Wales and Bristol, with property services in Lagos.</p>
+      <ul class="colophon__members" aria-label="Memberships">{members}</ul>
+    </div>
+    <nav aria-label="Sheets"><h2>Sheets</h2><ul>{sheets}<li><a href="/privacy/">Privacy notice</a></li></ul></nav>
+    <div><h2>Contact</h2><ul>
+      <li><a href="{wa_url('uk')}" data-wa="uk">UK WhatsApp {ph['uk']['display']}</a></li>
+      <li><a href="tel:{ph['uk']['tel']}">Call {ph['uk']['display']}</a></li>
+      <li><a href="{wa_url('ng')}" data-wa="ng">Nigeria {ph['ng']['display']}</a></li>
+      <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
+      <li>{a['street']}, {a['locality']} {a['postcode']}</li>
+    </ul></div>
+    <div><h2>Follow</h2><ul>
+      <li><a href="{SITE['social']['instagram_founder']}" rel="noopener" target="_blank">Baba on Instagram</a></li>
+      <li><a href="{SITE['social']['instagram']}" rel="noopener" target="_blank">SASA UK on Instagram</a></li>
+      <li><a href="{SITE['social']['instagram_nigeria']}" rel="noopener" target="_blank">SASA Nigeria on Instagram</a></li>
+      <li><a href="{SITE['social']['telegram']}" rel="noopener" target="_blank">Investors Hub on Telegram</a></li>
+    </ul></div>
+  </div>
+  <div class="colophon__base">
+    <table class="colophon__block">
+      <tr><td><small>Client</small><b>{SITE['legal_name']}, trading as {SITE['name']}</b></td>
+      <td><small>Registered in England and Wales</small><b>Company {SITE['company_number']}</b></td>
+      <td><small>Registered in Nigeria</small><b>RC {SITE['nigeria_rc']}</b></td></tr>
+    </table>
+    {_scale_bar()}
+  </div>
+  <p class="colophon__note">&copy; <span data-year>2026</span> {SITE['legal_name']}. Services are subject to a property assessment and a written agreement. Nothing on this website is legal, tax or financial advice.</p>
+</footer>"""
+
+
+def whatsapp_panel():
+    return f"""<div class="wa">
+  <div class="wa__panel" id="wa-panel" role="dialog" aria-label="Chat with us on WhatsApp" hidden>
+    <p class="wa__title">Chat with us on WhatsApp</p>
+    <a href="{wa_url('uk')}" data-wa="uk"><b>UK team</b><span>Landlords, tenants, students and investors</span></a>
+    <a href="{wa_url('ng')}" data-wa="ng"><b>Nigeria team</b><span>Lagos and surrounding areas</span></a>
+  </div>
+  <button class="wa__toggle" type="button" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat with us on WhatsApp">{icon('whatsapp')}</button>
+</div>"""
+
+
+def page(meta, body):
+    js = "".join(f'<script src="{src}?v={VERSION}" defer></script>' for src in meta.get("js", "").split())
+    return "\n".join([
+        head(meta), frame(), header(meta.get("sheet", "")),
+        f'<main id="main" class="sheet sheet--{meta.get("sheet") or "plain"}">', body, "</main>",
+        footer(), whatsapp_panel(),
+        f'<script src="/assets/js/site.js?v={VERSION}" defer></script>{js}',
+        "</body>\n</html>\n"])

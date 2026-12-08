@@ -1,0 +1,56 @@
+/* Design tokens. The only place colours, fonts, sizes and timings are defined. */
+:root{
+  /* palette */
+  --paper:#F6F5F0;
+  --ink:#14432E;
+  --ink-deep:#0E2E20;
+  --leaf:#3FA34D;
+  --leaf-text:#2C7A38;
+  --leaf-light:#A9DDB1;
+  --mint:#E6F2E8;
+  --white:#FFFFFF;
+  --rule:rgba(20,67,46,.18);
+  --faint:rgba(20,67,46,.06);
+  --muted:rgba(20,67,46,.78);
+
+  /* drawing palette */
+  --light:#F7CF6A;
+  --glass-off:#E9EEEA;
+  --wash-1:#F1CFC6;
+  --wash-2:#D7E7CF;
+  --wash-3:#F4E4AE;
+  --wash-4:#CFE2EC;
+  --wash-5:#E9D6E8;
+  --door-red:#B5473A;
+  --door-blue:#1F4E79;
+  --drawing-slate:#8FA3A0;
+  --drawing-brick:#C9A38A;
+
+  /* type */
+  --font-head:"Jakarta","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-draft:"Drafting","Inter",system-ui,sans-serif;
+  --text-sm:15px;
+  --text-base:17px;
+  --text-lead:19px;
+  --text-h1:clamp(46px,6.6vw,108px);
+  --text-h2:clamp(32px,4vw,56px);
+  --text-h3:clamp(22px,2vw,28px);
+
+  /* space */
+  --frame-inset:14px;
+  --gutter:clamp(22px,3vw,40px);
+  --section:clamp(72px,10vw,140px);
+  --max:1440px;
+
+  /* shape and depth */
+  --radius-pill:999px;
+  --radius-glass:14px;
+  --shadow-glass:0 18px 40px -18px rgba(14,46,32,.35);
+
+  /* motion */
+  --ease-draw:cubic-bezier(.65,0,.25,1);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --dur-draw:1.15s;
+}
+@media (max-width:640px){:root{--frame-inset:8px}}

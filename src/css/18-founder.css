@@ -1,0 +1,5 @@
+.founder{display:flex;align-items:center;gap:16px}
+.avatar{flex:none;border-radius:50%;padding:3px;border:1.5px solid var(--ink)}
+.avatar img{width:74px;height:74px;border-radius:50%;object-fit:cover}
+.founder strong{display:block;font:600 16px var(--font-head)}
+.founder span{font:400 15px/1.4 var(--font-draft);color:var(--leaf-text)}

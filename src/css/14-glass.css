@@ -1,0 +1,10 @@
+/* Glass: the modern layer that floats over the ink drawings. */
+.glass{padding:18px 20px 14px;border-radius:var(--radius-glass);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(20,67,46,.14);box-shadow:var(--shadow-glass)}
+.glass__title{font:600 16px/1.3 var(--font-head);letter-spacing:0}
+.glass__note{font:400 14px/1.3 var(--font-draft);color:var(--leaf-text);margin-top:2px}
+
+.ledger__rows{list-style:none;padding:0;margin-top:12px}
+.ledger__rows li{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--rule)}
+.ledger__paid{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--leaf-text);opacity:0;animation:fade .3s ease var(--r) forwards}
+.ledger__paid svg{width:14px;height:14px;fill:none;stroke:var(--leaf);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ledger{opacity:0;transform:translateY(12px);animation:rise .7s var(--ease-out) 5.6s forwards}

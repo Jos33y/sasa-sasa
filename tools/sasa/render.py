@@ -1,0 +1,52 @@
+"""Expands placeholders in page source.
+
+  {{icon:name}}  {{icon:name:hex}}     icons
+  {{drawing:name}}                     a drawing module from sasa/drawing
+  {{title_block:key}}                  title block; options :status=Text :replay
+  {{founder}}  {{ledger}}              components
+  {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
+  {{site:a.b}}                         a value from data/site.json
+"""
+import re
+
+from . import components, drawing
+from .config import SITE, wa_url
+from .icons import icon
+from .layout import title_block
+
+
+def _site(path):
+    v = SITE
+    for k in path.split("."):
+        v = v[k]
+    return str(v)
+
+
+def _title_block(arg):
+    key, *opts = arg.split(":")
+    kw = {"replay": "replay" in opts}
+    for o in opts:
+        if o.startswith("status="):
+            kw["status"] = o[7:]
+    return title_block(key, **kw)
+
+
+HANDLERS = {
+    "icon": lambda a: icon(*a.split(":")),
+    "drawing": drawing.build,
+    "title_block": _title_block,
+    "founder": lambda a: components.founder(),
+    "ledger": lambda a: components.ledger(),
+    "wa": wa_url,
+    "site": _site,
+}
+PATTERN = re.compile(r"\{\{(\w+)(?::([^}]*))?\}\}")
+
+
+def render(body):
+    def sub(m):
+        name, arg = m.group(1), m.group(2) or ""
+        if name not in HANDLERS:
+            raise KeyError(f"Unknown placeholder {{{{{name}}}}}")
+        return HANDLERS[name](arg)
+    return PATTERN.sub(sub, body)

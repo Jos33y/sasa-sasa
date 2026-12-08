@@ -1,0 +1,43 @@
+/* Drawing animation contract (see tools/sasa/drawing/__init__.py).
+   Anything inside .plays (and every .drawing) waits until it scrolls into view. */
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes light{to{fill:var(--light)}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes flip-out{to{transform:scaleX(0)}}
+@keyframes flip-in{to{transform:scaleX(1)}}
+
+.drawing{width:100%;height:auto;overflow:visible;color:var(--ink)}
+.d-lines{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.d-ink{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--dur-draw) var(--ease-draw) var(--d) forwards}
+.d-wash{opacity:0;animation:fade 1s ease var(--d) forwards;stroke:none}
+.d-glass{fill:var(--glass-off);stroke:none}
+.d-glass.glow{animation:light 1.4s ease var(--l) forwards}
+.d-lamp.glow{filter:drop-shadow(0 0 10px rgba(247,207,106,.9))}
+
+.d-note__dot{fill:var(--paper);stroke:var(--leaf-text);stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .35s ease var(--d) forwards}
+.d-note__leader{fill:none;stroke:var(--leaf-text);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease calc(var(--d) + .2s) forwards}
+.d-note text{font:500 22px var(--font-draft);fill:var(--ink);opacity:0;animation:fade .5s ease calc(var(--d) + .7s) forwards}
+.d-fade{opacity:0;animation:fade .7s ease var(--d) forwards}
+.d-dim text{font:500 22px var(--font-draft);fill:var(--ink)}
+.d-dim .d-dim__end{font-size:18px;fill:var(--leaf-text)}
+.d-dim__mask{fill:var(--paper)}
+.d-north circle{fill:none;stroke:var(--ink)}
+.d-north path{fill:var(--ink)}
+.d-north text{font:500 16px var(--font-draft);fill:var(--ink)}
+
+.d-board text{font-family:var(--font-head);font-weight:800;font-size:30px;letter-spacing:.04em}
+.d-board .d-board__small{font-size:13px;letter-spacing:.2em;fill:var(--leaf-light)}
+.d-board__face{transform-box:fill-box;transform-origin:center}
+.d-board__face--a rect{fill:var(--white);stroke:var(--ink);stroke-width:1.6}
+.d-board__face--a text{fill:var(--ink)}
+.d-board__face--b rect{fill:var(--ink)}
+.d-board__face--b text{fill:var(--white)}
+.d-board__face--a{opacity:0;animation:fade .4s ease 2.2s forwards,flip-out .32s ease-in 3.7s forwards}
+.d-board__face--b{transform:scaleX(0);animation:flip-in .36s cubic-bezier(.2,.8,.3,1.2) 4.02s forwards}
+
+/* Paused until in view (JS adds .is-visible). Without JS, everything plays on load. */
+.js .drawing:not(.is-visible) *,.js .plays:not(.is-visible),.js .plays:not(.is-visible) *{animation-play-state:paused}
+
+.drafting-grid{background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);background-size:24px 24px;background-position:center top}

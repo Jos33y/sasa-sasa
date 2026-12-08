@@ -1,0 +1,23 @@
+/* Sheet 01, Home. */
+.hero{padding-top:clamp(36px,5vw,56px)}
+.hero__copy{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:end;padding:0 var(--gutter)}
+.hero__title{font-size:var(--text-h1);line-height:.95;letter-spacing:-.035em}
+.hero__title span{display:block;white-space:nowrap}
+.hero__lead{font-size:var(--text-lead);line-height:1.55;max-width:34ch}
+.hero__side .founder{margin:26px 0}
+.hero__drawing{position:relative;margin-top:36px;border-top:1px solid var(--rule)}
+.hero__drawing .ledger{position:absolute;right:2%;top:16%;width:min(250px,17%)}
+
+@media (max-width:980px){
+  .hero__copy{grid-template-columns:1fr;gap:28px}
+  .hero__drawing .ledger{position:relative;right:auto;top:auto;width:auto;margin:18px 24px 0}
+}
+@media (max-width:640px){
+  .hero__lead{font-size:var(--text-base)}
+  .hero__drawing{overflow:hidden}
+  .hero__drawing .drawing{width:230%;max-width:none;margin-left:-72%}
+  .hero__drawing .d-note,.hero__drawing .d-dim,.hero__drawing .d-north{display:none}
+  .hero__drawing .ledger{margin:-56px 20px 0}
+  .hero__drawing .ledger__rows li:nth-child(n+4){display:none}
+  .hero__title span{white-space:normal}
+}

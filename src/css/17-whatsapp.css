@@ -1,0 +1,14 @@
+.wa{position:fixed;right:calc(var(--frame-inset) + 22px);bottom:calc(var(--frame-inset) + 26px);z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.wa__toggle{width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--white);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-glass);transition:transform .2s var(--ease-out)}
+.wa__toggle:hover{transform:scale(1.05)}
+.wa__toggle svg{width:28px;height:28px}
+.wa__panel{width:min(320px,calc(100vw - 60px));padding:16px;border-radius:var(--radius-glass);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(20,67,46,.14);box-shadow:var(--shadow-glass)}
+.wa__panel[hidden]{display:none}
+.wa__title{font:500 var(--text-sm) var(--font-draft);color:var(--leaf-text);margin-bottom:6px}
+.wa__panel a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none}
+.wa__panel a:hover{background:var(--mint)}
+.wa__panel b{display:block;font:600 16px var(--font-head)}
+.wa__panel span{font-size:14px;color:var(--muted)}
+/* Appears once the visitor scrolls past the top, where the masthead already offers WhatsApp. */
+.wa{transition:opacity .3s,transform .3s var(--ease-out),visibility .3s}
+.js .wa:not(.is-shown){opacity:0;visibility:hidden;transform:translateY(12px)}

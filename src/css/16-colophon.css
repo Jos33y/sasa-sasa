@@ -1,0 +1,22 @@
+/* Footer, styled as the sheet's colophon with a scale bar. */
+.colophon{max-width:var(--max);margin:var(--section) auto 0;padding:48px var(--gutter) 40px;border-top:1.5px solid var(--ink)}
+.colophon__grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.colophon__brand p{max-width:34ch;margin:16px 0;font-size:var(--text-sm)}
+.colophon h2{font:500 var(--text-sm) var(--font-draft);color:var(--leaf-text);letter-spacing:0;margin-bottom:12px}
+.colophon ul{list-style:none;padding:0;font-size:var(--text-sm);display:grid;gap:8px}
+.colophon a{text-decoration:none}
+.colophon a:hover{text-decoration:underline;text-decoration-color:var(--leaf)}
+.colophon__members{display:flex!important;flex-wrap:wrap;gap:6px!important}
+.colophon__members li{font:500 13px var(--font-draft);border:1px solid var(--rule);border-radius:var(--radius-pill);padding:3px 10px}
+.colophon__base{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:44px;flex-wrap:wrap}
+.colophon__block{border-collapse:collapse;font:400 14px/1.25 var(--font-draft)}
+.colophon__block td{border:1px solid var(--ink);padding:7px 12px;vertical-align:top}
+.colophon__note{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:90ch}
+
+.scale-bar__bar{display:flex;height:9px;border:1px solid var(--ink);width:200px}
+.scale-bar__bar span{flex:1;background:var(--ink)}
+.scale-bar__bar span:nth-child(even){background:transparent}
+.scale-bar__labels{display:flex;justify-content:space-between;width:200px;margin-top:4px;font:500 12px var(--font-draft);color:var(--leaf-text)}
+
+@media (max-width:980px){.colophon__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.colophon__grid{grid-template-columns:1fr}.colophon__block,.colophon__block tbody,.colophon__block tr,.colophon__block td{display:block}.colophon__block td+td{border-top:0}}

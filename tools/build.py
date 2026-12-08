@@ -1,0 +1,112 @@
+"""Builds the SASA Properties site into dist/.
+
+Run from the sasa-site folder:   python tools/build.py
+
+Sources
+  data/site.json     contact details, sheets (pages), memberships: one source for every page
+  src/pages/*.html   page bodies, each starting with a header block:
+                       <!--
+                       path: /uk-services/
+                       title: ...
+                       description: ...
+                       sheet: landlords          (key from data/site.json, omit for pages outside the set)
+                       js: /assets/js/apply.js   (optional extra scripts)
+                       noindex: yes              (optional)
+                       out: 404.html             (optional output file)
+                       -->
+  src/css/*.css      concatenated in name order into assets/css/site.css
+  src/js/*.js        concatenated in name order into assets/js/site.js
+  public/            copied as is (fonts, images, favicons, .htaccess)
+  tools/sasa/        the builder: layout (shared exterior), components, drawing library, checks
+
+Sheets in data/site.json without a page yet get a "sheet in preparation" page, so every link works.
+The build fails if a quality check fails (see tools/sasa/checks.py).
+"""
+import datetime
+import re
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from sasa import checks, layout                        # noqa: E402
+from sasa.config import DIST, PUBLIC, SHEETS, SITE, SRC  # noqa: E402
+from sasa.render import render                         # noqa: E402
+
+HEADER = re.compile(r"<!--\n(.*?)\n-->\n", re.S)
+EXTRA_PAGES = [{"key": "", "path": "/privacy/", "label": "Privacy notice"}]
+
+
+def concat(folder, out):
+    parts = [f"/* {p.name} */\n{p.read_text(encoding='utf-8')}" for p in sorted((SRC / folder).glob(f"*.{folder}"))]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(parts), encoding="utf-8")
+
+
+def output_path(meta):
+    if "out" in meta:
+        return DIST / meta["out"]
+    return DIST / meta["path"].strip("/") / "index.html" if meta["path"] != "/" else DIST / "index.html"
+
+
+def write(meta, body):
+    out = output_path(meta)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(layout.page(meta, render(body)), encoding="utf-8")
+
+
+def placeholder(entry):
+    key = entry["key"]
+    block = f"{{{{title_block:{key}:status=In preparation}}}}" if key else ""
+    body = f"""<section class="prep">
+  <h1 class="prep__title">{entry['label']}</h1>
+  <p class="prep__lead">This sheet is being drawn. Message us on WhatsApp and we will help you straight away.</p>
+  <p><a class="btn btn--solid" href="{{{{wa:uk}}}}" data-wa="uk">{{{{icon:whatsapp}}}}Message us on WhatsApp</a></p>
+  {block}
+</section>"""
+    meta = {"path": entry["path"], "title": f"{entry['label']} | {SITE['name']}", "noindex": "yes",
+            "description": f"{entry['label']} at {SITE['name']}.", "sheet": key}
+    write(meta, body)
+
+
+def build():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(PUBLIC, DIST)
+    concat("css", DIST / "assets/css/site.css")
+    concat("js", DIST / "assets/js/site.js")
+
+    built, indexable = set(), set()
+    for f in sorted((SRC / "pages").glob("*.html")):
+        raw = f.read_text(encoding="utf-8")
+        m = HEADER.match(raw)
+        if not m:
+            raise SystemExit(f"{f.name}: missing header block")
+        meta = dict(line.split(": ", 1) for line in m.group(1).splitlines())
+        write(meta, raw[m.end():])
+        built.add(meta["path"])
+        if not meta.get("noindex"):
+            indexable.add(meta["path"])
+
+    for entry in SHEETS + EXTRA_PAGES:
+        if entry["path"] not in built:
+            placeholder(entry)
+
+    today = datetime.date.today().isoformat()
+    urls = "\n".join(f"<url><loc>{SITE['url']}{u}</loc><lastmod>{today}</lastmod></url>" for u in sorted(indexable))
+    (DIST / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8")
+
+    errors = checks.run(DIST, indexable)
+    if errors:
+        print("Quality checks failed:")
+        for e in errors:
+            print("  -", e)
+        raise SystemExit(1)
+    print(f"Built {len(built)} pages, {len(SHEETS) + len(EXTRA_PAGES) - len(built & {s['path'] for s in SHEETS + EXTRA_PAGES})} in preparation, checks passed -> {DIST}")
+
+
+if __name__ == "__main__":
+    build()

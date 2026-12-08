@@ -1,0 +1,8 @@
+/* Page turn. The frame and masthead stay still; the old sheet wipes away in ink;
+   the title block morphs to the new sheet number. Browsers without support load normally. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sheet-out .5s var(--ease-draw) both}
+::view-transition-new(root){animation:sheet-in .5s var(--ease-out) .15s both}
+::view-transition-group(title-block){animation-duration:.6s;animation-timing-function:var(--ease-out)}
+@keyframes sheet-out{to{clip-path:inset(0 0 0 100%)}}
+@keyframes sheet-in{from{opacity:0}}
