@@ -1,8 +1,8 @@
-"""Home, detail D: where we work. One drawing per area, of the bridge it is known for.
+"""Area pages: one drawing per area, of the bridge it is known for (moved from Home, detail D).
 
 Every drawing shares the same frame: 1200 x 560, ground or water at y = 440, and a dimension
 along the bottom measuring the distance from Cardiff. The area facts sit beside the drawing
-(components.journey); the drawing supports them and carries no annotations of its own.
+(the area pages); the drawing supports them and carries no annotations of its own.
 
 Use as {{drawing:bridges:<key>}} with a key from data/areas.json.
 """

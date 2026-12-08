@@ -4,7 +4,7 @@
   {{drawing:name}}                     a drawing module from sasa/drawing
   {{title_block:key}}                  title block; options :status=Text :replay
   {{founder}}  {{ledger}}               components
-  {{audiences:B}} {{story:C}} {{journey:D}} {{founder_section:E}}  home sections, with their detail letter
+  {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}}  home sections, with their detail letter
   {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
   {{site:a.b}}                         a value from data/site.json
 """
@@ -38,10 +38,11 @@ HANDLERS = {
     "title_block": _title_block,
     "founder": lambda a: components.founder(),
     "ledger": lambda a: components.ledger(),
-    "journey": lambda a: components.journey(a or "D"),
+    "areas": lambda a: components.areas(a or "D"),
     "audiences": lambda a: components.audiences(a or "B"),
     "story": lambda a: components.story(a or "C"),
     "founder_section": lambda a: components.founder_section(a or "E"),
+    "guides": lambda a: components.guides(a or "F"),
     "wa": wa_url,
     "site": _site,
 }

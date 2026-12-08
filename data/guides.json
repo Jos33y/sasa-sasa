@@ -1,0 +1,35 @@
+{
+  "title": "Free guides.",
+  "lead": "Plain answers to the questions landlords and investors ask us most. Written for Wales first, with England and Lagos where they differ.",
+  "all": {"text": "All guides and official sources", "path": "/learn/"},
+  "guides": [
+    {
+      "key": "rent-to-rent",
+      "title": "Rent-to-rent",
+      "path": "/learn/rent-to-rent/",
+      "line": "How renting a property to let it out works, what the owner must agree to in writing, and the licensing rules in Wales.",
+      "where": "Wales and England"
+    },
+    {
+      "key": "hmos",
+      "title": "HMOs",
+      "path": "/learn/hmos/",
+      "line": "When a shared house counts as an HMO, which licence it needs, and the safety standards that come with it.",
+      "where": "Wales and England"
+    },
+    {
+      "key": "serviced-accommodation",
+      "title": "Serviced accommodation",
+      "path": "/learn/serviced-accommodation/",
+      "line": "How short stays compare with long lets, and the planning, tax and licensing points to check before you start.",
+      "where": "Wales and England"
+    },
+    {
+      "key": "owning-property-in-lagos",
+      "title": "Owning property in Lagos",
+      "path": "/learn/owning-property-in-lagos/",
+      "line": "Buying or letting in Lagos from abroad: the title documents to check, and how management works when you are not there.",
+      "where": "Lagos"
+    }
+  ]
+}

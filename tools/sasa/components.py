@@ -34,38 +34,42 @@ def section_head(letter, title, lead="", sheet_key="home", level=2, heading_id="
             f'<div><h{level} class="section-head__title"{id_attr}>{escape(title)}</h{level}>{lead_html}</div></header>')
 
 
-def journey(letter="D"):
-    """Home: where we work. One panel per area: the facts first (name, what we offer, towns, a way to ask),
-    the area's bridge drawn beside them. A list of areas at the top doubles as navigation."""
+def areas(letter="D"):
+    """Home: where we work. Plain text: each area with who it is for, the towns, and a way to ask."""
     import json
-    from . import drawing
     from .config import DATA, wa_url
     data = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))
-    intro, areas = data["intro"], data["areas"]
-    panels = []
-    for i, a in enumerate(areas, 1):
+    intro = data["intro"]
+    items = []
+    for a in data["areas"]:
         towns = "".join(f"<li>{escape(t)}</li>" for t in a["towns"])
         ask = f"Hello SASA Properties, I would like to ask about property in {a['ask']}."
-        panels.append(
-            f'<article class="journey__panel" id="area-{a["key"]}" aria-labelledby="area-{a["key"]}-title">'
-            f'<div class="journey__layout"><div class="journey__info">'
-            f'<span class="callout callout--sm" aria-hidden="true"><b>{i}</b><i>{letter}</i></span>'
-            f'<h3 class="journey__name" id="area-{a["key"]}-title">{escape(a["name"])}</h3>'
-            f'<p class="journey__line">{escape(a["line"])}</p>'
-            f'<ul class="journey__towns" aria-label="Areas covered in {escape(a["name"])}">{towns}</ul>'
-            f'<a class="journey__ask" href="{wa_url("ng" if a["key"] == "lekki" else "uk", ask)}" '
-            f'data-wa="{"ng" if a["key"] == "lekki" else "uk"}">Ask about {escape(a["ask"])}</a></div>'
-            f'<figure class="journey__drawing">{drawing.build("bridges:" + a["key"])}'
-            f'<figcaption>{escape(a["bridge"])}, {escape(a["distance"])} from {escape(a["from"])}</figcaption>'
-            f'</figure></div></article>')
-    stops = "".join(f'<li><button type="button" data-stop="{i}" aria-controls="area-{a["key"]}">{escape(a["name"])}</button></li>'
-                    for i, a in enumerate(areas))
-    return (f'<section class="journey" aria-labelledby="journey-title" data-journey>'
-            f'<div class="journey__sticky"><div class="journey__head">'
-            f'{section_head(letter, intro["title"], intro["lead"], heading_id="journey-title")}'
-            f'<ol class="journey__stops" aria-label="Go to an area">{stops}</ol></div>'
-            f'<div class="journey__viewport" tabindex="0" role="region" aria-label="Areas we cover, scroll sideways">'
-            f'<div class="journey__track">{"".join(panels)}</div></div></div></section>')
+        items.append(
+            f'<li class="area" id="area-{a["key"]}"><h3 class="area__name">{escape(a["name"])}</h3>'
+            f'<p class="area__line">{escape(a["line"])}</p>'
+            f'<ul class="area__towns" aria-label="Places we cover in {escape(a["name"])}">{towns}</ul>'
+            f'<a class="area__ask" href="{wa_url(a["team"], ask)}" data-wa="{a["team"]}">Ask about {escape(a["ask"])}</a></li>')
+    return (f'<section class="areas" aria-labelledby="areas-title">'
+            f'{section_head(letter, intro["title"], intro["lead"], heading_id="areas-title")}'
+            f'<ul class="areas__list">{"".join(items)}</ul></section>')
+
+
+def guides(letter="F"):
+    """Home: the free guides. One row per guide; the whole row is the link."""
+    import json
+    from .config import DATA
+    from .icons import icon
+    data = json.loads((DATA / "guides.json").read_text(encoding="utf-8"))
+    rows = "".join(
+        f'<li><a class="guide-row" href="{g["path"]}"><span class="guide-row__title">{escape(g["title"])}</span>'
+        f'<span class="guide-row__line">{escape(g["line"])}</span>'
+        f'<span class="guide-row__where">{escape(g["where"])}</span>'
+        f'<span class="guide-row__go">Read the guide{icon("arrow")}</span></a></li>'
+        for g in data["guides"])
+    return (f'<section class="guides" aria-labelledby="guides-title">'
+            f'{section_head(letter, data["title"], data["lead"], heading_id="guides-title")}'
+            f'<ul class="guides__list">{rows}</ul>'
+            f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p></section>')
 
 
 def audiences(letter="B"):

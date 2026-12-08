@@ -16,7 +16,8 @@
       ],
       "from": "Cardiff",
       "distance": "about 12 miles",
-      "ask": "Treforest or Pontypridd"
+      "ask": "Treforest or Pontypridd",
+      "team": "uk"
     },
     {
       "key": "newport",
@@ -30,7 +31,8 @@
       ],
       "from": "Cardiff",
       "distance": "about 12 miles",
-      "ask": "Newport"
+      "ask": "Newport",
+      "team": "uk"
     },
     {
       "key": "clifton",
@@ -44,7 +46,8 @@
       ],
       "from": "Cardiff",
       "distance": "about 45 miles",
-      "ask": "Bristol"
+      "ask": "Bristol",
+      "team": "uk"
     },
     {
       "key": "lekki",
@@ -59,7 +62,8 @@
       ],
       "from": "Cardiff",
       "distance": "about 3,100 miles",
-      "ask": "Lagos"
+      "ask": "Lagos",
+      "team": "ng"
     }
   ]
 }

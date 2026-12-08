@@ -23,6 +23,7 @@ Sheets in data/site.json without a page yet get a "sheet in preparation" page, s
 The build fails if a quality check fails (see tools/sasa/checks.py).
 """
 import datetime
+import json
 import re
 import shutil
 import sys
@@ -31,11 +32,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sasa import checks, layout                        # noqa: E402
-from sasa.config import DIST, PUBLIC, SHEETS, SITE, SRC  # noqa: E402
+from sasa.config import DATA, DIST, PUBLIC, SHEETS, SITE, SRC  # noqa: E402
 from sasa.render import render                         # noqa: E402
 
 HEADER = re.compile(r"<!--\n(.*?)\n-->\n", re.S)
-EXTRA_PAGES = [{"key": "", "path": "/privacy/", "label": "Privacy notice"}]
+# Pages outside the sheet list that links already point to: the privacy notice and each guide (data/guides.json).
+GUIDES = json.loads((DATA / "guides.json").read_text(encoding="utf-8"))["guides"]
+EXTRA_PAGES = ([{"key": "", "path": "/privacy/", "label": "Privacy notice"}]
+               + [{"key": "learn", "path": g["path"], "label": g["title"]} for g in GUIDES])
 
 
 def concat(folder, out):
