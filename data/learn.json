@@ -1,0 +1,143 @@
+{
+  "_how": "Learn hub (/learn/). Law watch and sources were checked on 15 December 2026 against the official pages linked here. Check again before launch, and whenever an item's status says it is starting or awaiting a decision.",
+  "hero": {
+    "title": "Guides for landlords and investors.",
+    "lead": "Plain answers to the questions we are asked most, written for Wales first, with England and Lagos where they differ. Every rule is checked against the official source and dated.",
+    "read": "Read the guides",
+    "watch": "What is changing",
+    "glance": "In this section",
+    "rows": [
+      {
+        "href": "#guides",
+        "name": "Four guides",
+        "detail": "Rent to rent, HMOs, short stays, Lagos"
+      },
+      {
+        "href": "#law-watch",
+        "name": "Law watch",
+        "detail": "Checked December 2026"
+      },
+      {
+        "href": "#sources",
+        "name": "Official sources",
+        "detail": "Wales, England and Lagos"
+      }
+    ]
+  },
+  "watch": {
+    "title": "Law watch.",
+    "lead": "Changes that matter to landlords, investors and owners, with where each one stands.",
+    "checked": "Checked 15 December 2026.",
+    "items": [
+      {
+        "where": "England",
+        "status": "In force",
+        "state": "in-force",
+        "date": "1 May 2026",
+        "title": "No more Section 21 evictions",
+        "text": "Under the Renters' Rights Act, private landlords can no longer evict without a reason, and fixed-term tenancies became monthly periodic. Further stages of the Act follow.",
+        "source": {
+          "text": "GOV.UK",
+          "href": "https://www.gov.uk/government/news/historic-protections-for-renters-in-action-across-england"
+        }
+      },
+      {
+        "where": "Wales",
+        "status": "Starting",
+        "state": "starting",
+        "date": "Autumn 2026",
+        "title": "Register of visitor accommodation",
+        "text": "Anyone charging visitors for stays of 31 nights or less must register with the Welsh Revenue Authority. Councils can choose to add a visitor levy, from April 2027 at the earliest.",
+        "source": {
+          "text": "Business Wales",
+          "href": "https://businesswales.gov.wales/news-and-blog/visitor-accommodation-registration-and-visitor-levy-webinars"
+        }
+      },
+      {
+        "where": "Lagos",
+        "status": "Awaiting assent",
+        "state": "pending",
+        "date": "Passed 4 December 2026",
+        "title": "Lagos State Tenancy and Recovery of Premises Bill",
+        "text": "Passed by the Lagos State House of Assembly and sent to the Governor. Until he signs it, the Tenancy Law 2011 still applies.",
+        "source": {
+          "text": "Lagos State House of Assembly",
+          "href": "https://lagoshouseofassembly.gov.ng/home/lagos-state-tenancy-and-recovery-of-premises-bill-2025-draftlagos-state/"
+        }
+      },
+      {
+        "where": "Wales",
+        "status": "In force",
+        "state": "in-force",
+        "date": "1 December 2022",
+        "title": "Renting Homes (Wales) Act",
+        "text": "Tenancies became occupation contracts, and landlords must give every contract-holder a written statement of their contract within 14 days.",
+        "source": {
+          "text": "Welsh Government",
+          "href": "https://gov.wales/rentinghomes"
+        }
+      }
+    ]
+  },
+  "sources": {
+    "title": "Official sources.",
+    "lead": "Where the rules are published. Start here before you sign anything.",
+    "groups": [
+      {
+        "label": "Wales",
+        "items": [
+          {
+            "text": "Rent Smart Wales",
+            "what": "Landlord registration and licensing",
+            "href": "https://rentsmart.gov.wales/en/"
+          },
+          {
+            "text": "Renting Homes",
+            "what": "Occupation contracts and written statements",
+            "href": "https://gov.wales/rentinghomes"
+          },
+          {
+            "text": "HMO licensing in Wales",
+            "what": "Welsh Government guidance",
+            "href": "https://www.gov.wales/sites/default/files/publications/2019-05/licensing-of-houses-in-multiple-occupation-hmo-guidance-for-tenants.pdf"
+          },
+          {
+            "text": "Visitor accommodation register and levy",
+            "what": "Short stays in Wales",
+            "href": "https://www.gov.wales/visitor-accommodation-register-and-levy-etc-wales-act-2025"
+          }
+        ]
+      },
+      {
+        "label": "England",
+        "items": [
+          {
+            "text": "Renters' Rights Act roadmap",
+            "what": "What changes, and when",
+            "href": "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector"
+          },
+          {
+            "text": "HMO licensing in England",
+            "what": "GOV.UK guidance",
+            "href": "https://www.gov.uk/government/publications/houses-in-multiple-occupation-and-residential-property-licensing-reform-guidance-for-local-housing-authorities"
+          }
+        ]
+      },
+      {
+        "label": "Lagos",
+        "items": [
+          {
+            "text": "LASRERA",
+            "what": "Registration of estate agents and complaints",
+            "href": "https://lasrera.lagosstate.gov.ng/"
+          },
+          {
+            "text": "Tenancy and Recovery of Premises Bill",
+            "what": "Lagos State House of Assembly",
+            "href": "https://lagoshouseofassembly.gov.ng/home/lagos-state-tenancy-and-recovery-of-premises-bill-2025-draftlagos-state/"
+          }
+        ]
+      }
+    ]
+  }
+}

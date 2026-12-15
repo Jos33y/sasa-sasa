@@ -1,0 +1,19 @@
+{
+  "_how": "The FAQ hub (/faq/). The questions themselves live in data/faq.json; this file only holds the page's own words and the order and names of the groups.",
+  "title": "Questions and answers.",
+  "lead": "Every question we are asked most, in one place. Choose a group or search.",
+  "search_label": "Search the questions",
+  "search_placeholder": "For example: deposit, guarantor, licence",
+  "filter_label": "Show questions for",
+  "all": "All",
+  "empty": "No questions match that search. Message us and we will answer it directly.",
+  "empty_cta": "Ask on WhatsApp",
+  "link_text": "Link to this answer",
+  "groups": [
+    {"key": "general", "label": "General"},
+    {"key": "landlords", "label": "Landlords", "more": {"href": "/uk-services/", "text": "Landlord services"}},
+    {"key": "tenants", "label": "Tenants and students", "more": {"href": "/find-a-home/", "text": "Find a home"}},
+    {"key": "investors", "label": "Investors", "more": {"href": "/investors/", "text": "Investor services"}},
+    {"key": "nigeria", "label": "Lagos", "more": {"href": "/nigeria-services/", "text": "Lagos services"}}
+  ]
+}

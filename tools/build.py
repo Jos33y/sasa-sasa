@@ -16,6 +16,7 @@ Sources
                        -->
   src/css/*.css      concatenated in name order into assets/css/site.css
   src/js/*.js        concatenated in name order into assets/js/site.js
+  src/guides/*.md    the Learn guides (format in tools/sasa/guide.py); a guide without a file stays in preparation
   public/            copied as is (fonts, images, favicons, .htaccess, send.php)
   data/forms.json    copied to send-forms.json for send.php (the form definitions; not reachable from the web)
   tools/sasa/        the builder: layout (shared exterior), components, drawing library, checks
@@ -32,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sasa import checks, layout                        # noqa: E402
+from sasa import checks, guide, layout                 # noqa: E402
 from sasa.config import DATA, DIST, PUBLIC, SHEETS, SITE, SRC  # noqa: E402
 from sasa.render import render                         # noqa: E402
 
@@ -105,6 +106,17 @@ def build():
         built.add(meta["path"])
         if not meta.get("noindex"):
             indexable.add(meta["path"])
+
+    # Written guides (src/guides/<key>.md) become real pages; the rest stay "in preparation".
+    for key in guide.available():
+        meta, body = guide.build(key)
+        out = output_path(meta)
+        if out in outputs:
+            raise SystemExit(f"src/guides/{key}.md and {outputs[out]} both write {out.relative_to(DIST).as_posix()}. Remove one.")
+        outputs[out] = f"src/guides/{key}.md"
+        write(meta, body)
+        built.add(meta["path"])
+        indexable.add(meta["path"])
 
     for entry in SHEETS + EXTRA_PAGES:
         if entry["path"] not in built:

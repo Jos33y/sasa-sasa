@@ -62,7 +62,8 @@ def guides(letter="F", page=""):
     data = json.loads((DATA / "guides.json").read_text(encoding="utf-8"))
     if page:
         p = data["pages"][page]
-        data = {**data, "title": p["title"], "lead": p["lead"], "guides": [g for g in data["guides"] if g["key"] in p["keys"]]}
+        data = {**data, "title": p["title"], "lead": p["lead"], "guides": [g for g in data["guides"] if g["key"] in p["keys"]],
+                "all": None if p.get("hide_all") else data["all"]}
     rows = "".join(
         f'<li><a class="guide-row" href="{g["path"]}"><span class="guide-row__title">{escape(g["title"])}</span>'
         f'<span class="guide-row__line">{escape(g["line"])}</span>'
@@ -72,7 +73,8 @@ def guides(letter="F", page=""):
     return (f'<section class="guides" id="guides" aria-labelledby="guides-title">'
             f'{section_head(letter, data["title"], data["lead"], heading_id="guides-title")}'
             f'<ul class="guides__list">{rows}</ul>'
-            f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p></section>')
+            + (f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p>' if data["all"] else "")
+            + '</section>')
 
 
 def listings(letter="G", team=""):
@@ -143,18 +145,37 @@ def talk(letter="H", teams_only="", lead=""):
             f'</div></section>')
 
 
-def faq(letter, audience, title):
-    """Questions for one audience from data/faq.json, as native disclosure widgets, plus FAQPage schema."""
+def _and(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def faq_questions():
+    """Every question in data/faq.json, with {uk_phone}, {email}, {trust_uk} and the like filled from data/site.json."""
     import json
     from .config import DATA
-    qs = [q for q in json.loads((DATA / "faq.json").read_text(encoding="utf-8"))["questions"] if audience in q["audience"]]
-    items = "".join(f'<details class="faq__item"><summary>{escape(q["q"])}</summary><p>{escape(q["a"])}</p></details>' for q in qs)
+    trust = {g["label"]: g["items"] for g in SITE["trust"]["groups"]}
+    uk = [("the " + i if i in ("Property Redress Scheme", "Deposit Protection Service") else i) for i in trust["UK"]]
+    values = {"uk_phone": SITE["phones"]["uk"]["display"], "ng_phone": SITE["phones"]["ng"]["display"], "email": SITE["email"],
+              "trust_uk": _and(uk), "trust_lagos": _and(trust["Lagos"]), "insurers": _and(trust["Insured with"])}
+    qs = json.loads((DATA / "faq.json").read_text(encoding="utf-8"))["questions"]
+    return [{**q, "a": q["a"].format(**values)} for q in qs]
+
+
+def faq_schema(qs):
+    import json
     schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in qs]}
+    return f'<script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script>'
+
+
+def faq(letter, audience, title):
+    """Questions for one audience from data/faq.json, as native disclosure widgets, plus FAQPage schema."""
+    qs = [q for q in faq_questions() if audience in q["audience"]]
+    items = "".join(f'<details class="faq__item"><summary>{escape(q["q"])}</summary><p>{escape(q["a"])}</p></details>' for q in qs)
     return (f'<section class="faq" aria-labelledby="faq-{audience}-title">'
             f'{section_head(letter, title, heading_id=f"faq-{audience}-title")}'
-            f'<div class="faq__list">{items}</div>'
-            f'<script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script></section>')
+            f'<div class="faq__list">{items}</div>{faq_schema(qs)}</section>')
 
 
 def audiences(letter="B"):

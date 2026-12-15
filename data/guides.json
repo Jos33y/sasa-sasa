@@ -8,7 +8,7 @@
   "guides": [
     {
       "key": "rent-to-rent",
-      "title": "Rent-to-rent",
+      "title": "Rent to rent",
       "path": "/learn/rent-to-rent/",
       "line": "How renting a property to let it out works, what the owner must agree to in writing, and the licensing rules in Wales.",
       "where": "Wales and England"
@@ -44,6 +44,17 @@
         "hmos",
         "serviced-accommodation"
       ]
+    },
+    "learn": {
+      "title": "The guides.",
+      "lead": "Four guides, each checked against the official sources and dated. Wales first, with England and Lagos where they differ.",
+      "keys": [
+        "rent-to-rent",
+        "hmos",
+        "serviced-accommodation",
+        "owning-property-in-lagos"
+      ],
+      "hide_all": true
     }
   }
 }

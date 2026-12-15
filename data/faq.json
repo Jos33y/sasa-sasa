@@ -1,6 +1,30 @@
 {
-  "_how": "One list for every FAQ on the site. Each question carries the audiences it is for; pages show their own audience and the FAQ hub shows them all. status draft means written by the studio from Baba's flyer and common landlord questions, waiting for his approval.",
+  "_how": "One list for every FAQ on the site. Each question carries the audiences it is for; pages show their own audience and the FAQ hub shows them all. status draft means written by the studio from Baba's flyer and common landlord questions, waiting for his approval. Answers can use {uk_phone}, {ng_phone}, {email}, {trust_uk}, {trust_lagos} and {insurers}, filled from data/site.json, so contact details and registrations are written once. status confirmed means every fact in it is already confirmed elsewhere on the site.",
   "questions": [
+    {
+      "audience": [
+        "general"
+      ],
+      "status": "confirmed",
+      "q": "Where do you work?",
+      "a": "In South Wales, including Cardiff, Newport, Treforest and Pontypridd, in Bristol, and in Lagos, Nigeria. Our office is in Cardiff."
+    },
+    {
+      "audience": [
+        "general"
+      ],
+      "status": "confirmed",
+      "q": "Are you registered?",
+      "a": "Yes. In the UK we are registered with, or members of, {trust_uk}. In Lagos we are registered with {trust_lagos}. We are insured with {insurers}."
+    },
+    {
+      "audience": [
+        "general"
+      ],
+      "status": "confirmed",
+      "q": "How do I contact you?",
+      "a": "Message or call the UK team on {uk_phone}, or the Lagos team on {ng_phone}. Both numbers are on WhatsApp. You can also email {email}."
+    },
     {
       "audience": [
         "landlords"

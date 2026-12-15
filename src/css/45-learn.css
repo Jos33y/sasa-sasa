@@ -1,0 +1,125 @@
+/* Sheet 06, Learn. The hub (calm hero, B guides, C law watch, D official sources, E talk to us) and the guide
+   template (tools/sasa/guide.py): a header with the facts, "in short", a reading column with "on this page"
+   beside it on wide screens, Wales and England compared, official sources, and the next step. */
+
+.watch,.sources{margin-top:var(--section);padding:0 var(--gutter)}
+
+/* ---- hub C: law watch --------------------------------------------------------------- */
+.watch__list{list-style:none;padding:0;margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--ink)}
+.watch__item{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,9fr);gap:12px clamp(24px,4vw,56px);padding:24px 0;border-bottom:1px solid var(--rule)}
+.watch__meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.watch__where{font:700 var(--text-base) var(--font-head)}
+.watch__date{font:500 15px var(--font-draft);color:var(--muted)}
+.watch__title{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
+.watch__text p{margin-top:6px;color:var(--muted);max-width:68ch;line-height:1.55}
+.watch__text .watch__source{font-size:var(--text-sm)}
+.watch__source a,.sources__group a{color:var(--leaf-text);text-underline-offset:4px;font-weight:600}
+.watch__checked{margin-top:16px;font-size:var(--text-sm);color:var(--muted)}
+/* Status: a word first, colour second, so it reads without colour too. */
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--radius-pill);border:1px solid currentColor;
+  font:500 14px var(--font-draft)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status--in-force{color:var(--leaf-text)}
+.status--starting{color:#8A5A00}
+.status--pending{color:var(--door-blue)}
+
+/* ---- hub D: official sources ------------------------------------------------------- */
+.sources__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.sources__group{padding-top:18px;border-top:1.5px solid var(--ink)}
+.sources__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
+.sources__group ul{list-style:none;padding:0;margin-top:8px}
+.sources__group li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--rule)}
+.sources__group li:first-child{border-top:0}
+.sources__group li span{font-size:var(--text-sm);color:var(--muted)}
+
+/* ---- guide header ------------------------------------------------------------------- */
+.guide-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;
+  padding:clamp(32px,5vw,60px) var(--gutter) clamp(24px,4vw,44px)}
+.guide-hero--art{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;font:500 15px var(--font-draft);color:var(--muted)}
+.crumbs li + li::before{content:"/";margin-right:8px;color:var(--rule)}
+.crumbs a{color:var(--leaf-text);text-underline-offset:4px}
+.guide-hero__title{margin-top:14px;font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.035em}
+.guide-hero__lead{margin-top:20px;font-size:var(--text-lead);line-height:1.55;max-width:46ch}
+.guide-hero__facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px clamp(18px,3vw,40px);margin-top:28px;
+  padding-top:16px;border-top:1px solid var(--rule)}
+.guide-hero__facts dt{font:500 13px var(--font-draft);color:var(--leaf-text)}
+.guide-hero__facts dd{margin-top:2px;font:600 var(--text-sm)/1.35 var(--font-head)}
+.guide-hero__art{padding:clamp(12px,2vw,24px);border:1px solid var(--rule)}
+.guide-hero__art .drawing{display:block;width:100%;height:auto}
+/* The bridge drawings are drawn wider than the others (1200 units): one heavier line keeps them legible here. */
+.guide-hero__art [class*="drawing--bridge-"] .d-ink{stroke-width:2.6}
+
+/* ---- guide body ------------------------------------------------------------------------ */
+/* One grid, in reading order: in short, on this page, the guide, its sources. On wide screens "on this page"
+   moves to its own column and stays in view; on narrow screens it sits under "in short". */
+.guide{display:grid;grid-template-columns:minmax(0,72ch) 260px;justify-content:space-between;column-gap:clamp(32px,6vw,96px);
+  align-items:start;margin-top:clamp(40px,6vw,80px);padding:0 var(--gutter)}
+.guide > .in-short,.guide > .guide__body,.guide > .guide__sources{grid-column:1}
+.guide > .toc{grid-column:2;grid-row:1 / span 3;position:sticky;top:96px}
+.in-short{padding:clamp(20px,2.6vw,30px);border:1px solid var(--rule);border-left:4px solid var(--leaf);border-radius:4px var(--radius-glass) var(--radius-glass) 4px;background:var(--white)}
+.in-short__title{font-size:var(--text-h3);letter-spacing:-.02em}
+.in-short ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px}
+.in-short li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;line-height:1.5}
+.in-short svg{width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.guide__body{margin-top:clamp(32px,4vw,48px)}
+.guide__section{scroll-margin-top:96px}
+.guide__section + .guide__section{margin-top:clamp(36px,4vw,52px)}
+.guide__section h2{font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.025em}
+.guide__body p,.guide__body ul{margin-top:16px;font-size:var(--text-lead);line-height:1.65}
+.guide__body ul{padding-left:1.2em}
+.guide__body li + li{margin-top:8px}
+.guide__body li::marker{color:var(--leaf)}
+.guide__body a{color:var(--leaf-text);text-underline-offset:4px}
+.guide__body strong{font-weight:700;color:var(--ink)}
+.guide__note{padding:14px 18px;border-left:3px solid var(--ink);background:var(--faint);font-size:var(--text-base)}
+.guide__body .guide__note{font-size:var(--text-base)}
+.guide__note a{color:var(--ink);text-decoration-thickness:1.5px}
+
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;border:1.5px solid var(--ink);border-radius:var(--radius-glass);overflow:hidden;background:var(--white)}
+.compare__col{padding:clamp(18px,2.4vw,28px)}
+.compare__col + .compare__col{border-left:1px solid var(--rule)}
+.compare__label{display:flex;align-items:center;gap:10px;font:500 15px var(--font-draft);color:var(--leaf-text)}
+.compare__label::before{content:"";width:14px;height:14px;border:1.5px solid var(--ink);background:var(--wash-3)}
+.compare__col + .compare__col .compare__label::before{background:var(--wash-4)}
+.guide__body .compare p{margin-top:10px;font-size:var(--text-base);line-height:1.6}
+
+.guide__sources{margin-top:clamp(44px,5vw,64px);padding-top:20px;border-top:1.5px solid var(--ink)}
+.guide__sources h2{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em}
+.guide__sources ul{list-style:none;padding:0;margin-top:10px}
+.guide__sources li{padding:10px 0;border-top:1px solid var(--rule)}
+.guide__sources li:first-child{border-top:0}
+.guide__sources a{color:var(--leaf-text);font-weight:600;text-underline-offset:4px}
+.guide__checked{margin-top:14px;font-size:var(--text-sm);color:var(--muted);max-width:64ch}
+
+.toc__title{font:500 15px var(--font-draft);color:var(--leaf-text)}
+.toc ul{list-style:none;padding:0;margin-top:10px;border-left:1.5px solid var(--rule)}
+.toc a{display:block;padding:8px 0 8px 16px;margin-left:-1.5px;border-left:1.5px solid transparent;color:var(--muted);
+  font:600 var(--text-sm)/1.35 var(--font-head);text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--leaf)}
+
+.guide-next{margin:var(--section) var(--gutter) 0;padding:clamp(24px,3.4vw,44px);border:1.5px solid var(--ink);border-radius:var(--radius-glass);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.guide-next__title{font-size:var(--text-h3);letter-spacing:-.02em}
+.guide-next p{margin-top:6px;color:var(--muted);max-width:56ch}
+.guide-next .actions{grid-row:1 / span 2;grid-column:2}
+
+@media (max-width:980px){
+  .guide-hero--art{grid-template-columns:1fr}
+  .guide{grid-template-columns:minmax(0,1fr)}
+  .guide > .toc{grid-column:1;grid-row:auto;position:static;margin-top:28px}
+  .sources__groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-next{grid-template-columns:1fr}
+  .guide-next .actions{grid-row:auto;grid-column:auto}
+}
+@media (max-width:640px){
+  .guide-hero__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-hero__lead,.guide__body p,.guide__body ul{font-size:var(--text-base)}
+  .compare{grid-template-columns:1fr}
+  .compare__col + .compare__col{border-left:0;border-top:1px solid var(--rule)}
+  .watch__item{grid-template-columns:1fr}
+  .watch__meta{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sources__groups{grid-template-columns:1fr}
+}
