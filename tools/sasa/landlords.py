@@ -76,8 +76,8 @@ def steps(letter="D"):
 def protected(letter="E"):
     """What each registration means for a landlord, in plain words."""
     p = DATA_LL["protected"]
-    items = "".join(f'<li><h3 class="protect__title">{escape(i["title"])}</h3><p class="protect__text">{escape(i["text"])}</p></li>'
-                    for i in p["items"])
+    items = "".join(f'<li>{icon(i["icon"], "hex")}<div><h3 class="protect__title">{escape(i["title"])}</h3>'
+                    f'<p class="protect__text">{escape(i["text"])}</p></div></li>' for i in p["items"])
     return (f'<section class="protect" aria-labelledby="protect-title">'
             f'{section_head(letter, p["title"], p["lead"], heading_id="protect-title")}'
             f'<ul class="protect__list">{items}</ul></section>')

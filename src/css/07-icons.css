@@ -1,0 +1,6 @@
+/* Feature icons: a line icon inside the brand hexagon ({{icon:name:hex}}, icons.icon(name, "hex")). */
+.hex-icon{display:block;width:52px;height:56px;flex:none;color:var(--leaf-text)}
+.hex-icon svg{display:block;width:100%;height:100%;overflow:visible}
+.hex-icon__frame{fill:var(--mint);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.hex-icon svg svg{stroke-width:1.7}
+@media (max-width:640px){.hex-icon{width:44px;height:48px}}

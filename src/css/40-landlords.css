@@ -64,7 +64,7 @@
 
 /* ---- E: protected and accountable ----------------------------------------- */
 .protect__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
-.protect__list li{padding:20px 0;border-top:1px solid var(--rule)}
+.protect__list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-top:1px solid var(--rule)}
 .protect__title{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
 .protect__text{margin-top:6px;color:var(--muted);max-width:52ch}
 
