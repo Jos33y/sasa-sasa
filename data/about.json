@@ -1,0 +1,65 @@
+{
+  "_how": "The About sheet (/about/). Words only; tools/sasa/about.py decides the markup. Items marked as drafts in SASA-confirmations.md (points 57 and 58) wait on Baba. The founder's name, photo and links come from site.json and people.json.",
+  "hero": {
+    "title": "The people behind SASA Properties.",
+    "lead": "We let and look after homes across South Wales, Bristol and Lagos. Founded in Cardiff by Babatunde Agbosasa, with a team in each country.",
+    "talk": "Message the UK team",
+    "talk_wa": "Hello SASA Properties, I found you on your website and I would like to ask about your services.",
+    "book": "Book a consultation",
+    "glance": "At a glance",
+    "rows": [
+      {"href": "#founder", "name": "The founder", "detail": "Baba Agbosasa, MSc, MBA"},
+      {"href": "#story", "name": "Since 2020", "detail": "How we got here"},
+      {"href": "#registered", "name": "Registered", "detail": "In the UK and Lagos"}
+    ]
+  },
+  "founder": {
+    "title": "The founder.",
+    "story": [
+      "Babatunde Agbosasa, known to clients as Baba, founded SASA Properties in Cardiff in 2020.",
+      "His work in property brings together formal training in real estate management with hands-on work in the UK: finding properties, viewing them, working out what they will earn, agreeing terms with landlords and managing homes day to day.",
+      "He specialises in rent to rent and HMOs, and shares what he knows through consultations, free guides and the Investors Hub."
+    ],
+    "record_title": "Record",
+    "record": [
+      {"label": "Qualifications", "value": "BSc, MSc Real Estate Management, MBA"},
+      {"label": "Specialism", "value": "Rent to rent and HMOs"},
+      {"label": "Based", "value": "Cardiff, with a team in Lagos"}
+    ],
+    "ways_title": "How he runs SASA",
+    "ways": [
+      "Know every landlord and tenant personally.",
+      "Inspect every home in person.",
+      "Fix problems before they grow.",
+      "Always be easy to reach."
+    ],
+    "instagram": "Follow Baba on Instagram",
+    "book": "Book a consultation"
+  },
+  "story": {
+    "title": "How we got here.",
+    "lead": "Kept like the revisions on a drawing: each line is a change to the record, the latest at the bottom.",
+    "cols": ["Rev", "Year", "What changed"],
+    "current": "Current",
+    "items": [
+      {"year": "2020", "text": "Baba starts the business in Cardiff, letting and looking after homes."},
+      {"year": "2021", "text": "The first Property Investment Blueprint event for investors."},
+      {"year": "2023", "text": "Weekly Saturday sessions on Zoom for investors begin."},
+      {"year": "2024", "text": "The business begins trading as SASA Properties."},
+      {"year": "2025", "text": "Live sessions on Instagram, including investing across the UK and Nigeria."},
+      {"year": "2026", "text": "SASA Property Group Ltd is incorporated in England and Wales, and now runs SASA Properties."}
+    ]
+  },
+  "registered": {
+    "title": "Registered and accountable.",
+    "lead": "Every registration we hold, and what it means for you.",
+    "items": [
+      {"icon": "licence", "title": "Licensed in Wales", "text": "Registered and licensed with Rent Smart Wales, as the law requires for anyone letting or managing homes in Wales."},
+      {"icon": "scales", "title": "Independent redress", "text": "Members of the Property Redress Scheme, so you have an independent body to turn to if a complaint is not resolved."},
+      {"icon": "lock", "title": "Deposits protected", "text": "Tenant deposits are held with the Deposit Protection Service, a government approved scheme."},
+      {"icon": "globe", "title": "Registered in Lagos", "text": "Registered with LASRERA, the Lagos State Real Estate Regulatory Authority, and with AEAN."},
+      {"icon": "users", "title": "Members and insured", "text": "Members of the NRLA and UKALA, and insured with Hiscox and Direct Line."},
+      {"icon": "shield", "title": "Your details", "text": "Registered with the ICO, the UK's data regulator.", "link": {"href": "/privacy/", "text": "How we use your details."}}
+    ]
+  }
+}

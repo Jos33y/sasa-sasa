@@ -11,6 +11,7 @@
   {{nigeria:hero}} {{nigeria:abroad:B}} ...      Nigeria sheet sections (sasa/nigeria.py)
   {{learn:hero}} {{learn:watch:C}} ...           Learn hub sections (sasa/learn.py); guides are built by sasa/guide.py
   {{faq_page:hero}} {{faq_page:list:B}}          the FAQ hub (sasa/faq_page.py)
+  {{about:hero}} {{about:founder:B}} ...         About sections (sasa/about.py)
   {{guides:E:investors}}               guides for one page, with that page's copy
   {{listings:C:uk}}                    listings for one country, with that page's copy
   {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}} {{listings:G}} {{talk:H}}  home sections, with their detail letter
@@ -20,7 +21,7 @@
 """
 import re
 
-from . import components, drawing, faq_page, investors, landlords, learn, nigeria, rent
+from . import about, components, drawing, faq_page, investors, landlords, learn, nigeria, rent
 from .config import SITE, wa_url
 from .icons import icon
 from .layout import sheet_edge, title_block
@@ -61,6 +62,7 @@ HANDLERS = {
     "nigeria": nigeria.render,
     "learn": learn.render,
     "faq_page": faq_page.render,
+    "about": about.render,
     "wa": wa_url,
     "sheet_edge": lambda a: sheet_edge(),
     "site": _site,

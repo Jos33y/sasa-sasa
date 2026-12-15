@@ -2,6 +2,12 @@
    (the disclosure styles come from 38-sheet-parts.css), an empty state, then talk to us. */
 
 .faq-hero{padding:clamp(36px,5vw,64px) var(--gutter) clamp(24px,4vw,44px)}
+/* Wide screens: the title block sits in the empty space beside the hero, level with the filters, so the
+   questions start straight after the cover sheet. */
+@media (min-width:1101px){
+  .faq-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .faq-top__block{padding-bottom:clamp(24px,4vw,44px)}
+}
 .faq-hero__title{font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.035em;max-width:14ch}
 .faq-hero__lead{margin-top:18px;font-size:var(--text-lead);line-height:1.55;max-width:46ch}
 
@@ -20,7 +26,7 @@
 .faq-filter__btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .faq-filter__btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 
-.faq-all{margin-top:clamp(40px,6vw,72px);padding:0 var(--gutter)}
+.faq-all{margin-top:clamp(32px,4vw,52px);padding:0 var(--gutter)}
 .faq-group{max-width:920px}
 .faq-group + .faq-group{margin-top:clamp(40px,5vw,64px)}
 .faq-group[hidden]{display:none}

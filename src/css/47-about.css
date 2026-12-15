@@ -1,0 +1,53 @@
+/* Sheet 07, About. B the founder: portrait, story, and a notes column (record and how he works), like the notes
+   beside a drawing. C the story as a revision schedule: Rev, Year, What changed, the latest row current.
+   The hero and D come from 38-sheet-parts.css. */
+
+.ab-founder,.revisions{margin-top:var(--section);padding:0 var(--gutter)}
+
+.ab-founder__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.4fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.ab-founder__portrait{margin:0;border:1.5px solid var(--ink);padding:10px;background:var(--paper)}
+.ab-founder__portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ab-founder__portrait figcaption{font:400 14px var(--font-draft);color:var(--leaf-text);padding-top:8px}
+.ab-founder__story{display:grid;gap:16px;max-width:54ch}
+.ab-founder__story p:first-child{font-size:var(--text-lead);line-height:1.45}
+.ab-founder__story .actions{margin-top:12px}
+.ab-founder__notes{border-top:1.5px solid var(--ink);padding-top:16px}
+.ab-founder__notes-title{font:500 14px var(--font-draft);color:var(--leaf-text)}
+.ab-founder__notes-title + *{margin-top:10px}
+.ab-founder__notes-title:not(:first-child){margin-top:28px}
+.ab-founder__record div{padding:10px 0;border-bottom:1px solid var(--rule)}
+.ab-founder__record dt{font-size:var(--text-sm);color:var(--muted)}
+.ab-founder__record dd{margin:2px 0 0;font-weight:600}
+.ab-founder__ways{list-style:none;padding:0;display:grid;gap:0}
+.ab-founder__ways li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--rule)}
+.ab-founder__ways li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border:1.5px solid var(--leaf);transform:rotate(45deg)}
+
+.revisions__wrap{margin-top:clamp(28px,4vw,48px);max-width:1080px;border:1.5px solid var(--ink)}
+.revisions__table{width:100%;border-collapse:collapse}
+.revisions__table th,.revisions__table td{padding:14px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--rule)}
+.revisions__table thead th{border-top:0;border-bottom:1.5px solid var(--ink);font:500 14px var(--font-draft);color:var(--leaf-text)}
+.revisions__table tbody th{width:72px;font:600 var(--text-base) var(--font-draft)}
+.revisions__table tbody td:nth-child(2){width:96px;font-family:var(--font-draft);font-weight:500}
+.revisions__table tbody tr:first-child th,.revisions__table tbody tr:first-child td{border-top:0}
+.revisions__table thead th:not(:last-child),.revisions__table tbody th,.revisions__table tbody td:nth-child(2){border-right:1px solid var(--rule)}
+.revisions__table .is-current{background:var(--faint)}
+.revisions__table .is-current td:last-child{font-weight:600}
+.revisions__current{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:var(--radius-pill);background:var(--ink);color:var(--white);font:500 13px var(--font-draft);vertical-align:2px}
+
+@media (max-width:1100px){
+  .ab-founder__grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .ab-founder__notes{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,64px)}
+  .ab-founder__notes-title{grid-row:1}
+  .ab-founder__notes-title:not(:first-child){margin-top:0}
+  .ab-founder__record{grid-row:2;grid-column:1}
+  .ab-founder__ways{grid-row:2;grid-column:2}
+}
+@media (max-width:760px){
+  .ab-founder__grid{grid-template-columns:1fr}
+  .ab-founder__portrait{max-width:300px}
+  .ab-founder__notes{display:block}
+  .ab-founder__notes-title:not(:first-child){margin-top:28px}
+  .revisions__table th,.revisions__table td{padding:12px}
+  .revisions__table tbody th{width:44px}
+  .revisions__table tbody td:nth-child(2){width:64px}
+}
