@@ -206,6 +206,7 @@
       done.querySelector('[data-fallback]').hidden = sent;
       if (sent) {
         forget();
+        document.dispatchEvent(new CustomEvent('sasa:sent'));
       } else {
         var text = messageText();
         var wa = done.querySelector('[data-send-wa]');

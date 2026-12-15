@@ -123,3 +123,6 @@
   .watch__meta{flex-direction:row;flex-wrap:wrap;align-items:center}
   .sources__groups{grid-template-columns:1fr}
 }
+
+/* Legal pages (sasa/legal.py) reuse the guide layout: no drawing, no sources, no next step. */
+.legal-hero .guide-hero__copy{max-width:860px}

@@ -139,16 +139,9 @@ def _next_step(kind):
             f'<a class="btn btn--line" href="{wa_url("uk")}" data-wa="uk">{icon("whatsapp")}WhatsApp the UK team</a>')
 
 
-def build(key):
-    """Returns (page meta, page body) for one guide."""
-    text = (GUIDES_DIR / f"{key}.md").read_text(encoding="utf-8")
-    meta, blocks = parse(text)
-    if meta.get("key") != key:
-        raise SystemExit(f"guide {key}.md: its key line says {meta.get('key')!r}")
-    listing = {g["key"]: g for g in json.loads((DATA / "guides.json").read_text(encoding="utf-8"))["guides"]}[key]
-    minutes = max(1, round(_words(text) / WORDS_PER_MINUTE))
-
-    # Body: sections in order; the key points and sources come out of the flow into their own places.
+def sections(blocks):
+    """Renders parsed blocks. Returns (key points, sources, toc [(id, title)], body html): the key points and
+    sources come out of the flow into their own places. Shared with the legal pages (sasa/legal.py)."""
     key_points, sources, toc, html, open_section = [], [], [], [], False
     for b in blocks:
         kind = b[0]
@@ -174,6 +167,31 @@ def build(key):
             html.append(f'<div class="compare" role="group" aria-label="{escape(" and ".join(l for l, _ in b[1]))} compared">{cols}</div>')
     if open_section:
         html.append("</section>")
+    return key_points, sources, toc, "".join(html)
+
+
+def toc_nav(toc):
+    return ('<nav class="toc" aria-labelledby="toc-title" data-toc><h2 class="toc__title" id="toc-title">On this page</h2><ul>'
+            + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in toc) + "</ul></nav>")
+
+
+def in_short_box(key_points):
+    if not key_points:
+        return ""
+    return ('<aside class="in-short" aria-labelledby="in-short-title"><h2 class="in-short__title" id="in-short-title">In short</h2>'
+            "<ul>" + "".join(f"<li>{icon('check')}<span>{k}</span></li>" for k in key_points) + "</ul></aside>")
+
+
+def build(key):
+    """Returns (page meta, page body) for one guide."""
+    text = (GUIDES_DIR / f"{key}.md").read_text(encoding="utf-8")
+    meta, blocks = parse(text)
+    if meta.get("key") != key:
+        raise SystemExit(f"guide {key}.md: its key line says {meta.get('key')!r}")
+    listing = {g["key"]: g for g in json.loads((DATA / "guides.json").read_text(encoding="utf-8"))["guides"]}[key]
+    minutes = max(1, round(_words(text) / WORDS_PER_MINUTE))
+
+    key_points, sources, toc, html = sections(blocks)
 
     art = (f'<div class="guide-hero__art drafting-grid">{drawing.build(meta["drawing"])}</div>'
            if meta.get("drawing") else "")
@@ -187,11 +205,8 @@ def build(key):
             f'<p class="guide-hero__lead">{_inline(meta["lead"])}</p>'
             f'<dl class="guide-hero__facts">{facts_html}</dl></div>{art}</section>')
 
-    in_short = ("<aside class=\"in-short\" aria-labelledby=\"in-short-title\"><h2 class=\"in-short__title\" id=\"in-short-title\">In short</h2>"
-                "<ul>" + "".join(f"<li>{icon('check')}<span>{k}</span></li>" for k in key_points) + "</ul></aside>"
-                if key_points else "")
-    toc_html = ('<nav class="toc" aria-labelledby="toc-title" data-toc><h2 class="toc__title" id="toc-title">On this page</h2><ul>'
-                + "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in toc) + "</ul></nav>")
+    in_short = in_short_box(key_points)
+    toc_html = toc_nav(toc)
     src_html = ('<section class="guide__sources" aria-labelledby="sources-title"><h2 id="sources-title">Official sources</h2><ul>'
                 + "".join(f"<li>{s}</li>" for s in sources) + f'</ul><p class="guide__checked">Checked {escape(meta["checked"])}. '
                 f'General information, not legal or financial advice. Rules change: check with the official source or the council '
@@ -213,7 +228,7 @@ def build(key):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, separators=(",", ":"))}</script>' for x in (schema, crumbs))
 
     body = (f'{hero}<div class="title-block-row">{{{{title_block:learn:status=Guide}}}}</div>{{{{sheet_edge}}}}'
-            f'<div class="guide">{in_short}{toc_html}<article class="guide__body">{"".join(html)}</article>{src_html}</div>'
+            f'<div class="guide">{in_short}{toc_html}<article class="guide__body">{html}</article>{src_html}</div>'
             f'{next_html}{ld}')
     page_meta = {"path": listing["path"], "sheet": "learn", "description": listing["line"],
                  "title": f'{meta["title"]}: a guide for {meta["applies"]} | {SITE["name"]}'}

@@ -64,6 +64,8 @@ def run(dist: Path, indexable):
         p.feed(f.read_text(encoding="utf-8"))
         text = " ".join(p.text)
         low = text.lower()
+        if "{{" in text or "[[" in text:
+            errors.append(f"{rel}: a placeholder was not filled ({{{{...}}}} or [[...]] in the visible text)")
         for ch, name in DASHES.items():
             if ch in text:
                 errors.append(f"{rel}: contains an {name}")

@@ -27,33 +27,13 @@ const WINDOW = 3600;           // seconds
 const MIN_MS = 3000;           // a person cannot fill the form faster than this
 
 // ---------------------------------------------------------------------------------------------------------------
-// Settings
+// Settings: sasa_settings() in sasa-lib.php, shared with track.php and /status/.
+
+require __DIR__ . '/sasa-lib.php';
 
 function settings(): array
 {
-    $defaults = [
-        'to' => 'admin@bosasaglobal.com',
-        'from' => 'website@bosasaglobal.com',
-        'from_name' => 'SASA Properties website',
-        'smtp_host' => '',          // e.g. mail.bosasaglobal.com; empty uses PHP mail()
-        'smtp_port' => 465,
-        'smtp_secure' => 'ssl',     // ssl (port 465), tls (STARTTLS, port 587) or none (testing only)
-        'smtp_user' => '',
-        'smtp_pass' => '',
-        'smtp_verify' => true,      // check the mail server's certificate
-        'rate_dir' => '',           // where send counts are kept; empty uses the system temp folder
-        'salt' => 'sasa',           // mixed into the stored visitor key, so stored keys are not plain addresses
-    ];
-    $root = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/') : __DIR__;
-    foreach ([getenv('SASA_MAIL_CONFIG') ?: '', dirname($root) . '/sasa-mail.php', dirname(__DIR__) . '/sasa-mail.php'] as $file) {
-        if ($file !== '' && is_file($file)) {
-            $custom = include $file;
-            if (is_array($custom)) {
-                return array_merge($defaults, $custom);
-            }
-        }
-    }
-    return $defaults;
+    return sasa_settings();
 }
 
 // ---------------------------------------------------------------------------------------------------------------

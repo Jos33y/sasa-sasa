@@ -13,12 +13,13 @@ RewriteRule ^(uk-services|find-a-home|nigeria-services|about|privacy)/index\.htm
 
 # Folders without a trailing slash
 DirectorySlash On
+DirectoryIndex index.html index.php
 
 ErrorDocument 404 /404.html
 
-# send.php reads the form definitions; nobody else needs them. Mail settings never live in this folder,
-# but refuse them anyway in case a copy is uploaded here by mistake.
-<FilesMatch "^(send-forms\.json|sasa-mail.*\.php)$">
+# send.php reads the form definitions and sasa-lib.php; /status/ reads pages.json. Nobody else needs them.
+# Mail settings never live in this folder, but refuse them anyway in case a copy is uploaded here by mistake.
+<FilesMatch "^(send-forms\.json|sasa-mail.*\.php|sasa-lib\.php|pages\.json)$">
   Require all denied
 </FilesMatch>
 

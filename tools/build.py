@@ -19,6 +19,7 @@ Sources
   src/guides/*.md    the Learn guides (format in tools/sasa/guide.py); a guide without a file stays in preparation
   public/            copied as is (fonts, images, favicons, .htaccess, send.php)
   data/forms.json    copied to send-forms.json for send.php (the form definitions; not reachable from the web)
+  status/pages.json  page names for /status/ (public/status/index.php), from the sheets, guides and extra pages
   tools/sasa/        the builder: layout (shared exterior), components, drawing library, checks
 
 Sheets in data/site.json without a page yet get a "sheet in preparation" page, so every link works.
@@ -121,6 +122,10 @@ def build():
     for entry in SHEETS + EXTRA_PAGES:
         if entry["path"] not in built:
             placeholder(entry)
+
+    # /status/ shows page names, not just addresses.
+    labels = {e["path"]: e["label"] for e in SHEETS + EXTRA_PAGES}
+    (DIST / "status" / "pages.json").write_text(json.dumps(labels, ensure_ascii=False), encoding="utf-8")
 
     today = datetime.date.today().isoformat()
     urls = "\n".join(f"<url><loc>{SITE['url']}{u}</loc><lastmod>{today}</lastmod></url>" for u in sorted(indexable))

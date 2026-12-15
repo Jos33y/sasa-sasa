@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /status/
 
 Sitemap: https://bosasaglobal.com/sitemap.xml
