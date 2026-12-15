@@ -1,5 +1,5 @@
 {
-  "_how": "Every form the site sends through send.php. The page renders its fields from here (tools/sasa/forms.py), the browser checks them (src/js/20-form.js) and send.php checks them again from the same file before anything is emailed. Change a field here and all three follow. type: text, email, tel, number, textarea, select, choice. max: longest answer accepted. student_label: shown instead of label when work is Student.",
+  "_how": "Every form the site sends through send.php. The page renders its fields from here (tools/sasa/forms.py), the browser checks them (src/js/20-form.js) and send.php checks them again from the same file before anything is emailed. Change a field here and all three follow. type: text, email, tel, number, textarea, select, choice. max: longest answer accepted. student_label: shown instead of label when work is Student. optional_when: {\"work\": [\"Not working\"]} makes a required field optional when another answer is one of those values (page label, browser check and send.php all follow it).",
   "request": {
     "page": "/find-a-home/",
     "subject": "Accommodation request: {name}, {area}",
@@ -120,7 +120,12 @@
             "student_label": "Course of study",
             "required": true,
             "max": 120,
-            "error": "Enter your job title, or your course if you are a student."
+            "error": "Enter your job title, or your course if you are a student.",
+            "optional_when": {
+              "work": [
+                "Not working"
+              ]
+            }
           },
           {
             "name": "employer",
@@ -129,7 +134,12 @@
             "student_label": "University or college",
             "required": true,
             "max": 120,
-            "error": "Enter your employer, or your university if you are a student."
+            "error": "Enter your employer, or your university if you are a student.",
+            "optional_when": {
+              "work": [
+                "Not working"
+              ]
+            }
           },
           {
             "name": "gender",

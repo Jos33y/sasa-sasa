@@ -31,3 +31,4 @@ s30  2026-12-15  Speed and SEO pass: titles, descriptions, structured data, asse
 s31  2026-12-15  21-screen check: tap targets, reduced-motion north arrow, FAQ placeholder, check script
 s32  2026-12-15  Live check: index.html redirects at every depth, HSTS, JavaScript caching
 s33  2026-12-15  Request form endings centred, steps hidden once finished
+s34  2026-12-15  Request form: job title and employer optional when not working

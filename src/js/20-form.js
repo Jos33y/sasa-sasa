@@ -51,6 +51,12 @@
     }
 
     function isStudent() { return value('work') === 'Student'; }
+    // optional_when in data/forms.json: a required field stops being required while another answer has one of the listed values.
+    function optionalNow(f) {
+      var o = f.optional_when;
+      return !!o && Object.keys(o).some(function (k) { return o[k].indexOf(value(k)) !== -1; });
+    }
+    function needed(f) { return !!f.required && !optionalNow(f); }
     function labelOf(f) { return (isStudent() && f.student_label) || f.label; }
     function shown(f, v) { return f.summary ? f.summary.replace('{value}', v) : v; }
 
@@ -58,12 +64,21 @@
       each(form.querySelectorAll('[data-label]'), function (s) {
         s.textContent = isStudent() ? s.getAttribute('data-label-student') : s.getAttribute('data-label');
       });
+      fields.forEach(function (f) {
+        if (!f.optional_when) return;
+        var wrap = form.querySelector('[data-field="' + f.name + '"]');
+        if (!wrap) return;
+        var note = wrap.querySelector('[data-optional-note]');
+        if (note) note.hidden = needed(f);
+        each(wrap.querySelectorAll('input, select, textarea'), function (el) { el.required = needed(f); });
+        if (!needed(f) && !value(f.name)) mark(f, '');
+      });
     }
 
     // ---- checking --------------------------------------------------------------
     function problem(f) {
       var v = value(f.name);
-      if (!v) return f.required ? f.error : '';
+      if (!v) return needed(f) ? f.error : '';
       if (f.type === 'email' && !EMAIL.test(v)) return f.error;
       if (f.type === 'tel' && !TEL.test(v)) return f.error;
       if (f.type === 'number') {

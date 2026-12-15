@@ -76,6 +76,18 @@ function reply(int $status, array $payload, string $back = '/'): void
 // ---------------------------------------------------------------------------------------------------------------
 // Checking answers
 
+/** optional_when in send-forms.json: a required field is optional while another answer has one of the listed values. */
+function optional_now(array $f, array $in): bool
+{
+    foreach (($f['optional_when'] ?? []) as $other => $values) {
+        $given = $in[$other] ?? '';
+        if (is_string($given) && in_array(clean($given, false), (array) $values, true)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function clean(string $v, bool $multiline): string
 {
     $v = str_replace(["\r\n", "\r"], "\n", $v);
@@ -103,7 +115,7 @@ function check(array $spec, array $in): array
             $v = clean((string) $raw, $f['type'] === 'textarea');
             $bad = false;
             if ($v === '') {
-                $bad = !empty($f['required']);
+                $bad = !empty($f['required']) && !optional_now($f, $in);
             } elseif (isset($f['max']) && $f['type'] !== 'number' && length($v) > (int) $f['max']) {
                 $bad = true;
             } else {

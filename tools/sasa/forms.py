@@ -27,6 +27,9 @@ def _hint_error(fid, f):
 def _label_text(f):
     """The visible label, plus the student wording for fields that change with the work status."""
     optional = "" if f.get("required") else ' <span class="field__optional">(optional)</span>'
+    if f.get("required") and f.get("optional_when"):
+        # Required unless another answer says otherwise (optional_when); 20-form.js shows this note then.
+        optional = ' <span class="field__optional" data-optional-note hidden>(optional)</span>'
     if f.get("student_label"):
         return (f'<span data-label="{escape(f["label"])}" data-label-student="{escape(f["student_label"])}">'
                 f'{escape(f["label"])}</span>{optional}')
