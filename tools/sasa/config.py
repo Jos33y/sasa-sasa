@@ -1,5 +1,4 @@
 """Paths, version and the site data every module shares."""
-import datetime
 import json
 from pathlib import Path
 
@@ -10,7 +9,16 @@ DATA = ROOT / "data"
 DIST = ROOT / "dist"
 
 SITE = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
-VERSION = datetime.date.today().strftime("%Y%m%d")
+_HASHES = {}
+
+
+def asset_url(path):
+    """/assets/css/site.css -> /assets/css/site.css?v=<first 10 of its SHA-256>. Built from the file's contents,
+    so a browser holding an older copy (cached for a year) always fetches a changed file, even twice in a day."""
+    if path not in _HASHES:
+        import hashlib
+        _HASHES[path] = hashlib.sha256((DIST / path.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={_HASHES[path]}"
 SHEETS = SITE["sheets"]
 SHEET_BY_KEY = {s["key"]: s for s in SHEETS}
 

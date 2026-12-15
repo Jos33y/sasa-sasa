@@ -21,4 +21,5 @@
 .talk__more a:hover{text-decoration-color:var(--leaf-light)}
 
 @media (max-width:760px){.talk__teams{grid-template-columns:1fr}}
-@media (max-width:640px){.talk{padding:0 calc(var(--gutter) * .5)}.talk__more{flex-direction:column}}
+/* Phones: the panel runs to the screen edge and its text lines up with the page text. */
+@media (max-width:640px){.talk{padding:0}.talk__panel{padding:44px var(--gutter)}.talk__more{flex-direction:column}}

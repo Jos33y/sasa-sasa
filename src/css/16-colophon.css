@@ -1,6 +1,7 @@
 /* Footer, styled as the sheet's colophon with a scale bar. */
-.colophon{max-width:var(--max);margin:var(--section) auto 0;padding:48px var(--gutter) 40px;border-top:1.5px solid var(--ink)}
+.colophon{max-width:var(--max);margin:var(--section) auto 0;padding:48px var(--gutter) var(--edge-y);border-top:1.5px solid var(--ink)}
 .colophon__grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.colophon__brand img{--logo-h:60px}
 .colophon__brand p{max-width:34ch;margin:16px 0;font-size:var(--text-sm)}
 .colophon h2{font:500 var(--text-sm) var(--font-draft);color:var(--leaf-text);letter-spacing:0;margin-bottom:12px}
 .colophon ul{list-style:none;padding:0;font-size:var(--text-sm);display:grid;gap:8px}

@@ -1,6 +1,7 @@
 ---
 key: owning-property-in-lagos
 title: Owning property in Lagos
+seo_title: Owning property in Lagos: a guide
 lead: How land ownership works in Lagos, the title documents to check before you pay, how to perfect your title after you buy, and how to let and look after a property when you live abroad.
 for: Owners and buyers, at home and abroad
 applies: Lagos State

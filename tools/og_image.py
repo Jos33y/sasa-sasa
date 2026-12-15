@@ -34,7 +34,7 @@ def page():
   .og__refs span{{background:var(--paper);padding:0 5px;transform:translateY(-55%)}}
   .og__refs--top{{top:0}} .og__refs--bottom{{bottom:0}} .og__refs--bottom span{{transform:translateY(45%)}}
   .og__copy{{position:absolute;left:62px;top:58px;width:640px}}
-  .og__logo{{width:230px;height:auto;display:block}}
+  .og__logo{{width:230px;height:auto;display:block;margin-left:-17px}}  /* clear space, so the ink meets the text edge */
   .og__tag{{margin-top:44px;font:800 76px/.98 var(--font-head);letter-spacing:-.035em;color:var(--ink)}}
   .og__tag span{{display:block}}
   .og__domain{{position:absolute;left:62px;bottom:46px;font:500 22px var(--font-draft);color:var(--leaf-text)}}

@@ -3,6 +3,7 @@
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{background:var(--paper);color:var(--ink);font:400 var(--text-base)/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-size-adjust:100%}
 body{min-height:100vh;padding:calc(var(--frame-inset) + 9px)}
+@media (max-width:640px){body{padding-inline:0}}
 img,svg,picture{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -12,3 +13,6 @@ button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--font-head);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sheet{max-width:var(--max);margin:0 auto}
+/* The logo file keeps its clear space (24 of 160 units on the left). Pull the image back by that much,
+   so the hexagon's ink sits on the text edge like every other line on the page. Height comes from --logo-h. */
+.logo-edge{height:var(--logo-h);width:auto;max-width:none;margin-left:calc(var(--logo-h) * -.19)}

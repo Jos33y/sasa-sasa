@@ -5,6 +5,7 @@ The guide files use a small, plain format, so the studio or Baba can edit the wo
   ---                                   header: key: value lines
   key: rent-to-rent                     must match data/guides.json
   title: Rent to rent
+  seo_title: Rent to rent guide          optional: the search title when "<title>: a guide for <applies>" runs past 60 characters
   lead: One or two sentences under the title.
   for: Landlords and investors
   applies: Wales and England
@@ -222,16 +223,16 @@ def build(key):
               "publisher": {"@type": "Organization", "name": SITE.get("legal_name", SITE["name"]), "url": SITE["url"]}}
     if not schema["dateModified"]:
         schema.pop("dateModified")
-    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Learn", "item": SITE["url"] + "/learn/"},
-        {"@type": "ListItem", "position": 2, "name": meta["title"], "item": url}]}
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, separators=(",", ":"))}</script>' for x in (schema, crumbs))
+    # Breadcrumbs (Home > Learn > guide) come from layout.py, like every other page.
+    ld = f'<script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script>'
 
     body = (f'{hero}<div class="title-block-row">{{{{title_block:learn:status=Guide}}}}</div>{{{{sheet_edge}}}}'
             f'<div class="guide">{in_short}{toc_html}<article class="guide__body">{html}</article>{src_html}</div>'
             f'{next_html}{ld}')
+    # seo_title (optional in the guide header) keeps the search title near 60 characters.
+    search_title = meta.get("seo_title") or f'{meta["title"]}: a guide for {meta["applies"]}'
     page_meta = {"path": listing["path"], "sheet": "learn", "description": listing["line"],
-                 "title": f'{meta["title"]}: a guide for {meta["applies"]} | {SITE["name"]}'}
+                 "title": f'{search_title} | {SITE["name"]}', "og_type": "article", "modified": meta.get("checked_iso", "")}
     return page_meta, body
 
 

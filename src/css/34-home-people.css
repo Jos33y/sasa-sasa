@@ -1,7 +1,7 @@
 /* Home, detail E: the founder and what clients say. Plain and personal: a real portrait, real names. */
 .people{margin-top:var(--section);padding:0 var(--gutter)}
-.people__founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:var(--head-gap)}
-.people__portrait{margin:0;border:1.5px solid var(--ink);padding:10px;max-width:400px;background:var(--paper)}
+.people__founder{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:var(--head-gap)}
+.people__portrait{margin:0;border:1.5px solid var(--ink);padding:10px;background:var(--paper)}
 .people__portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .people__portrait figcaption{font:400 14px var(--font-draft);color:var(--leaf-text);padding-top:8px}
 .people__name{font-size:var(--text-h2);letter-spacing:-.03em;line-height:1}
@@ -33,3 +33,4 @@
   .people__founder{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .people__portrait{max-width:240px}
 }
+@media (min-width:1900px){.people__founder{grid-template-columns:minmax(0,480px) minmax(0,1fr)}}

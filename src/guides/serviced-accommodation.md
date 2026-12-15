@@ -1,6 +1,7 @@
 ---
 key: serviced-accommodation
 title: Serviced accommodation
+seo_title: Serviced accommodation in Wales and England
 lead: How short stays compare with long lets, and the planning, registration, tax and fire safety points to check before you take your first booking.
 for: Landlords and investors
 applies: Wales and England

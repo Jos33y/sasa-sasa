@@ -4,7 +4,7 @@ The story is set as a drawing's revision schedule: one revision letter per chang
 import json
 from html import escape
 
-from .components import section_head
+from .components import portrait, section_head
 from .config import DATA, SITE
 from .sheet_parts import calm_hero, protections, wa_action
 
@@ -20,6 +20,17 @@ def hero():
                      h["glance"], [(r["href"], r["name"], r["detail"]) for r in h["rows"]])
 
 
+def _person():
+    """Schema for Baba, from confirmed facts only: name, what clients call him, role, company, photo, Instagram, specialism."""
+    person = SITE["founder"]
+    data = {"@context": "https://schema.org", "@type": "Person", "name": person["name"], "alternateName": "Baba",
+            "jobTitle": "Founder", "image": SITE["url"] + person["photo"] + ".jpg",
+            "worksFor": {"@type": "RealEstateAgent", "name": SITE["name"], "legalName": SITE["legal_name"], "url": SITE["url"] + "/"},
+            "sameAs": [SITE["social"]["instagram_founder"]], "knowsAbout": ["Rent to rent", "HMOs", "Property management"],
+            "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": c} for c in person["credentials"].split(", ")]}
+    return f'<script type="application/ld+json">{json.dumps(data, separators=(",", ":"))}</script>'
+
+
 def founder(letter="B"):
     """The founder's story in a reading column, beside his portrait and a short record of facts."""
     f, person = AB["founder"], SITE["founder"]
@@ -29,16 +40,16 @@ def founder(letter="B"):
     return (f'<section class="ab-founder" id="founder" aria-labelledby="founder-title">'
             f'{section_head(letter, f["title"], heading_id="founder-title")}'
             f'<div class="ab-founder__grid">'
-            f'<figure class="ab-founder__portrait"><picture><source srcset="{person["photo"]}.webp" type="image/webp">'
-            f'<img src="{person["photo"]}.jpg" alt="Babatunde Agbosasa, founder of SASA Properties" width="960" height="1200" loading="lazy" decoding="async">'
-            f'</picture><figcaption>{escape(person["name"])}</figcaption></figure>'
+            f'<figure class="ab-founder__portrait">'
+            f'{portrait("Babatunde Agbosasa, founder of SASA Properties", "(min-width:1900px) 520px, (max-width:760px) 280px, 30vw")}'
+            f'<figcaption>{escape(person["name"])}</figcaption></figure>'
             f'<div class="ab-founder__story">{story}'
             f'<div class="actions"><a class="btn btn--line" href="{SITE["social"]["instagram_founder"]}"{NEW_TAB}>{escape(f["instagram"])}</a>'
             f'<a class="btn btn--line" href="{SITE["social"]["calendly"]}"{NEW_TAB}>{escape(f["book"])}</a></div></div>'
             f'<aside class="ab-founder__notes" aria-label="About Baba">'
             f'<h3 class="ab-founder__notes-title">{escape(f["record_title"])}</h3><dl class="ab-founder__record">{record}</dl>'
             f'<h3 class="ab-founder__notes-title">{escape(f["ways_title"])}</h3><ul class="ab-founder__ways">{ways}</ul></aside>'
-            f'</div></section>')
+            f'</div></section>{_person()}')
 
 
 def story(letter="C"):

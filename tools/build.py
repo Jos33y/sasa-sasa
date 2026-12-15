@@ -25,7 +25,6 @@ Sources
 Sheets in data/site.json without a page yet get a "sheet in preparation" page, so every link works.
 The build fails if a quality check fails (see tools/sasa/checks.py).
 """
-import datetime
 import json
 import re
 import shutil
@@ -45,8 +44,19 @@ EXTRA_PAGES = ([{"key": "", "path": "/privacy/", "label": "Privacy notice"}]
                + [{"key": "learn", "path": g["path"], "label": g["title"]} for g in GUIDES])
 
 
+def _strip(text, kind):
+    """Comments are for the source, not the download. CSS: every /* */ comment. JS: only whole-line comments
+    (a line that starts with // or a /* */ block), never inside code, where // may be part of a string or URL."""
+    if kind == "css":
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    else:
+        text = re.sub(r"^[ \t]*/\*.*?\*/[ \t]*\n", "", text, flags=re.S | re.M)
+        text = re.sub(r"^[ \t]*//[^\n]*\n", "", text, flags=re.M)
+    return re.sub(r"\n\s*\n+", "\n", text).strip() + "\n"
+
+
 def concat(folder, out):
-    parts = [f"/* {p.name} */\n{p.read_text(encoding='utf-8')}" for p in sorted((SRC / folder).glob(f"*.{folder}"))]
+    parts = [_strip(p.read_text(encoding="utf-8"), folder) for p in sorted((SRC / folder).glob(f"*.{folder}"))]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(parts), encoding="utf-8")
 
@@ -81,13 +91,14 @@ def placeholder(entry):
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(PUBLIC, DIST)
+    # Patch backups (file.backup-sNN, kept until cleanup) must never reach the upload.
+    shutil.copytree(PUBLIC, DIST, ignore=shutil.ignore_patterns("*.backup-s*"))
     # send.php checks every answer against the same form definitions the pages are built from.
     shutil.copyfile(DATA / "forms.json", DIST / "send-forms.json")
     concat("css", DIST / "assets/css/site.css")
     concat("js", DIST / "assets/js/site.js")
 
-    built, indexable, outputs = set(), set(), {}
+    built, indexable, outputs, modified = set(), set(), {}, {}
     sheet_paths = {s["path"]: s["key"] for s in SHEETS}
     for f in sorted((SRC / "pages").glob("*.html")):
         raw = f.read_text(encoding="utf-8")
@@ -118,6 +129,8 @@ def build():
         write(meta, body)
         built.add(meta["path"])
         indexable.add(meta["path"])
+        if meta.get("modified"):
+            modified[meta["path"]] = meta["modified"]
 
     for entry in SHEETS + EXTRA_PAGES:
         if entry["path"] not in built:
@@ -127,8 +140,10 @@ def build():
     labels = {e["path"]: e["label"] for e in SHEETS + EXTRA_PAGES}
     (DIST / "status" / "pages.json").write_text(json.dumps(labels, ensure_ascii=False), encoding="utf-8")
 
-    today = datetime.date.today().isoformat()
-    urls = "\n".join(f"<url><loc>{SITE['url']}{u}</loc><lastmod>{today}</lastmod></url>" for u in sorted(indexable))
+    # Only pages with a real "last changed" date carry one (guides: the day they were checked). A build date on
+    # every page tells search engines everything changed on every build, and they learn to ignore it.
+    urls = "\n".join(f"<url><loc>{SITE['url']}{u}</loc>" + (f"<lastmod>{modified[u]}</lastmod>" if u in modified else "")
+                     + "</url>" for u in sorted(indexable))
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8")

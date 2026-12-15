@@ -3,36 +3,66 @@ WhatsApp panel. Every page is wrapped in exactly this markup."""
 import json
 from html import escape
 
-from .config import SITE, SHEETS, SHEET_BY_KEY, VERSION, sheet_number, wa_url
+from .config import FACTS, SITE, SHEETS, SHEET_BY_KEY, asset_url, sheet_number, wa_url
 from .icons import icon
 
 NAV_KEYS = ["landlords", "rent", "investors", "nigeria", "learn", "about"]
 GRID_COLS = "ABCDEF"
 
 
+def _ld(data):
+    return f'<script type="application/ld+json">{json.dumps(data, separators=(",", ":"))}</script>'
+
+
+def _labels():
+    """Address -> name for breadcrumbs: every sheet, every guide and the privacy notice."""
+    from .config import DATA
+    labels = {s["path"]: s["label"] for s in SHEETS}
+    labels.update({g["path"]: g["title"] for g in json.loads((DATA / "guides.json").read_text(encoding="utf-8"))["guides"]})
+    labels["/privacy/"] = "Privacy notice"
+    return labels
+
+
+def _breadcrumbs(meta):
+    """Home, then each folder above the page, then the page: Home > Learn > HMOs."""
+    labels, trail, path = _labels(), [("Home", "/")], "/"
+    for part in meta["path"].strip("/").split("/"):
+        path += part + "/"
+        trail.append((labels.get(path, meta["title"].split(" | ")[0]), path))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": SITE["url"] + p} for i, (name, p) in enumerate(trail, 1)]}
+
+
 def _schema(meta):
-    if meta["path"] != "/":
+    if meta.get("noindex"):
         return ""
+    if meta["path"] != "/":
+        return _ld(_breadcrumbs(meta))
     a = SITE["address"]
     data = {
         "@context": "https://schema.org", "@type": "RealEstateAgent",
         "name": SITE["name"], "legalName": SITE["legal_name"], "slogan": SITE["tagline"],
-        "url": SITE["url"] + "/", "logo": SITE["url"] + "/assets/img/sasa-horizontal-colour.svg",
+        # Google asks for a square logo of at least 112px; the app icon is the mark on a solid square.
+        "url": SITE["url"] + "/", "logo": SITE["url"] + "/icon-512.png",
         "image": SITE["url"] + "/assets/img/og-image.png",
-        "telephone": SITE["phones"]["uk"]["tel"], "email": SITE["email"], "foundingDate": SITE["founded"],
+        "identifier": {"@type": "PropertyValue", "propertyID": "Companies House company number", "value": SITE["company_number"]},
+        "telephone": SITE["phones"]["uk"]["tel"], "email": SITE["email"], "foundingDate": FACTS["founded"],
         "address": {"@type": "PostalAddress", "streetAddress": a["street"], "addressLocality": a["locality"],
                     "postalCode": a["postcode"], "addressCountry": a["country"]},
         "areaServed": SITE["areas_served"],
         "founder": {"@type": "Person", "name": SITE["founder"]["name"]},
         "sameAs": [SITE["social"]["instagram"], SITE["social"]["instagram_founder"], SITE["social"]["instagram_nigeria"]],
     }
-    return f'<script type="application/ld+json">{json.dumps(data, separators=(",", ":"))}</script>'
+    return _ld(data)
 
 
 def head(meta):
     url = SITE["url"] + meta["path"]
     title, desc = escape(meta["title"]), escape(meta["description"])
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
+    canonical = "" if meta.get("noindex") else f'<link rel="canonical" href="{url}">'
+    og_type = meta.get("og_type", "website")
+    modified = f'<meta property="article:modified_time" content="{meta["modified"]}">' if meta.get("modified") else ""
     return f"""<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -40,10 +70,11 @@ def head(meta):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{canonical}
 {robots}
 <meta name="theme-color" content="#F6F5F0">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
+{modified}
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -59,7 +90,7 @@ def head(meta):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
+<link rel="stylesheet" href="{asset_url("/assets/css/site.css")}">
 <script>document.documentElement.className='js';</script>
 {_schema(meta)}
 </head>
@@ -97,7 +128,7 @@ def header(active):
         for k in NAV_KEYS)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="masthead__brand" href="/" aria-label="{SITE['name']} home"><img src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="118" height="48"></a>
+  <a class="masthead__brand" href="/" aria-label="{SITE['name']} home"><img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="118" height="48"></a>
   <nav class="masthead__nav" aria-label="Main"><ul>{links}</ul></nav>
   <a class="btn btn--solid masthead__cta" href="{wa_url('uk')}" data-wa="uk">{icon('whatsapp')}WhatsApp us</a>
   <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="register">Menu</button>
@@ -134,7 +165,7 @@ def footer():
     return f"""<footer class="colophon">
   <div class="colophon__grid">
     <div class="colophon__brand">
-      <img src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="148" height="60" loading="lazy">
+      <img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="148" height="60" loading="lazy">
       <p>{SITE['tagline']} Letting, management and guaranteed rent across South Wales and Bristol, with property services in Lagos.</p>
       <ul class="colophon__members" aria-label="Registrations, memberships and insurance">{members}</ul>
     </div>
@@ -181,10 +212,10 @@ def whatsapp_panel():
 
 
 def page(meta, body):
-    js = "".join(f'<script src="{src}?v={VERSION}" defer></script>' for src in meta.get("js", "").split())
+    js = "".join(f'<script src="{asset_url(src)}" defer></script>' for src in meta.get("js", "").split())
     return "\n".join([
         head(meta), frame(), header(meta.get("sheet", "")),
         f'<main id="main" class="sheet sheet--{meta.get("sheet") or "plain"}">', body, "</main>",
         footer(), whatsapp_panel(),
-        f'<script src="/assets/js/site.js?v={VERSION}" defer></script>{js}',
+        f'<script src="{asset_url("/assets/js/site.js")}" defer></script>{js}',
         "</body>\n</html>\n"])

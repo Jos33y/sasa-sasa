@@ -7,6 +7,7 @@
 .hero__title{font-size:var(--text-h1);line-height:.95;letter-spacing:-.035em}
 .hero__title span{display:block;white-space:nowrap}
 .hero__lead{font-size:var(--text-lead);line-height:1.55;max-width:34ch}
+.hero__side{justify-self:end}  /* the lead and founder end on the same right edge as the masthead button and title block */
 .hero__side .founder{margin-top:26px}
 /* The tenant route sits inside the lead as a link, so the hero gains no height. */
 .hero__lead a{color:var(--leaf-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--rule);text-underline-offset:5px;transition:text-decoration-color .25s}

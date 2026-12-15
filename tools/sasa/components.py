@@ -24,6 +24,21 @@ def founder(size=80):
             f'<div><strong>{escape(f["name"])}</strong><span>Founder. {escape(f["credentials"])}</span></div></div>')
 
 
+PORTRAIT_WIDTHS = (480, 720, 960)  # founder-480, founder-720 and founder (960) in public/assets/img/photos/
+
+
+def portrait(alt, sizes):
+    """The founder's portrait (4:5) at three widths, WebP with a JPEG fallback. sizes says how wide it shows,
+    so a phone downloads the 480px file and a laptop the 720px one instead of the full 960px original."""
+    base = SITE["founder"]["photo"]
+
+    def srcset(ext):
+        return ", ".join(f'{base}{"" if w == 960 else f"-{w}"}.{ext} {w}w' for w in PORTRAIT_WIDTHS)
+    return (f'<picture><source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
+            f'<img src="{base}-720.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" alt="{escape(alt)}" '
+            f'width="960" height="1200" loading="lazy" decoding="async"></picture>')
+
+
 def section_head(letter, title, lead="", level=2, heading_id=""):
     """Section header with a drawing callout bubble carrying the detail letter.
     (The sheet number was dropped from the bubble: repeated as 01 on every section, it read as a mistake.)"""
@@ -246,10 +261,9 @@ def founder_section(letter="E"):
     return (f'<section class="people" aria-labelledby="people-title">'
             f'{section_head(letter, data["title"], heading_id="people-title")}'
             f'<div class="people__founder">'
-            f'<figure class="people__portrait"><picture>'
-            f'<source srcset="{f["photo"]}.webp" type="image/webp">'
-            f'<img src="{f["photo"]}.jpg" alt="Babatunde Agbosasa, founder of SASA Properties" width="960" height="1200" loading="lazy" decoding="async">'
-            f'</picture><figcaption>Founder of SASA Properties</figcaption></figure>'
+            f'<figure class="people__portrait">'
+            f'{portrait("Babatunde Agbosasa, founder of SASA Properties", "(min-width:1900px) 460px, (max-width:860px) 240px, 380px")}'
+            f'<figcaption>Founder of SASA Properties</figcaption></figure>'
             f'<div class="people__about"><h3 class="people__name">{escape(f["name"])}</h3>'
             f'<ul class="people__creds" aria-label="Qualifications">{creds}</ul>'
             f'<div class="people__bio">{bio}</div>{more}<div class="actions">{links}</div></div></div>'
