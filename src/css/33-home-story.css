@@ -8,7 +8,7 @@
 .story__stage .ledger12{position:relative;width:min(320px,64%);margin:-56px 0 0 auto}
 
 .story__steps ol{list-style:none;padding:0}
-.story__step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 32px 28px;border-left:1.5px solid var(--rule);position:relative;color:var(--muted);transition:color .4s ease}
+.story__step{min-height:40vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 32px 28px;border-left:1.5px solid var(--rule);position:relative;color:var(--muted);transition:color .4s ease}
 .story__step::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule);transition:background .3s,border-color .3s}
 .story__step.is-current{color:var(--ink)}
 .story__step.is-current::before,.story__step.is-done::before{background:var(--leaf);border-color:var(--leaf)}
@@ -48,7 +48,7 @@
   .ledger12 .glass__title,.ledger12 .glass__note{display:none}
   .ledger12__grid{grid-template-columns:repeat(12,1fr);gap:3px;margin-top:0}
   .ledger12__grid li{font-size:11px;padding:4px 0}
-  .story__step{min-height:52vh}
+  .story__step{min-height:34svh}
   .story .s-note text{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){.story__step,.s-win,.story .s-note,.ledger12__tick{transition:none}}
@@ -62,7 +62,7 @@
   .story__stage .ledger12{padding:12px 14px 10px;margin-top:-40px}
   .ledger12__grid{grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
   .ledger12__grid li{padding:3px 0;font-size:12px}
-  .story__step{min-height:70vh}
+  .story__step{min-height:46vh}
 }
 
 /* Phones held sideways: drawing sticky on the left, steps on the right, everything inside the short screen. */
@@ -72,5 +72,5 @@
   .story__stage .drawing{max-height:calc(100svh - 110px);width:auto;max-width:100%;margin:0 auto}
   .story__stage .ledger12{margin:6px 0 0;padding:6px 8px}
   .ledger12__grid li{font-size:10px;padding:2px 0}
-  .story__step{min-height:85svh}
+  .story__step{min-height:60svh}
 }

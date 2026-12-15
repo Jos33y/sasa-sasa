@@ -129,14 +129,14 @@ def _scale_bar():
 
 def footer():
     a, ph = SITE["address"], SITE["phones"]
-    members = "".join(f"<li>{escape(m)}</li>" for m in SITE["memberships"])
+    members = "".join(f"<li>{escape(m)}</li>" for g in SITE["trust"]["groups"] for m in g["items"])
     sheets = "".join(f'<li><a href="{s["path"]}">{s["label"]}</a></li>' for s in SHEETS[1:])
     return f"""<footer class="colophon">
   <div class="colophon__grid">
     <div class="colophon__brand">
       <img src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="148" height="60" loading="lazy">
       <p>{SITE['tagline']} Letting, management and guaranteed rent across South Wales and Bristol, with property services in Lagos.</p>
-      <ul class="colophon__members" aria-label="Memberships">{members}</ul>
+      <ul class="colophon__members" aria-label="Registrations, memberships and insurance">{members}</ul>
     </div>
     <nav aria-label="Sheets"><h2>Sheets</h2><ul>{sheets}<li><a href="/privacy/">Privacy notice</a></li></ul></nav>
     <div><h2>Contact</h2><ul>

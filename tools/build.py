@@ -3,7 +3,7 @@
 Run from the sasa-site folder:   python tools/build.py
 
 Sources
-  data/site.json     contact details, sheets (pages), memberships: one source for every page
+  data/site.json     contact details, sheets (pages), trust (registrations and insurance): one source for every page
   src/pages/*.html   page bodies, each starting with a header block:
                        <!--
                        path: /uk-services/

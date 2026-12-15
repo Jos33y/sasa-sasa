@@ -7,7 +7,6 @@ import json
 
 from . import Drawing
 from ..config import DATA
-from ..icons import ICONS
 
 W, H = 260, 360
 X, Y, DW, DH = 62, 104, 136, 226          # door opening
@@ -48,7 +47,4 @@ def draw(key):
            t + 0.3, 1.1)
     d.raw(_leaf(a["door"], t), "ink")
     d.line(f"M{X - 22} {Y + DH}h{DW + 44}v14h{-DW - 44}ZM{X - 32} {Y + DH + 14}h{DW + 64}", t + 0.5, 1.4)
-    # house plaque with the visitor's icon
-    icon = ICONS[a["icon"]].replace('<svg viewBox="0 0 24 24"', '<svg x="214" y="196" width="24" height="24" viewBox="0 0 24 24" class="d-door__icon"', 1)
-    d.raw(f'<g class="d-fade" style="--d:{t + 1.2:.2f}s"><rect x="208" y="190" width="36" height="36" rx="5" class="d-door__plaque"/>{icon}</g>')
     return d.svg(decorative=True)

@@ -1,13 +1,12 @@
 /* Drawing callouts and labels, shared by every sheet.
-   .callout       the detail bubble: detail letter over the sheet number
+   .callout       the detail bubble with the detail letter
    .section-head  a section heading with its callout
    .detail-label  the label under a detail drawing: bubble, title, text, tags */
-.callout{display:inline-grid;grid-template-rows:1fr 1fr;width:58px;height:58px;flex:none;border:1.5px solid var(--ink);border-radius:50%;overflow:hidden;font:500 16px/1 var(--font-draft);text-align:center}
-.callout b{display:grid;place-items:center;font-weight:500;border-bottom:1.5px solid var(--ink)}
-.callout i{display:grid;place-items:center;font-style:normal;color:var(--leaf-text)}
-.callout--sm{width:44px;height:44px;font-size:14px}
+.callout{display:inline-grid;place-items:center;width:52px;height:52px;flex:none;border:1.5px solid var(--ink);border-radius:50%;font:500 20px/1 var(--font-draft)}
+.callout--sm{width:40px;height:40px;font-size:16px}
 
 .section-head{display:flex;gap:22px;align-items:flex-start}
+.section-head .callout{margin-top:.35em}
 .section-head__title{font-size:var(--text-h2);letter-spacing:-.03em;max-width:16ch}
 .section-head__lead{font-size:var(--text-lead);max-width:44ch;margin-top:14px}
 
@@ -22,4 +21,10 @@
   .detail-label__text,.detail-label__tags{grid-column:1 / -1}
   .detail-label__tags{justify-content:flex-start}
 }
-@media (max-width:640px){.callout{width:48px;height:48px;font-size:14px}.section-head{gap:16px}}
+/* Phones: the bubble sits above the heading, so the heading and lead use the full width. */
+@media (max-width:640px){
+  .section-head{flex-direction:column;gap:14px}
+  .section-head .callout{width:40px;height:40px;font-size:16px;margin-top:0}
+  .section-head__title{max-width:none}
+  .section-head__lead{font-size:var(--text-base);margin-top:10px}
+}

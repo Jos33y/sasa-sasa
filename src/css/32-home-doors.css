@@ -15,8 +15,6 @@
 .d-door__leaf{transform-box:fill-box;transform-origin:left center;transition:transform .6s var(--ease-out)}
 .d-door__inside{fill:var(--light);opacity:.15;transition:opacity .6s ease}
 .d-door__metal{stroke:var(--light)}
-.d-door__plaque{fill:var(--white);stroke:var(--ink);stroke-width:1.2}
-.d-door__icon{color:var(--ink)}
 .door-card:hover .d-door__leaf,.door-card:focus-visible .d-door__leaf{transform:skewY(-7deg) scaleX(.22)}
 .door-card:hover .d-door__inside,.door-card:focus-visible .d-door__inside{opacity:1}
 .door-card:hover .door-card__title,.door-card:focus-visible .door-card__title{text-decoration-color:var(--leaf)}

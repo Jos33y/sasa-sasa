@@ -21,12 +21,18 @@
   document.querySelectorAll('[data-open-wa]').forEach(function (el) {
     el.addEventListener('click', function (e) { e.preventDefault(); set(true); });
   });
-  // Hidden while a section marked [data-hide-wa] is on screen: it already offers WhatsApp, and the button would sit on it.
+  // Shown once the visitor is past the top (the masthead already offers WhatsApp) and only while scrolling up,
+  // so it never sits over text that is being read. Hidden while a [data-hide-wa] section, which has its own
+  // WhatsApp buttons, is on screen. Always shown while its panel is open.
   var covering = [];
+  var lastY = window.scrollY;
+  var up = true;
   function reveal() {
-    var past = window.scrollY > window.innerHeight * 0.6;
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) > 4) { up = y < lastY; lastY = y; }
+    var past = y > window.innerHeight * 0.6;
     var short = document.documentElement.scrollHeight <= window.innerHeight * 1.4;
-    wa.classList.toggle('is-shown', ((past || short) && !covering.length) || !panel.hidden);
+    wa.classList.toggle('is-shown', ((short || (past && up)) && !covering.length) || !panel.hidden);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

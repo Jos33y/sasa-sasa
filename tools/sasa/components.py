@@ -24,13 +24,12 @@ def founder(size=80):
             f'<div><strong>{escape(f["name"])}</strong><span>Founder. {escape(f["credentials"])}</span></div></div>')
 
 
-def section_head(letter, title, lead="", sheet_key="home", level=2, heading_id=""):
-    """Section header with a drawing callout bubble: the detail letter over the sheet number."""
-    from .config import sheet_number
-    no = sheet_number(sheet_key)[0] if sheet_number(sheet_key) else ""
+def section_head(letter, title, lead="", level=2, heading_id=""):
+    """Section header with a drawing callout bubble carrying the detail letter.
+    (The sheet number was dropped from the bubble: repeated as 01 on every section, it read as a mistake.)"""
     lead_html = f'<p class="section-head__lead">{escape(lead)}</p>' if lead else ""
     id_attr = f' id="{heading_id}"' if heading_id else ""
-    return (f'<header class="section-head"><span class="callout" aria-hidden="true"><b>{letter}</b><i>{no}</i></span>'
+    return (f'<header class="section-head"><span class="callout" aria-hidden="true">{letter}</span>'
             f'<div><h{level} class="section-head__title"{id_attr}>{escape(title)}</h{level}>{lead_html}</div></header>')
 
 

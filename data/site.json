@@ -32,7 +32,36 @@
     "telegram": "https://t.me/+0ZC2FDgvUFpiMGNk",
     "calendly": "https://calendly.com/bosasagloballimited"
   },
-  "memberships": ["Property Redress Scheme", "NRLA", "ICO registered", "Rent Smart Wales", "LASRERA", "AEAN"],
+  "trust": {
+    "title": "Registered and insured",
+    "groups": [
+      {
+        "label": "UK",
+        "items": [
+          "Property Redress Scheme",
+          "NRLA",
+          "UKALA",
+          "Rent Smart Wales",
+          "ICO",
+          "Deposit Protection Service"
+        ]
+      },
+      {
+        "label": "Lagos",
+        "items": [
+          "LASRERA",
+          "AEAN"
+        ]
+      },
+      {
+        "label": "Insured with",
+        "items": [
+          "Hiscox",
+          "Direct Line"
+        ]
+      }
+    ]
+  },
   "areas_served": ["Cardiff", "Newport", "Bristol", "South Wales", "Lagos"],
   "sheets": [
     { "key": "home", "path": "/", "label": "Home", "drawing": "Street elevation, Cardiff", "type": "Elevation", "scale": "1:100" },

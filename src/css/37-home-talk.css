@@ -4,8 +4,6 @@
 .talk__panel{background:var(--ink);color:var(--white);padding:clamp(28px,5vw,72px)}
 .talk__panel :focus-visible{outline-color:var(--leaf-light)}
 .talk .callout{border-color:var(--white)}
-.talk .callout b{border-color:var(--white)}
-.talk .callout i{color:var(--leaf-light)}
 .talk .section-head__lead{color:rgba(255,255,255,.86)}
 
 .talk__teams{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}

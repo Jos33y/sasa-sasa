@@ -9,7 +9,6 @@
       "detail": "No voids and no agency set-up fees. We look after the tenants, the rent and the repairs.",
       "link": "/uk-services/",
       "cta": "Landlord services",
-      "icon": "key",
       "door": "var(--ink)"
     },
     {
@@ -19,7 +18,6 @@
       "detail": "Furnished rooms near universities and transport, and family homes for working professionals.",
       "link": "/find-a-home/",
       "cta": "Find a home",
-      "icon": "bed",
       "door": "var(--door-red)"
     },
     {
@@ -29,7 +27,6 @@
       "detail": "Talk through a deal with us one to one, and learn alongside others in the Investors Hub.",
       "link": "/investors/",
       "cta": "Investor services",
-      "icon": "chart",
       "door": "var(--door-blue)"
     },
     {
@@ -39,7 +36,6 @@
       "detail": "For owners at home or abroad, with regular updates and a UK contact you can call.",
       "link": "/nigeria-services/",
       "cta": "Lagos services",
-      "icon": "globe",
       "door": "var(--leaf-text)"
     }
   ]
