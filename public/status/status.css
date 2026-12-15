@@ -4,19 +4,24 @@
 .st{background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* ---- sign in ---------------------------------------------------------------- */
-.st-signin{max-width:440px;margin:clamp(48px,14vh,140px) auto;padding:0 var(--gutter)}
-.st-signin__logo{display:block;width:150px;height:auto}
-.st-signin__title{margin-top:40px;font-size:clamp(36px,4vw,52px);line-height:1;letter-spacing:-.035em}
-.st-signin__lead{margin-top:14px;color:var(--muted)}
-.st-signin__form{display:grid;gap:10px;margin-top:32px}
-.st-signin__label{font:600 var(--text-sm) var(--font-head)}
-.st-signin__input{width:100%;padding:14px 16px;border:1.5px solid rgba(20,67,46,.42);border-radius:10px;background:var(--white);font:400 var(--text-base) var(--font-body);color:var(--ink)}
-.st-signin__input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--leaf-light)}
-.st-signin__input[aria-invalid="true"]{border-color:#B5473A}
-.st-signin__error{color:#9E3A2F;font-size:var(--text-sm)}
-.st-signin__form .btn{justify-self:start;margin-top:8px}
-.st-signin__back{margin-top:40px;font-size:var(--text-sm)}
-.st-signin__back a{color:var(--leaf-text);text-underline-offset:4px}
+/* Sign in: a cover sheet of its own. The frame and both grid edges stay put (the page never scrolls on a laptop);
+   the sign-in sits in a glass panel, centred, with the site's own field, error and button. Phones: no frame, as elsewhere. */
+.st--signin{min-height:100svh;display:grid;place-items:center;padding-block:calc(var(--frame-inset) + 40px)}
+.st--signin .sheet-edge{position:fixed}
+.st--signin .sheet-edge--bottom{top:auto;bottom:var(--frame-inset)}
+.st--signin .sheet-edge--bottom span{transform:translateY(-45%)}
+.st-signin{width:min(100%,456px);padding:0 var(--gutter)}
+.st-signin__panel{padding:clamp(28px,4vw,40px);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(20,67,46,.14);border-radius:var(--radius-glass);box-shadow:var(--shadow-glass)}
+.st-signin__logo{--logo-h:48px;display:block}
+.st-signin__title{margin-top:28px;font-size:clamp(32px,3vw,40px);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.st-signin__lead{margin-top:12px;color:var(--muted);font-size:var(--text-sm)}
+.st-signin__form{margin-top:28px}
+.st-signin__form .field{margin-bottom:20px}
+.st-signin__form .btn{width:100%;justify-content:center}
+.st-signin__back{margin-top:24px;text-align:center;font-size:var(--text-sm)}
+.st-signin__back a{color:var(--leaf-text);text-underline-offset:4px;padding-block:3px}
+@media (max-width:640px){.st--signin{padding-block:32px}.st-signin__title{white-space:normal}}
 
 /* ---- bar ---------------------------------------------------------------------- */
 .st-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:14px var(--gutter);

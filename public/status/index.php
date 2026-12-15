@@ -139,21 +139,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $secret !== '') {
 if (!signed_in($secret)) {
     http_response_code($secret === '' ? 503 : 200);
     page_start('Website status', 'st--signin');
-    echo '<main class="st-signin"><img class="st-signin__logo" src="/assets/img/sasa-horizontal-colour.svg" alt="SASA Properties" width="180" height="40">'
+    // A sheet from the same drawing set: the frame and grid references round the page, the sign-in in a glass panel.
+    $cols = '<span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>';
+    echo '<div class="frame" aria-hidden="true"></div>'
+        . '<div class="sheet-edge sheet-edge--top" aria-hidden="true">' . $cols . '</div>'
+        . '<div class="sheet-edge sheet-edge--bottom" aria-hidden="true">' . $cols . '</div>'
+        . '<main class="st-signin"><div class="st-signin__panel">'
+        . '<img class="st-signin__logo logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="SASA Properties" width="148" height="60">'
         . '<h1 class="st-signin__title">Website status.</h1>';
     if ($secret === '') {
         echo '<p class="st-signin__lead">This page is not set up yet. Add the status password to the website settings file (DEPLOY.md, Status page).</p>';
     } else {
         echo '<p class="st-signin__lead">Visits and enquiries from the SASA Properties website. Enter the password to see them.</p>'
-            . '<form class="st-signin__form" method="post" action="/status/">'
+            . '<form class="form st-signin__form" method="post" action="/status/">'
             . '<input type="hidden" name="token" value="' . h(form_token($secret)) . '">'
-            . '<label class="st-signin__label" for="password">Password</label>'
-            . '<input class="st-signin__input" id="password" name="password" type="password" autocomplete="current-password" required'
+            . '<div class="field' . ($error ? ' is-invalid' : '') . '"><label class="field__label" for="password">Password</label>'
+            . '<input id="password" name="password" type="password" autocomplete="current-password" required'
             . ($error ? ' aria-invalid="true" aria-describedby="password-error"' : '') . ' autofocus>'
-            . ($error ? '<p class="st-signin__error" id="password-error" role="alert">' . h($error) . '</p>' : '')
-            . '<button class="btn btn--solid" type="submit">Sign in</button></form>';
+            . ($error ? '<p class="field__error" id="password-error" role="alert">' . h($error) . '</p>' : '')
+            . '</div><button class="btn btn--solid" type="submit">Sign in</button></form>';
     }
-    echo '<p class="st-signin__back"><a href="/">Back to the website</a></p></main></body></html>';
+    echo '</div><p class="st-signin__back"><a href="/">Back to the website</a></p></main></body></html>';
     exit;
 }
 
