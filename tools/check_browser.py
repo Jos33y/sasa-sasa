@@ -2,8 +2,10 @@
 
   console   no JavaScript errors
   overflow  no sideways scrolling, on every screen in DEVICES
+  taps      no link or button smaller than 24 x 24 px (WCAG 2.5.8; links inside a sentence are exempt)
   axe       no serious or critical accessibility issues (needs `npm install` for axe-core)
-  shots     full-page screenshots saved to shots/ for review
+  shots     the first view of each page saved to shots/ for review (viewport, not full page: full-page shots
+            misrepresent sticky sections and the cover sheet). Reduced motion, so drawings show finished.
 
 Needs Python Playwright:  pip install playwright  then  playwright install chromium
 Run after building:       python tools/check_browser.py
@@ -47,7 +49,17 @@ SETTLE_MS = 8000  # let the drawings finish before the screenshot
 
 def pages():
     for f in sorted(DIST.rglob("index.html")):
-        yield "/" if f.parent == DIST else "/" + f.parent.relative_to(DIST).as_posix() + "/"
+        if f.parent.name != "status":
+            yield "/" if f.parent == DIST else "/" + f.parent.relative_to(DIST).as_posix() + "/"
+    yield "/404.html"
+
+
+TAPS = """() => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary')]
+  .filter(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (s.display == 'none' || s.visibility == 'hidden' || r.width == 0 || e.closest('.visually-hidden, .form__trap')) return false;
+    const inline = s.display == 'inline' && (e.parentElement.innerText || '').trim().length > (e.innerText || '').trim().length + 3;
+    return !inline && (r.width < 24 || r.height < 24); })
+  .map(e => (e.innerText || e.name || e.tagName).trim().slice(0, 30))"""
 
 
 def serve():
@@ -76,7 +88,7 @@ def main():
             w, h = dev["viewport"]
             for path in pages():
                 page = browser.new_page(viewport={"width": w, "height": h}, is_mobile=dev["mobile"],
-                                        has_touch=dev["mobile"], device_scale_factor=dev["scale"])
+                                        has_touch=dev["mobile"], device_scale_factor=dev["scale"], reduced_motion="reduce")
                 errors = []
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
                 page.on("pageerror", lambda e: errors.append(str(e)))
@@ -86,14 +98,17 @@ def main():
                 problems += [f"{tag}: console error: {e}" for e in errors]
                 if page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"):
                     problems.append(f"{tag}: horizontal overflow")
+                small = page.evaluate(TAPS)
+                if small:
+                    problems.append(f"{tag}: tap targets under 24px: {', '.join(small[:5])}")
                 if AXE.exists():
                     page.add_script_tag(path=str(AXE))
                     res = page.evaluate("axe.run(document, {resultTypes:['violations']}).then(r => r.violations"
                                         ".filter(v => ['serious','critical'].includes(v.impact))"
                                         ".map(v => v.id + ': ' + v.nodes.map(n => n.target.join(' ')).join(', ')))")
                     problems += [f"{tag}: axe {v}" for v in res]
-                slug = path.strip("/").replace("/", "-") or "home"
-                page.screenshot(path=str(SHOTS / f"{slug}-{name}.png"), full_page=True)
+                slug = path.strip("/").replace("/", "-").replace(".html", "") or "home"
+                page.screenshot(path=str(SHOTS / f"{slug}-{name}.png"))
                 page.close()
         browser.close()
     srv.shutdown()

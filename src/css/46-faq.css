@@ -32,12 +32,12 @@
 .faq-group[hidden]{display:none}
 .faq-group__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
 .faq-group__title{font-size:var(--text-h3);letter-spacing:-.02em}
-.faq-group__more{display:inline-flex;align-items:center;gap:8px;font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-underline-offset:4px}
+.faq-group__more{display:inline-flex;align-items:center;gap:8px;padding:3px 0;margin:-3px 0;font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-underline-offset:4px}
 .faq-group__more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .faq-group .faq__list{margin-top:16px}
 .faq-group .faq__item[hidden]{display:none}
 .faq-group .faq__item{scroll-margin-top:96px}
-.faq__link{display:inline-block;margin:0 0 20px;font:500 14px var(--font-draft);color:var(--leaf-text);text-underline-offset:4px}
+.faq__link{display:inline-block;padding:4px 0;margin:-4px 0 16px;font:500 14px var(--font-draft);color:var(--leaf-text);text-underline-offset:4px}
 .faq-empty{max-width:920px;padding:clamp(22px,3vw,32px);border:1px dashed rgba(20,67,46,.42);border-radius:var(--radius-glass)}
 .faq-empty[hidden]{display:none}
 .faq-empty p{margin-bottom:16px;max-width:56ch}

@@ -6,6 +6,11 @@ body{min-height:100vh;padding:calc(var(--frame-inset) + 9px)}
 @media (max-width:640px){body{padding-inline:0}}
 img,svg,picture{display:block;max-width:100%}
 a{color:inherit}
+/* Tap targets of at least 24px (WCAG 2.5.8) without moving anything. A plain link alone in a list item or paragraph
+   (footer lists, sources, breadcrumbs, the guides and founder links) is inline, so vertical padding grows its tap area and leaves the lines where they are.
+   Classed links that are blocks do the same with padding and an equal negative margin, in their own files. */
+:where(.colophon__grid, .guide__sources, .rules__sources, .crumbs) li > a:not([class]),
+:where(.guides__all, .people__more) > a{padding-block:3px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:20px;z-index:100;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:var(--radius-pill)}

@@ -3,7 +3,7 @@
   "title": "Questions and answers.",
   "lead": "Every question we are asked most, in one place. Choose a group or search.",
   "search_label": "Search the questions",
-  "search_placeholder": "For example: deposit, guarantor, licence",
+  "search_placeholder": "Deposit, guarantor",
   "filter_label": "Show questions for",
   "all": "All",
   "empty": "No questions match that search. Message us and we will answer it directly.",
