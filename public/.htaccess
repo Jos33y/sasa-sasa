@@ -7,9 +7,10 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-# Old single-page anchors and .html paths go to the clean folders
-RewriteRule ^index\.html$ / [L,R=301]
-RewriteRule ^(uk-services|find-a-home|nigeria-services|about|privacy)/index\.html$ /$1/ [L,R=301]
+# Any address typed with index.html goes to its clean folder, at every depth (/learn/hmos/index.html -> /learn/hmos/).
+# THE_REQUEST is what the visitor asked for, so the server's own index.html lookup for a folder never loops.
+RewriteCond %{THE_REQUEST} \s/+(\S*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NC]
 
 # Folders without a trailing slash
 DirectorySlash On
@@ -29,11 +30,13 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Browsers use HTTPS for this site for a year after a visit. Not includeSubDomains: mail and cPanel subdomains stay as they are.
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Compression
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/manifest+json text/xml application/xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/manifest+json text/xml application/xml
 </IfModule>
 
 # Caching
@@ -43,6 +46,7 @@ ErrorDocument 404 /404.html
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"

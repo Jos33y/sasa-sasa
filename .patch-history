@@ -29,3 +29,5 @@ s28  2026-12-15  Pixel-aligned outer edges: phone margins, hero right edge, top 
 s29  2026-12-15  Quick checks after s27 and s28: logo on the text edge, large monitors, founder column, link preview
 s30  2026-12-15  Speed and SEO pass: titles, descriptions, structured data, asset versions, portrait sizes
 s31  2026-12-15  21-screen check: tap targets, reduced-motion north arrow, FAQ placeholder, check script
+s32  2026-12-15  Live check: index.html redirects at every depth, HSTS, JavaScript caching
+s33  2026-12-15  Request form endings centred, steps hidden once finished

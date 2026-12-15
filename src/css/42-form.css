@@ -93,13 +93,16 @@
 .form__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:24px;border-top:1px solid var(--rule)}
 .form__nav [data-next]{margin-left:auto;min-width:168px;justify-content:center}
 .form__nav [data-next]:disabled{opacity:.7;cursor:progress}
-.form__done{padding:8px 0}
+/* The end of the form, sent or not: the steps have done their job and go; the outcome sits on one centre line,
+   tick, heading, message and (when sending failed) the two ways to send it instead. */
+.form.is-stepped.is-finished .form__progress{display:none}
+.form__done{padding:clamp(16px,3vw,32px) 0 clamp(8px,1.5vw,16px);text-align:center}
 .form__done:focus{outline:none}
-.form__done-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--leaf-text);margin-bottom:16px}
-.form__done-icon svg{width:26px;height:26px}
-.form__done-title{font-size:var(--text-h3);letter-spacing:-.02em;margin-bottom:8px}
-.form__done p{max-width:56ch;color:var(--muted)}
-.form__done .actions{margin-top:22px}
+.form__done-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--leaf-text);margin:0 auto 18px}
+.form__done-icon svg{width:28px;height:28px}
+.form__done-title{font-size:var(--text-h3);letter-spacing:-.02em;margin-bottom:10px}
+.form__done p{max-width:44ch;margin-inline:auto;color:var(--muted);text-wrap:pretty}
+.form__done .actions{margin-top:24px;justify-content:center}
 
 @media (max-width:640px){
   .form.is-stepped .form__progress{margin-bottom:24px}
