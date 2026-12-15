@@ -2,7 +2,7 @@
    calm hero with an "at a glance" box, a drawing with linked lists, protections, questions.
    Page files (40 landlords, 41 find a home) only hold what is unique to that page. */
 
-.split,.protect,.faq{margin-top:var(--section);padding:0 var(--gutter)}
+.split,.steps,.protect,.faq{margin-top:var(--section);padding:0 var(--gutter)}
 
 /* ---- calm hero: the information at once ----------------------------------- */
 .calm-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center;
@@ -45,6 +45,23 @@
 .sx-inspect.is-active{opacity:1}
 .sx-label text{font:500 18px var(--font-draft);fill:var(--muted)}
 
+/* ---- numbered steps --------------------------------------------------------- */
+.steps__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(32px,4vw,52px)}
+.step{padding-top:20px;border-top:1.5px solid var(--ink)}
+.step__no{display:grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;font:500 17px var(--font-draft)}
+.step__title{margin-top:16px;font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em;line-height:1.2}
+.step__text{margin-top:8px;color:var(--muted);line-height:1.55}
+.steps__note{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid var(--rule);max-width:70ch}
+
+.steps__note a{color:var(--leaf-text);text-underline-offset:4px}
+
+/* ---- calm hero with a drawing (Nigeria): the glance box floats over the drawing's lower edge ---- */
+.calm-hero__side--drawing{display:block;place-items:normal;padding:clamp(14px,2vw,28px)}
+.calm-hero__art .drawing{display:block;width:100%;height:auto}
+/* The drawing is shown at about 40 percent of its drawn size here: one heavier line weight keeps it legible. */
+.calm-hero__art .d-ink{stroke-width:2.6}
+.calm-hero__side--drawing .glance{position:relative;margin:6px 0 0 auto;max-width:380px}
+
 /* ---- protections ----------------------------------------------------------- */
 .protect__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
 .protect__list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-top:1px solid var(--rule)}
@@ -68,6 +85,7 @@
 
 /* ---- smaller screens -------------------------------------------------------- */
 @media (max-width:980px){
+  .steps__list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .calm-hero{grid-template-columns:1fr}
   .calm-hero__side{justify-items:start}
   .split__body{grid-template-columns:1fr}
@@ -76,7 +94,9 @@
   .calm-hero__lead{font-size:var(--text-base)}
   .calm-hero__side{padding:0;border:0;background:none}
   .split__lists{grid-template-columns:1fr}
-  .protect__list{grid-template-columns:1fr}
+  .protect__list,.steps__list{grid-template-columns:1fr}
+  .calm-hero__side--drawing{padding:0}
+  .calm-hero__side--drawing .glance{margin:12px 0 0;max-width:none}
   .faq__item p{padding-right:0}
 }
 @media (min-width:641px) and (max-width:980px){.split__lists{grid-template-columns:repeat(2,minmax(0,1fr))}}

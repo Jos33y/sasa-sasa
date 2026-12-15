@@ -1,9 +1,9 @@
 /* Sheet 02, Landlords. One job per section:
    hero (promise and the three options at a glance), B compare the options, C who looks after what,
    D how it starts, E protected and accountable, F landlord questions, G talk to us.
-   The hero, C, E and F use the shared patterns in 38-sheet-parts.css. */
+   The hero, C, D, E and F use the shared patterns in 38-sheet-parts.css. */
 
-.options,.steps{margin-top:var(--section);padding:0 var(--gutter)}
+.options{margin-top:var(--section);padding:0 var(--gutter)}
 
 /* ---- B: compare the options ---------------------------------------------- */
 .options__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);margin-top:clamp(32px,4vw,52px)}
@@ -27,16 +27,7 @@
 .switch__btn[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 .switch__btn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
 
-/* ---- D: how it starts ------------------------------------------------------ */
-.steps__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(32px,4vw,52px)}
-.step{padding-top:20px;border-top:1.5px solid var(--ink)}
-.step__no{display:grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;font:500 17px var(--font-draft)}
-.step__title{margin-top:16px;font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em;line-height:1.2}
-.step__text{margin-top:8px;color:var(--muted);line-height:1.55}
-.steps__note{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid var(--rule);max-width:70ch}
-
 /* ---- smaller screens -------------------------------------------------------- */
-@media (max-width:980px){.steps__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .options__grid{grid-template-columns:1fr;row-gap:36px}
   .option,.option__rows{display:block;grid-row:auto}
@@ -46,4 +37,3 @@
   .js .option[data-panel]:not(.is-current){display:none}
   .js .option[data-panel]{border-top:0}
 }
-@media (max-width:640px){.steps__list{grid-template-columns:1fr}}

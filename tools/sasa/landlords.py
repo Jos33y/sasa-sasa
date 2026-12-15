@@ -5,7 +5,7 @@ from html import escape
 
 from .components import faq, section_head
 from .config import DATA, wa_url
-from .sheet_parts import calm_hero, keyed_split, protections, wa_action
+from .sheet_parts import calm_hero, keyed_split, numbered_steps, protections, wa_action
 
 DATA_LL = json.loads((DATA / "landlords.json").read_text(encoding="utf-8"))
 
@@ -48,16 +48,9 @@ def split(letter="C"):
 
 
 def steps(letter="D"):
-    """How it starts: a real sequence, so the steps are numbered."""
+    """How it starts: four steps, then what we look for."""
     st = DATA_LL["steps"]
-    items = "".join(
-        f'<li class="step"><span class="step__no" aria-hidden="true">{n}</span>'
-        f'<h3 class="step__title">{escape(i["title"])}</h3><p class="step__text">{escape(i["text"])}</p></li>'
-        for n, i in enumerate(st["items"], 1))
-    return (f'<section class="steps" aria-labelledby="steps-title">'
-            f'{section_head(letter, st["title"], heading_id="steps-title")}'
-            f'<ol class="steps__list">{items}</ol>'
-            f'<p class="steps__note">{escape(st["looking"])}</p></section>')
+    return numbered_steps(letter, {**st, "note": st["looking"]}, "how-it-starts")
 
 
 def protected(letter="E"):

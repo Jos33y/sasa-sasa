@@ -1,0 +1,61 @@
+{
+  "_how": "Nigeria sheet (/nigeria-services/). Open points before these lines are final: AEAN's full name (2), Lagos areas (20), sales direct or with partner agents (21), what reports owners get and how often (22), which company holds RC 1678908 (37). LASRERA's role was checked on 15 December 2026.",
+  "hero": {
+    "title": "Your property in Lagos, looked after.",
+    "lead": "Lettings, sales and management in Lagos, for owners at home and abroad.",
+    "lagos": "Message the Lagos team",
+    "lagos_wa": "Hello SASA Properties, I would like to talk about property in Lagos.",
+    "uk": "Living in the UK? Talk to the UK team",
+    "uk_wa": "Hello SASA Properties, I live in the UK and I would like to talk about my property in Lagos.",
+    "glance": "At a glance",
+    "rows": [
+      {"href": "#from-abroad", "name": "Owners abroad", "detail": "A UK team you can call"},
+      {"href": "#services", "name": "Services", "detail": "Management, lettings, sales"},
+      {"href": "#areas", "name": "Where", "detail": "Lekki, Sangotedo, Yaba, Gbagada"}
+    ]
+  },
+  "abroad": {
+    "title": "Owning from abroad.",
+    "lead": "Your property stays looked after while you are in the UK or anywhere else.",
+    "items": [
+      {"title": "Call either team", "text": "Talk to the Lagos team, or to the UK team in your own time zone."},
+      {"title": "We inspect the property", "text": "We visit, see its condition and talk through what it needs."},
+      {"title": "We agree it in writing", "text": "A written agreement sets out what we do and what it costs."},
+      {"title": "We look after it", "text": "Tenants, repairs and rent are handled in Lagos, with inspections and reports back to you."}
+    ],
+    "note": "New to owning property in Lagos?",
+    "note_link": {"href": "/learn/owning-property-in-lagos/", "text": "Read the guide."}
+  },
+  "services": {
+    "title": "What we do in Lagos.",
+    "items": [
+      {"name": "Management", "text": "Tenants, rent and the day to day care of your property."},
+      {"name": "Lettings", "text": "Finding and checking tenants for your property."},
+      {"name": "Sales", "text": "Marketing property for sale in Lagos."},
+      {"name": "Renovation", "text": "Repairs and renovation, arranged and overseen for you."},
+      {"name": "Inspections and reports", "text": "Visits to your property, with a report back to you."}
+    ]
+  },
+  "areas": {
+    "title": "Where in Lagos.",
+    "lead": "The areas our recent Lagos listings cover. Ask about anywhere else.",
+    "items": [
+      {"name": "Lekki", "towns": "Orchid, Ikota and Agungi"},
+      {"name": "Sangotedo", "towns": ""},
+      {"name": "Yaba", "towns": ""},
+      {"name": "Gbagada", "towns": ""}
+    ],
+    "ask": "Ask about an area",
+    "ask_wa": "Hello SASA Properties, I would like to ask about property in this area of Lagos:"
+  },
+  "protected": {
+    "title": "Registered in Lagos and the UK.",
+    "lead": "Who stands behind us, in plain words.",
+    "items": [
+      {"icon": "licence", "title": "Registered with LASRERA", "text": "The Lagos State Real Estate Regulatory Authority. Every estate agent in Lagos must be registered with it, and it takes complaints about agents."},
+      {"icon": "users", "title": "AEAN member", "text": "Registered with AEAN, as shown on our Lagos listings."},
+      {"icon": "globe", "title": "A UK company behind it", "text": "SASA Property Group Ltd, registered in England and Wales, company 17466988, with an office in Cardiff."},
+      {"icon": "shield", "title": "Your details", "text": "Registered with the ICO, the UK's data regulator.", "link": {"href": "/privacy/", "text": "How we use your details."}}
+    ]
+  }
+}

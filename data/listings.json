@@ -31,7 +31,8 @@
       "ask": {
         "text": "Request a home",
         "href": "#request"
-      }
+      },
+      "feed_where": "Photos and video of every UK listing"
     },
     "ng": {
       "lead": "Property in Lagos. Each listing links to its Instagram post, with the photos and video.",
@@ -39,7 +40,8 @@
       "ask": {
         "text": "Tell us what you are looking for",
         "wa": "Hello SASA Properties, I am looking for a property in Lagos. Here is what I need:"
-      }
+      },
+      "feed_where": "Photos and video of every Lagos listing"
     }
   }
 }

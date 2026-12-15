@@ -68,7 +68,7 @@
     { "key": "landlords", "path": "/uk-services/", "label": "Landlords", "drawing": "Schedule of letting services", "type": "Schedule", "scale": "Not to scale" },
     { "key": "rent", "path": "/find-a-home/", "label": "Find a home", "drawing": "Floor plan, shared house", "type": "Floor plan", "scale": "1:50" },
     { "key": "investors", "path": "/investors/", "label": "Investors", "drawing": "Site plan, a rent to rent house", "type": "Site plan", "scale": "1:500" },
-    { "key": "nigeria", "path": "/nigeria-services/", "label": "Nigeria", "drawing": "Location survey, Lagos", "type": "Survey", "scale": "1:2500" },
+    { "key": "nigeria", "path": "/nigeria-services/", "label": "Nigeria", "drawing": "Lekki-Ikoyi Link Bridge, Lagos", "type": "Elevation", "scale": "Not to scale" },
     { "key": "learn", "path": "/learn/", "label": "Learn", "drawing": "Detail sheets", "type": "Details", "scale": "1:5" },
     { "key": "about", "path": "/about/", "label": "About", "drawing": "As-built record", "type": "Record", "scale": "1:100" },
     { "key": "faq", "path": "/faq/", "label": "FAQ", "drawing": "Schedule of questions", "type": "Schedule", "scale": "Not to scale" }

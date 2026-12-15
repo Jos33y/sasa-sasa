@@ -87,9 +87,10 @@ def listings(letter="G", team=""):
     if team:
         page = data["pages"][team]
         data = {**data, **page, "listings": [l for l in data["listings"] if l.get("team") == team],
-                "feeds": [f for f in data["feeds"] if f.get("team") == team]}
+                "feeds": [{**f, "where": page.get("feed_where", f["where"])} for f in data["feeds"] if f.get("team") == team]}
     ask = data["ask"]
-    ask_href, ask_attr = (ask["href"], "") if ask.get("href") else (wa_url("uk", ask["wa"]), ' data-wa="uk"')
+    wa_team = team or "uk"
+    ask_href, ask_attr = (ask["href"], "") if ask.get("href") else (wa_url(wa_team, ask["wa"]), f' data-wa="{wa_team}"')
     rows = "".join(
         f'<tr><th scope="row" data-label="Area">{escape(l["area"])}</th><td data-label="Type">{escape(l["type"])}</td>'
         f'<td data-label="Rent">{escape(l["rent"])}</td><td data-label="Included">{escape(l["included"])}</td>'
@@ -117,7 +118,7 @@ def listings(letter="G", team=""):
 
 def talk(letter="H", teams_only="", lead=""):
     """Talk to us: the closing call to action. One panel per team with the number, WhatsApp and call, then
-    the consultation link, email and office address. teams_only ("uk") limits the teams; lead overrides
+    the consultation link, email and office address. teams_only ("uk", or "ng,uk" for Lagos first) limits and orders the teams; lead overrides
     the lead from data/contact.json."""
     import json
     from .config import DATA, wa_url
@@ -130,7 +131,7 @@ def talk(letter="H", teams_only="", lead=""):
         f'<a class="team__number" href="tel:{ph[t["key"]]["tel"]}">{escape(ph[t["key"]]["display"])}</a>'
         f'<div class="actions"><a class="btn btn--paper" href="{wa_url(t["key"])}" data-wa="{t["key"]}">{icon("whatsapp")}WhatsApp</a>'
         f'<a class="btn btn--outline-light" href="tel:{ph[t["key"]]["tel"]}">{icon("phone")}Call</a></div></li>'
-        for t in data["teams"] if not teams_only or t["key"] in teams_only.split(","))
+        for t in ([t for key in teams_only.split(",") for t in data["teams"] if t["key"] == key] if teams_only else data["teams"]))
     return (f'<section class="talk" aria-labelledby="talk-title" data-hide-wa><div class="talk__panel">'
             f'{section_head(letter, data["title"], lead or data["lead"], heading_id="talk-title")}'
             f'<ul class="talk__teams">{teams}</ul>'

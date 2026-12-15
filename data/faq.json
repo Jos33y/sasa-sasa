@@ -128,6 +128,30 @@
       "status": "draft",
       "q": "What can I bring to a consultation?",
       "a": "A deal you are weighing up, a house you want to turn into an HMO, questions about licensing in Wales, or how to approach landlords. Bring the details you have and we will go through them together."
+    },
+    {
+      "audience": [
+        "nigeria"
+      ],
+      "status": "draft",
+      "q": "Can you look after my property in Lagos while I live in the UK?",
+      "a": "Yes. Our Lagos team looks after the property on the ground, and you can talk to our UK team in your own time zone. What we agree is put in writing."
+    },
+    {
+      "audience": [
+        "nigeria"
+      ],
+      "status": "draft",
+      "q": "Do you sell property in Lagos?",
+      "a": "Yes. We market property for sale in Lagos, alongside lettings and management. Message the Lagos team with what you have, or what you are looking for."
+    },
+    {
+      "audience": [
+        "nigeria"
+      ],
+      "status": "draft",
+      "q": "How will I know my property is in good condition?",
+      "a": "We inspect it and report back to you. How often is agreed with you at the start."
     }
   ]
 }
