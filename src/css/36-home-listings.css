@@ -1,7 +1,7 @@
 /* Home, detail G: listings. A schedule (like a door schedule on a drawing set) of current listings,
    then the Instagram accounts where new ones go up first. With no listings, a line explains where to look. */
 .listings{margin-top:var(--section);padding:0 var(--gutter)}
-.listings__body{margin-top:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
+.listings__body{margin-top:var(--head-gap);display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 .listings__empty{font-size:var(--text-lead);max-width:48ch}
 
 .schedule{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink);font-size:var(--text-base)}

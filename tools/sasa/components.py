@@ -80,6 +80,7 @@ def guides(letter="F", page=""):
 def listings(letter="G", team=""):
     """Listings: a schedule of current listings from data/listings.json, each linking to its Instagram post,
     then the Instagram accounts where new listings go up first. With no listings, the accounts lead.
+    "request" adds a second button (Home: Request a home, the form on Find a home); pages set it to null.
     team ("uk" or "ng") limits the listings and accounts to one country and uses that page's copy
     (data/listings.json "pages"), as on Find a home and Nigeria."""
     import json
@@ -111,17 +112,19 @@ def listings(letter="G", team=""):
         f'<span class="feed__handle">{escape(f["handle"])}</span></a></li>'
         for f in data["feeds"])
     ask_icon = "" if ask.get("href") else icon("whatsapp")
+    req = data.get("request")
+    request = f'<a class="btn btn--line" href="{req["href"]}">{escape(req["text"])}</a>' if req else ""
     return (f'<section class="listings" id="listings" aria-labelledby="listings-title">'
             f'{section_head(letter, data["title"], data["lead"], heading_id="listings-title")}'
             f'<div class="listings__body">{table}<ul class="listings__feeds">{feeds}</ul>'
             f'<p class="listings__ask"><a class="btn btn--line" href="{ask_href}"{ask_attr}>'
-            f'{ask_icon}{escape(ask["text"])}</a></p></div></section>')
+            f'{ask_icon}{escape(ask["text"])}</a>{request}</p></div></section>')
 
 
-def talk(letter="H", teams_only="", lead=""):
+def talk(letter="H", teams_only="", lead="", faq=False):
     """Talk to us: the closing call to action. One panel per team with the number, WhatsApp and call, then
     the consultation link, email and office address. teams_only ("uk", or "ng,uk" for Lagos first) limits and orders the teams; lead overrides
-    the lead from data/contact.json."""
+    the lead from data/contact.json. faq adds a link to the FAQ page (pages without their own questions, such as Home)."""
     import json
     from .config import DATA, wa_url
     from .icons import icon
@@ -139,7 +142,8 @@ def talk(letter="H", teams_only="", lead=""):
             f'<ul class="talk__teams">{teams}</ul>'
             f'<ul class="talk__more">'
             f'<li><a href="{SITE["social"]["calendly"]}" target="_blank" rel="noopener">{icon("calendar")}{escape(data["consult"])}</a></li>'
-            f'<li><a href="mailto:{SITE["email"]}">{icon("mail")}{escape(SITE["email"])}</a></li>'
+            + (f'<li><a href="/faq/">{icon("message")}{escape(data["faq"])}</a></li>' if faq else "")
+            + f'<li><a href="mailto:{SITE["email"]}">{icon("mail")}{escape(SITE["email"])}</a></li>'
             f'<li>{icon("pin")}<span><span class="visually-hidden">{escape(data["office"])}: </span>'
             f'{escape(a["street"])}, {escape(a["locality"])} {escape(a["postcode"])}</span></li></ul>'
             f'</div></section>')
@@ -221,7 +225,7 @@ def story(letter="C"):
             f'<ol class="ledger12__grid">{cells}</ol></aside></div>'
             f'<div class="story__steps"><ol>{steps}</ol>'
             f'<div class="actions story__actions"><a class="btn btn--solid" href="{wa_url("uk", cta["wa"])}" data-wa="uk">{escape(cta["text"])}</a>'
-            f'<a class="btn btn--line" href="/uk-services/">How guaranteed rent works</a></div></div></div></section>')
+            f'<a class="btn btn--line" href="/uk-services/#options">How guaranteed rent works</a></div></div></div></section>')
 
 
 def founder_section(letter="E"):
@@ -232,6 +236,7 @@ def founder_section(letter="E"):
     f = SITE["founder"]
     creds = "".join(f"<li>{escape(c)}</li>" for c in data["credentials"])
     bio = "".join(f"<p>{escape(p)}</p>" for p in data["bio"])
+    more = f'<p class="people__more"><a href="{data["more"]["href"]}">{escape(data["more"]["text"])}</a></p>' if data.get("more") else ""
     links = "".join(f'<a class="btn btn--line" href="{SITE["social"][l["site"]]}" target="_blank" rel="noopener">{escape(l["text"])}</a>'
                     for l in data["links"])
     quotes = "".join(
@@ -247,6 +252,6 @@ def founder_section(letter="E"):
             f'</picture><figcaption>Founder of SASA Properties</figcaption></figure>'
             f'<div class="people__about"><h3 class="people__name">{escape(f["name"])}</h3>'
             f'<ul class="people__creds" aria-label="Qualifications">{creds}</ul>'
-            f'<div class="people__bio">{bio}</div><div class="actions">{links}</div></div></div>'
+            f'<div class="people__bio">{bio}</div>{more}<div class="actions">{links}</div></div></div>'
             f'<h3 class="people__subtitle">{escape(data["testimonials_title"])}</h3>'
             f'<div class="people__quotes">{quotes}</div></section>')

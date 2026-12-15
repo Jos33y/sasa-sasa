@@ -1,14 +1,26 @@
 {
   "intro": {
     "title": "Where we work.",
-    "lead": "South Wales, Bristol and Lagos. Wherever your property is, you deal with the same team and get the same standard of care."
+    "lead": "South Wales, Bristol and Lagos. Wherever your property is, you get the same standard of care."
   },
   "areas": [
+    {
+      "key": "cardiff",
+      "name": "Cardiff",
+      "line": "Our home city. Rooms in shared houses and whole homes to rent, and guaranteed rent or full management for landlords.",
+      "towns": [
+        "Roath",
+        "City Road",
+        "Llanedeyrn"
+      ],
+      "ask": "Cardiff",
+      "team": "uk"
+    },
     {
       "key": "pontypridd",
       "name": "Treforest and Pontypridd",
       "bridge": "The Old Bridge, Pontypridd",
-      "line": "Furnished rooms near the university and the station, with every bill included.",
+      "line": "Furnished rooms near the university and the station, often with bills included.",
       "towns": [
         "Treforest",
         "Pontypridd",

@@ -5,7 +5,7 @@
 .watch,.sources{margin-top:var(--section);padding:0 var(--gutter)}
 
 /* ---- hub C: law watch --------------------------------------------------------------- */
-.watch__list{list-style:none;padding:0;margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--ink)}
+.watch__list{list-style:none;padding:0;margin-top:var(--head-gap);border-top:1.5px solid var(--ink)}
 .watch__item{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,9fr);gap:12px clamp(24px,4vw,56px);padding:24px 0;border-bottom:1px solid var(--rule)}
 .watch__meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .watch__where{font:700 var(--text-base) var(--font-head)}
@@ -24,7 +24,7 @@
 .status--pending{color:var(--door-blue)}
 
 /* ---- hub D: official sources ------------------------------------------------------- */
-.sources__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.sources__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:var(--head-gap)}
 .sources__group{padding-top:18px;border-top:1.5px solid var(--ink)}
 .sources__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
 .sources__group ul{list-style:none;padding:0;margin-top:8px}

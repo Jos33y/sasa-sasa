@@ -1,8 +1,7 @@
 {
   "title": "Meet the founder.",
   "bio": [
-    "Known to clients as Baba, he is a UK based property manager and consultant who specialises in rent to rent and HMOs. He trained in real estate management to master's level, holds an MBA, and founded SASA Properties in 2020.",
-    "His approach is simple and traditional: know your landlords and tenants personally, inspect every home in person, fix problems before they grow, and always be easy to reach. Today SASA looks after homes across South Wales, Bristol and Lagos."
+    "Known to clients as Baba, he is a UK based property manager and consultant who specialises in rent to rent and HMOs. He trained in real estate management to master's level, holds an MBA, and founded SASA Properties in {founded}."
   ],
   "credentials": [
     "BSc",
@@ -36,5 +35,9 @@
       "name": "Firim Menedi",
       "role": "Masters student, tenant"
     }
-  ]
+  ],
+  "more": {
+    "text": "More about Baba and how SASA started",
+    "href": "/about/#founder"
+  }
 }

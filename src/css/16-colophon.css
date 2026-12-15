@@ -11,7 +11,11 @@
 .colophon__base{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:44px;flex-wrap:wrap}
 .colophon__block{border-collapse:collapse;font:400 14px/1.25 var(--font-draft)}
 .colophon__block td{border:1px solid var(--ink);padding:7px 12px;vertical-align:top}
-.colophon__note{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:90ch}
+.colophon__foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;margin-top:22px}
+.colophon__note{font-size:13.5px;color:var(--muted);max-width:90ch}
+/* For the team: the password-protected visit counts. Kept quiet, but a real tap target. */
+.colophon .colophon__status{display:inline-flex;align-items:center;min-height:24px;font:500 13px var(--font-draft);color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.colophon .colophon__status:hover{color:var(--ink);text-decoration-color:var(--leaf)}
 
 .scale-bar__bar{display:flex;height:9px;border:1px solid var(--ink);width:200px}
 .scale-bar__bar span{flex:1;background:var(--ink)}

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   // Not counted on a local preview (python -m http.server cannot take the POST).
-  if (!navigator.sendBeacon || !window.JSON || location.hostname === 'localhost') return;
+  if (!navigator.sendBeacon || !window.JSON || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   var noindex = document.querySelector('meta[name="robots"][content*="noindex"]');
   var path = noindex ? '/404' : location.pathname.toLowerCase();
 

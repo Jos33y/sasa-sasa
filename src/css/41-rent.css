@@ -7,7 +7,7 @@
 .sx-label .sx-label--strong{fill:var(--ink);font-weight:600}
 
 /* ---- D: what to have ready ------------------------------------------------- */
-.ready__groups{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.ready__groups{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:var(--head-gap)}
 .ready__group{padding-top:18px;border-top:1.5px solid var(--ink)}
 .ready__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
 .ready__items{list-style:none;padding:0;margin-top:12px}
@@ -16,7 +16,7 @@
 .ready__items svg{width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- E: request a home ------------------------------------------------------- */
-.request__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.request__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(28px,4vw,64px);align-items:start;margin-top:var(--head-gap)}
 .request__card{max-width:780px;padding:clamp(22px,3.2vw,44px);border:1px solid var(--rule);border-radius:var(--radius-glass);background:var(--white);
   box-shadow:0 24px 48px -32px rgba(14,46,32,.35)}
 .request__aside{position:sticky;top:96px;padding-top:18px;border-top:1.5px solid var(--ink)}

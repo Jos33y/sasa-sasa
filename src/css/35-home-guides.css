@@ -1,6 +1,6 @@
 /* Home, detail F: free guides. A plain index: one row per guide, the whole row is the link. */
 .guides{margin-top:var(--section);padding:0 var(--gutter)}
-.guides__list{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);border-top:1.5px solid var(--ink)}
+.guides__list{list-style:none;padding:0;margin-top:var(--head-gap);border-top:1.5px solid var(--ink)}
 .guide-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) minmax(0,.55fr) auto;gap:clamp(16px,3vw,44px);align-items:center;
   padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
 .guide-row__title{font:800 var(--text-h3)/1.15 var(--font-head);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1.5px;

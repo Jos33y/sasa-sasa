@@ -6,14 +6,14 @@
 .ng-services,.ng-areas{margin-top:var(--section);padding:0 var(--gutter)}
 
 /* ---- C: what we do in Lagos ---------------------------------------------------- */
-.ng-services__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px);
+.ng-services__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:var(--head-gap);
   border-top:1.5px solid var(--ink)}
 .ng-services__row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .ng-services__row dt{font:700 clamp(18px,1.4vw,21px)/1.3 var(--font-head);letter-spacing:-.01em}
 .ng-services__row dd{color:var(--muted);line-height:1.55}
 
 /* ---- D: where in Lagos ----------------------------------------------------------- */
-.ng-areas__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.ng-areas__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:var(--head-gap)}
 .ng-areas__list li{display:grid;align-content:start;gap:6px;padding-top:16px;border-top:1.5px solid var(--ink)}
 .ng-areas__name{font:800 clamp(22px,2vw,30px)/1.1 var(--font-head);letter-spacing:-.02em}
 .ng-areas__towns{color:var(--muted)}

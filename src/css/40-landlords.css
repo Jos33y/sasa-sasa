@@ -6,7 +6,7 @@
 .options{margin-top:var(--section);padding:0 var(--gutter)}
 
 /* ---- B: compare the options ---------------------------------------------- */
-.options__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);margin-top:clamp(32px,4vw,52px)}
+.options__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);margin-top:var(--head-gap)}
 /* Each option spans the head, every row and the link; subgrid lines the rows up across the columns. */
 .option{display:grid;grid-row:span var(--span);grid-template-rows:subgrid;border-top:1.5px solid var(--ink)}
 .option__head{padding:20px 0 18px}

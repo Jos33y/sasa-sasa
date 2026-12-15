@@ -1,10 +1,10 @@
 /* Home, detail B: which door is yours. Four doors standing on one street line.
    No boxes: the doors and the shared ground line do the grouping. */
 .doors{margin-top:var(--section);padding:0 var(--gutter)}
-.doors__grid{list-style:none;padding:0;margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.doors__grid{list-style:none;padding:0;margin-top:var(--head-gap);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .door-card{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;border-radius:6px}
 .door-card__door{display:block;border-bottom:1.5px solid var(--ink)}
-.door-card__door .drawing{height:min(300px,36vh);width:auto;max-width:100%;margin:0 auto}
+.door-card__door .drawing{height:min(240px,30vh);width:auto;max-width:100%;margin:0 auto}
 .door-card__body{display:flex;flex-direction:column;gap:8px;padding-top:18px;flex:1}
 .door-card__title{font:800 var(--text-h3)/1.1 var(--font-head);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--rule);transition:text-decoration-color .25s}
 .door-card__fact{font-weight:600;font-size:var(--text-base);line-height:1.45}

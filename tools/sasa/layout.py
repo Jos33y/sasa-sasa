@@ -162,7 +162,10 @@ def footer():
     </table>
     {_scale_bar()}
   </div>
-  <p class="colophon__note">&copy; <span data-year>2026</span> {SITE['legal_name']}. Services are subject to a property assessment and a written agreement. Nothing on this website is legal, tax or financial advice.</p>
+  <div class="colophon__foot">
+    <p class="colophon__note">&copy; <span data-year>2026</span> {SITE['legal_name']}. Services are subject to a property assessment and a written agreement. Nothing on this website is legal, tax or financial advice.</p>
+    <a class="colophon__status" href="/status/" rel="nofollow">Website status</a>
+  </div>
 </footer>"""
 
 

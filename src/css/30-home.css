@@ -19,6 +19,9 @@
   .hero__main,.hero__side{display:contents}
   .hero__title{order:1}.hero__lead{order:2}.hero__side .founder{order:3;margin-top:0}.hero__main .actions{order:4;margin-top:4px}
   .hero__drawing .ledger{position:relative;right:auto;top:auto;width:auto;margin:18px 24px 0}
+  /* Below the drawing, not over it: no need to wait for the ink, so it rises early instead of leaving an empty grid. */
+  .hero__drawing .ledger{animation-delay:1.2s}
+  .hero__drawing .ledger__paid{animation-delay:calc(var(--r) - 4.4s)}
 }
 @media (max-width:640px){
   .hero__lead{font-size:var(--text-base)}

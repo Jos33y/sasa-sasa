@@ -7,7 +7,7 @@
 .sp-hatch{fill:none;stroke:var(--rule);stroke-width:1}
 
 /* ---- C: the rules that apply ------------------------------------------------- */
-.rules__cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.rules__cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:var(--head-gap)}
 .rules__col{padding-top:18px;border-top:1.5px solid var(--ink)}
 .rules__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
 .rules__item{padding:14px 0;border-top:1px solid var(--rule)}
@@ -20,7 +20,7 @@
 .rules__sources a{font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-underline-offset:4px}
 
 /* ---- D: the consultation --------------------------------------------------------- */
-.consult__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.consult__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:var(--head-gap)}
 .consult__bring{padding-top:18px;border-top:1.5px solid var(--ink)}
 .consult__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
 .consult__list{list-style:none;padding:0;margin-top:10px}

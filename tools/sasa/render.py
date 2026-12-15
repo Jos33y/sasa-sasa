@@ -4,7 +4,7 @@
   {{drawing:name}}                     a drawing module from sasa/drawing
   {{title_block:key}}                  title block; options :status=Text :replay
   {{founder}}  {{ledger}}               components
-  {{talk:H}} {{talk:G:uk:Lead text}}  talk to us; optional team filter and lead
+  {{talk:H}} {{talk:G:uk:Lead text}}  talk to us; optional team filter and lead; {{talk:H|faq}} adds the FAQ link
   {{landlords:hero}} {{landlords:options:B}} ...  Landlords sheet sections (sasa/landlords.py)
   {{rent:hero}} {{rent:shared:B}} ...            Find a home sheet sections (sasa/rent.py)
   {{investors:hero}} {{investors:how:B}} ...     Investors sheet sections (sasa/investors.py)
@@ -56,7 +56,7 @@ HANDLERS = {
     "founder_section": lambda a: components.founder_section(a or "E"),
     "guides": lambda a: components.guides(*(a or "F").split(":", 1)),
     "listings": lambda a: components.listings(*(a or "G").split(":", 1)),
-    "talk": lambda a: components.talk(*(a or "H").split(":", 2)),
+    "talk": lambda a: components.talk(*(a or "H").partition("|")[0].split(":", 2), faq=a.endswith("|faq")),
     "landlords": landlords.render,
     "rent": rent.render,
     "investors": investors.render,

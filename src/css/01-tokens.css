@@ -36,13 +36,14 @@
   --text-base:17px;
   --text-lead:19px;
   --text-h1:clamp(46px,6.6vw,108px);
-  --text-h2:clamp(32px,4vw,56px);
+  --text-h2:clamp(30px,3.2vw,48px);
   --text-h3:clamp(22px,2vw,28px);
 
   /* space */
   --frame-inset:14px;
   --gutter:clamp(22px,3vw,40px);
-  --section:clamp(72px,10vw,140px);
+  --section:clamp(64px,7vw,108px);       /* between sections */
+  --head-gap:clamp(24px,2.8vw,40px);     /* from a section heading to its content */
   --max:1440px;
 
   /* shape and depth */
@@ -56,6 +57,8 @@
   --dur-draw:1.15s;
 }
 @media (max-width:640px){:root{--frame-inset:8px}}
+/* Short laptops (Joseey's 1536 x 664, 1366 and 1280 x 650): a little less air, so each section shows more of itself. */
+@media (min-width:981px) and (max-height:820px){:root{--section:clamp(64px,6vw,92px);--head-gap:clamp(24px,2.4vw,36px)}}
 
 /* Large monitors (27 inch and up): a wider sheet and larger type, so the page fills the screen
    instead of sitting small in the middle. */

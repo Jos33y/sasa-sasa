@@ -10,6 +10,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from .config import FACTS
+
 BANNED = ["delve", "leverage", "robust", "seamless", "elevate", "unlock", "game-changer", "game changer",
           "cutting-edge", "cutting edge", "state-of-the-art", "synergy", "empower", "holistic", "revolutionise",
           "revolutionize", "in today's", "look no further", "navigate the", "tapestry", "embark"]
@@ -53,7 +55,7 @@ def _resolves(dist, href):
     if not path:
         return True
     target = dist / path.lstrip("/")
-    return target.is_file() or (target / "index.html").is_file()
+    return target.is_file() or (target / "index.html").is_file() or (target / "index.php").is_file()
 
 
 def run(dist: Path, indexable):
@@ -64,8 +66,8 @@ def run(dist: Path, indexable):
         p.feed(f.read_text(encoding="utf-8"))
         text = " ".join(p.text)
         low = text.lower()
-        if "{{" in text or "[[" in text:
-            errors.append(f"{rel}: a placeholder was not filled ({{{{...}}}} or [[...]] in the visible text)")
+        if "{{" in text or "[[" in text or re.search(r"\{(" + "|".join(FACTS) + r")\}", text):
+            errors.append(f"{rel}: a placeholder was not filled ({{{{...}}}}, [[...]] or a {{fact}} in the visible text)")
         for ch, name in DASHES.items():
             if ch in text:
                 errors.append(f"{rel}: contains an {name}")

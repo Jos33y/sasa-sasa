@@ -6,7 +6,7 @@
 .talk .callout{border-color:var(--white)}
 .talk .section-head__lead{color:rgba(255,255,255,.86)}
 
-.talk__teams{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.talk__teams{list-style:none;padding:0;margin-top:var(--head-gap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
 .team{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:20px;border-top:1.5px solid rgba(255,255,255,.4)}
 .team__label{font-size:var(--text-h3);letter-spacing:-.02em}
 .team__where{font-size:var(--text-sm);color:rgba(255,255,255,.8)}

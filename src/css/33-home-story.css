@@ -3,7 +3,7 @@
    Phones: the drawing sticks at the top and the steps scroll underneath.
    The step state lives in data-step on .story (src/js/16-story.js). Without JS the final state shows. */
 .story{margin-top:var(--section);padding:0 var(--gutter)}
-.story__body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(32px,5vw,56px)}
+.story__body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:var(--head-gap)}
 .story__stage{position:sticky;top:calc(var(--frame-inset) + 24px);align-self:start;border-top:1px solid var(--rule)}
 .story__stage .ledger12{position:relative;width:min(320px,64%);margin:-56px 0 0 auto}
 

@@ -23,6 +23,17 @@ def sheet_number(key):
     return None
 
 
+# Facts that copy may name in any data file, page or drawing as {name}. Filled once, on the finished page
+# (build.py write), so a change in site.json reaches every page. "founded" is the year the business started (point 36).
+FACTS = {"founded": SITE["founded"][:4]}
+
+
+def fill_facts(html):
+    for name, value in FACTS.items():
+        html = html.replace("{" + name + "}", value)
+    return html
+
+
 def wa_url(team, text=None):
     from urllib.parse import quote
     return f"https://wa.me/{SITE['phones'][team]['wa']}?text={quote(text or SITE['wa_default_text'])}"

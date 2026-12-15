@@ -1,5 +1,6 @@
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{background:var(--paper);color:var(--ink);font:400 var(--text-base)/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-size-adjust:100%}
 body{min-height:100vh;padding:calc(var(--frame-inset) + 9px)}
 img,svg,picture{display:block;max-width:100%}

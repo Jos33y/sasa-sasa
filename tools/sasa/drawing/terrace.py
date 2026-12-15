@@ -3,6 +3,7 @@
 The To Let board in front of the third house turns over to Let by SASA, the
 windows light up, and annotations point at what SASA looks after.
 """
+from ..config import FACTS
 from . import Drawing
 
 GROUND, EAVES, STRING = 500, 172, 332
@@ -97,6 +98,6 @@ def draw():
     d.note(X0 + 2 * W + 230, 440, X0 + 2 * W + 290, 586, "Rent paid every month, occupied or not", 4.4)
     d.note(X0 + 3 * W + 215, 260, X0 + 3 * W - 60, 46, "Repairs and maintenance handled by us", 4.7, "end")
     d.note(X0 + 70, 420, X0 + 10, 586, "Inspected on a regular schedule", 5.0)
-    d.dimension(X0, X0 + HOUSES * W, 640, "Letting and looking after homes since 2020", "2020", "Today", 5.3)
+    d.dimension(X0, X0 + HOUSES * W, 640, f"Letting and looking after homes since {FACTS['founded']}", FACTS["founded"], "Today", 5.3)
     d.north(1530, 40, 5.9)
     return d.svg()

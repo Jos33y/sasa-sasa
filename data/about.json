@@ -9,14 +9,14 @@
     "glance": "At a glance",
     "rows": [
       {"href": "#founder", "name": "The founder", "detail": "Baba Agbosasa, MSc, MBA"},
-      {"href": "#story", "name": "Since 2020", "detail": "How we got here"},
+      {"href": "#story", "name": "Since {founded}", "detail": "How we got here"},
       {"href": "#registered", "name": "Registered", "detail": "In the UK and Lagos"}
     ]
   },
   "founder": {
     "title": "The founder.",
     "story": [
-      "Babatunde Agbosasa, known to clients as Baba, founded SASA Properties in Cardiff in 2020.",
+      "Babatunde Agbosasa, known to clients as Baba, founded SASA Properties in Cardiff in {founded}.",
       "His work in property brings together formal training in real estate management with hands-on work in the UK: finding properties, viewing them, working out what they will earn, agreeing terms with landlords and managing homes day to day.",
       "He specialises in rent to rent and HMOs, and shares what he knows through consultations, free guides and the Investors Hub."
     ],
@@ -42,7 +42,7 @@
     "cols": ["Rev", "Year", "What changed"],
     "current": "Current",
     "items": [
-      {"year": "2020", "text": "Baba starts the business in Cardiff, letting and looking after homes."},
+      {"year": "{founded}", "text": "Baba starts the business in Cardiff, letting and looking after homes."},
       {"year": "2021", "text": "The first Property Investment Blueprint event for investors."},
       {"year": "2023", "text": "Weekly Saturday sessions on Zoom for investors begin."},
       {"year": "2024", "text": "The business begins trading as SASA Properties."},

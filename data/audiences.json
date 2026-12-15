@@ -14,7 +14,7 @@
     {
       "key": "tenants",
       "title": "Tenants and students",
-      "fact": "Rooms and homes with bills included.",
+      "fact": "Rooms and homes, often with bills included.",
       "detail": "Furnished rooms near universities and transport, and family homes for working professionals.",
       "link": "/find-a-home/",
       "cta": "Find a home",
@@ -33,7 +33,7 @@
       "key": "nigeria",
       "title": "Owners in Nigeria",
       "fact": "Lettings, sales and management in Lagos.",
-      "detail": "For owners at home or abroad, with regular updates and a UK contact you can call.",
+      "detail": "For owners at home or abroad, with reports back to you and a UK contact you can call.",
       "link": "/nigeria-services/",
       "cta": "Lagos services",
       "door": "var(--leaf-text)"

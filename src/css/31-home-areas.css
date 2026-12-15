@@ -1,6 +1,6 @@
 /* Home, detail D: where we work. Plain text, no drawing: area, who it is for, towns, a way to ask. */
 .areas{margin-top:var(--section);padding:0 var(--gutter)}
-.areas__list{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.areas__list{list-style:none;padding:0;margin-top:var(--head-gap);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(20px,2.4vw,36px)}
 .area{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:20px;border-top:1.5px solid var(--ink)}
 .area__name{font-size:var(--text-h3);letter-spacing:-.02em;line-height:1.15}
 .area__line{font-size:var(--text-base);max-width:40ch}
@@ -8,5 +8,7 @@
 .area__towns li{font:500 14px var(--font-draft);border:1px solid var(--rule);border-radius:var(--radius-pill);padding:2px 11px}
 .area__ask{margin-top:auto;padding-top:4px;font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px;transition:text-decoration-color .25s}
 .area__ask:hover{text-decoration-color:var(--leaf)}
-@media (max-width:1100px){.areas__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(20px,4vw,40px)}}
+/* Five areas: five across on wide screens, three then two on laptops and tablets, one on phones. */
+@media (max-width:1300px){.areas__list{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}}
+@media (max-width:860px){.areas__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.areas__list{grid-template-columns:1fr;gap:28px}}
