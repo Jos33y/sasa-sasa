@@ -5,6 +5,7 @@
   {{title_block:key}}                  title block; options :status=Text :replay
   {{founder}}  {{ledger}}               components
   {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}} {{listings:G}} {{talk:H}}  home sections, with their detail letter
+  {{sheet_edge}}                       bottom edge of the cover sheet, after a page's opening section
   {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
   {{site:a.b}}                         a value from data/site.json
 """
@@ -13,7 +14,7 @@ import re
 from . import components, drawing
 from .config import SITE, wa_url
 from .icons import icon
-from .layout import title_block
+from .layout import sheet_edge, title_block
 
 
 def _site(path):
@@ -46,6 +47,7 @@ HANDLERS = {
     "listings": lambda a: components.listings(a or "G"),
     "talk": lambda a: components.talk(a or "H"),
     "wa": wa_url,
+    "sheet_edge": lambda a: sheet_edge(),
     "site": _site,
 }
 PATTERN = re.compile(r"\{\{(\w+)(?::([^}]*))?\}\}")

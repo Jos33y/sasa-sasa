@@ -68,7 +68,8 @@ def placeholder(entry):
   <p class="prep__lead">This sheet is being drawn. Message us on WhatsApp and we will help you straight away.</p>
   <p><a class="btn btn--solid" href="{{{{wa:uk}}}}" data-wa="uk">{{{{icon:whatsapp}}}}Message us on WhatsApp</a></p>
   {block}
-</section>"""
+</section>
+{{{{sheet_edge}}}}"""
     meta = {"path": entry["path"], "title": f"{entry['label']} | {SITE['name']}", "noindex": "yes",
             "description": f"{entry['label']} at {SITE['name']}.", "sheet": key}
     write(meta, body)

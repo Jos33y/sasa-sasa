@@ -7,7 +7,7 @@ from .config import SITE, SHEETS, SHEET_BY_KEY, VERSION, sheet_number, wa_url
 from .icons import icon
 
 NAV_KEYS = ["landlords", "rent", "investors", "nigeria", "learn", "about"]
-GRID_COLS, GRID_ROWS = "ABCDEF", "1234"
+GRID_COLS = "ABCDEF"
 
 
 def _schema(meta):
@@ -67,13 +67,16 @@ def head(meta):
 
 
 def frame():
-    """The fixed drawing border with grid references. It never moves."""
+    """Thin rails fixed down both margins of every page, plus the cover sheet's top edge.
+    The rails never cross content. The top edge, and the bottom edge each page places after its opening
+    section with {{sheet_edge}}, join them into a closed drawing border on the first view only."""
+    return '<div class="frame" aria-hidden="true"></div>' + sheet_edge("top")
+
+
+def sheet_edge(side="bottom"):
+    """A horizontal edge of the cover sheet, with the grid references along it."""
     cols = "".join(f"<span>{c}</span>" for c in GRID_COLS)
-    rows = "".join(f"<span>{r}</span>" for r in GRID_ROWS)
-    return (f'<div class="frame" aria-hidden="true">'
-            f'<div class="frame__ref frame__ref--top">{cols}</div><div class="frame__ref frame__ref--bottom">{cols}</div>'
-            f'<div class="frame__ref frame__ref--left">{rows}</div><div class="frame__ref frame__ref--right">{rows}</div>'
-            f'</div>')
+    return f'<div class="sheet-edge sheet-edge--{side}" aria-hidden="true">{cols}</div>'
 
 
 def _register(active):
