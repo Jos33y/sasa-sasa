@@ -1,0 +1,137 @@
+{
+  "_how": "Investors sheet (/investors/). No returns, yields, prices or deal sourcing on this page until Baba confirms them (SASA-confirmations.md points 3, 12, 19, 26, 27). The rules in C were checked against official sources on 15 December 2026: check them again before launch and once a year.",
+  "hero": {
+    "title": "Rent to rent and HMOs, one to one.",
+    "lead": "Talk through a deal with Baba, a rent to rent and HMO specialist, and learn alongside other investors in the Investors Hub.",
+    "book": "Book a consultation",
+    "hub": "Join the Investors Hub",
+    "glance": "At a glance",
+    "rows": [
+      {
+        "href": "#consultation",
+        "name": "Consultation",
+        "detail": "30 minutes, one to one"
+      },
+      {
+        "href": "#hub",
+        "name": "Investors Hub",
+        "detail": "On Telegram"
+      },
+      {
+        "href": "#guides",
+        "name": "Guides",
+        "detail": "Rent to rent, HMOs, serviced accommodation"
+      }
+    ]
+  },
+  "how": {
+    "title": "How rent to rent works.",
+    "lead": "An operator leases a whole house from its owner for a fixed term, then lets the rooms and runs the house. Three parties, one written agreement between the first two.",
+    "groups": [
+      {
+        "label": "The owner",
+        "swatch": "sand",
+        "items": [
+          {
+            "key": "owner",
+            "name": "Keeps the house and gets a fixed rent for a fixed term"
+          }
+        ]
+      },
+      {
+        "label": "The operator",
+        "swatch": "mint",
+        "items": [
+          {
+            "key": "operator",
+            "name": "Leases the house, furnishes it and runs it day to day"
+          }
+        ]
+      },
+      {
+        "label": "The tenants",
+        "swatch": "sky",
+        "items": [
+          {
+            "key": "tenants",
+            "name": "Rent the rooms, often with bills included"
+          }
+        ]
+      }
+    ],
+    "note": "Own a house and want the owner's side?",
+    "note_link": {
+      "href": "/uk-services/",
+      "text": "See guaranteed rent for landlords."
+    }
+  },
+  "rules": {
+    "title": "The rules that apply.",
+    "lead": "Rent to rent is legal when it is done openly and licensed. The main rules, in plain words.",
+    "columns": [
+      {
+        "label": "Wales",
+        "items": [
+          {
+            "title": "Rent Smart Wales",
+            "text": "The tenants' landlord registers the property, and whoever lets or manages it needs a licence. In rent to rent, that is usually the operator."
+          },
+          {
+            "title": "HMO licence",
+            "text": "A shared house of three or more storeys with five or more people from two or more households needs a licence from the council. Some councils also license smaller shared houses."
+          }
+        ]
+      },
+      {
+        "label": "England",
+        "items": [
+          {
+            "title": "HMO licence",
+            "text": "A shared house with five or more people from two or more households needs a licence from the council, however many storeys it has. Some councils also license smaller shared houses."
+          }
+        ]
+      },
+      {
+        "label": "Both",
+        "items": [
+          {
+            "title": "Consent in writing",
+            "text": "The owner agrees in writing, and their mortgage lender and insurer usually need to agree too."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "text": "Rent Smart Wales",
+        "href": "https://rentsmart.gov.wales/en/"
+      },
+      {
+        "text": "HMO licensing in Wales (Welsh Government)",
+        "href": "https://www.gov.wales/sites/default/files/publications/2019-05/licensing-of-houses-in-multiple-occupation-hmo-guidance-for-tenants.pdf"
+      },
+      {
+        "text": "HMO licensing in England (GOV.UK)",
+        "href": "https://www.gov.uk/government/publications/houses-in-multiple-occupation-and-residential-property-licensing-reform-guidance-for-local-housing-authorities"
+      }
+    ],
+    "checked": "Checked December 2026. General information, not legal advice: check with the council for the property."
+  },
+  "consult": {
+    "title": "The consultation.",
+    "lead": "Thirty minutes, one to one with Baba, booked online.",
+    "bring_label": "What you can bring",
+    "bring": [
+      "A rent to rent deal you are weighing up",
+      "A house you want to set up or run as an HMO",
+      "Licensing and the rules in Wales",
+      "How to approach landlords"
+    ],
+    "book": "Book a consultation"
+  },
+  "hub": {
+    "title": "The Investors Hub.",
+    "text": "A group on Telegram for property investors who follow SASA Properties. Learn alongside other investors.",
+    "join": "Join on Telegram"
+  }
+}

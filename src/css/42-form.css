@@ -1,0 +1,110 @@
+/* Forms (tools/sasa/forms.py, src/js/20-form.js). Written for any form on the site: the accommodation request
+   now, a contact form later. Labels sit above their fields, hints under the label, the error under the hint,
+   "(optional)" marks the few optional questions instead of asterisks on all the others. */
+
+.form{--field-border:rgba(20,67,46,.42);--error:#A8392C}
+/* Anything the script hides stays hidden, whatever display its own class sets (buttons are inline-flex). */
+.form [hidden]{display:none}
+.form__step{border:0;padding:0;margin:0;min-width:0}
+.form__step + .form__step{margin-top:40px}                       /* without script: every step in one column */
+.form.is-stepped .form__step + .form__step{margin-top:0}
+.form__legend{display:block;padding:0;margin-bottom:22px;font:800 clamp(22px,2vw,28px)/1.15 var(--font-head);letter-spacing:-.02em}
+.form__legend:focus{outline:none}
+.form__legend:focus-visible{outline:3px solid var(--leaf);outline-offset:6px;border-radius:4px}
+
+/* ---- progress ------------------------------------------------------------------ */
+.form__progress{display:none}
+.form.is-stepped .form__progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0 0 32px;counter-reset:none}
+.form__progress li{position:relative;display:grid;justify-items:start;gap:8px;color:var(--muted)}
+.form__progress li:not(:last-child)::after{content:"";position:absolute;top:17px;left:46px;right:10px;height:1.5px;background:var(--rule)}
+.form__progress li.is-done::after{background:var(--ink)}
+.form__dot{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--rule);border-radius:50%;background:var(--white);
+  font:500 16px var(--font-draft);color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.form__dot-label{font:600 14px/1.25 var(--font-head)}
+.form__progress li[aria-current]{color:var(--ink)}
+.form__progress li[aria-current] .form__dot{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.form__progress li.is-done{color:var(--ink)}
+.form__progress li.is-done .form__dot{border-color:var(--ink);color:var(--ink);background:var(--mint)}
+
+/* ---- fields ---------------------------------------------------------------------- */
+.field{border:0;padding:0;margin:0 0 24px;min-width:0}
+.field__label{display:block;padding:0;font:600 var(--text-base)/1.35 var(--font-head);color:var(--ink)}
+.field__optional{font-weight:500;color:var(--muted)}
+.field__hint{margin-top:4px;font-size:var(--text-sm);line-height:1.45;color:var(--muted)}
+.field__error{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font:600 var(--text-sm)/1.4 var(--font-head);color:var(--error)}
+.field__error::before{content:"!";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--error);
+  color:var(--white);font:700 13px/1 var(--font-head);margin-top:1px}
+.field__error[hidden]{display:none}
+
+.field input:not([type=radio]):not([type=checkbox]),.field select,.field textarea{
+  display:block;width:100%;margin-top:10px;padding:13px 14px;border:1.5px solid var(--field-border);border-radius:10px;background:var(--paper);
+  font:400 var(--text-base)/1.4 var(--font-body);color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.field input[type=number]{max-width:220px}
+.field textarea{min-height:104px;resize:vertical}
+.field select{appearance:none;padding-right:44px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314432E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--white);box-shadow:0 0 0 3px var(--leaf-light)}
+.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:var(--error)}
+
+/* Choices: real radio buttons, drawn as pills. The input stays in place (transparent) so it keeps focus and clicks. */
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.choice{position:relative;display:inline-flex}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:1.5px solid var(--field-border);border-radius:var(--radius-pill);
+  background:var(--paper);font:600 var(--text-sm)/1.25 var(--font-head);transition:background .2s,border-color .2s,color .2s}
+.choice input:hover + span{border-color:var(--ink)}
+.choice input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.choice input:focus-visible + span{box-shadow:0 0 0 3px var(--leaf-light);border-color:var(--ink)}
+.field--choice.is-invalid .choice span{border-color:var(--error)}
+
+/* Confirmations */
+.field--check{margin-bottom:16px}
+.check{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;cursor:pointer;line-height:1.5}
+.check input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.check span::before{content:"";position:absolute;left:0;top:1px;width:24px;height:24px;border:1.5px solid var(--field-border);border-radius:6px;
+  background:var(--paper) center/16px no-repeat;transition:background-color .2s,border-color .2s}
+.check input:checked + span::before{background-color:var(--ink);border-color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.check input:focus-visible + span::before{box-shadow:0 0 0 3px var(--leaf-light);border-color:var(--ink)}
+.check span{grid-column:2}
+.field--check.is-invalid .check span::before{border-color:var(--error)}
+.form__privacy{margin-top:20px;font-size:var(--text-sm);color:var(--muted)}
+.form__privacy a{color:var(--leaf-text);text-underline-offset:4px}
+
+/* The trap field: away from people and screen readers, still in the form for bots. */
+.form__trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+/* ---- check and send ----------------------------------------------------------------- */
+.review{display:grid;gap:14px;margin-bottom:28px}
+.review__block{padding:16px 18px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.review__head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:6px}
+.review__title{font:700 16px var(--font-head)}
+.review__edit{border:0;background:none;padding:6px 2px;font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);cursor:pointer;
+  text-decoration:underline;text-underline-offset:4px}
+.review__row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:8px 0;border-top:1px solid var(--rule)}
+.review__row dt{color:var(--muted);font-size:var(--text-sm)}
+.review__row dd{white-space:pre-line;overflow-wrap:anywhere}
+
+/* ---- navigation, errors and the end ---------------------------------------------- */
+.form__error:empty{display:none}
+.form__error{margin:4px 0 18px;padding:12px 16px;border-left:4px solid var(--error);background:#FBEDEA;font:600 var(--text-sm)/1.45 var(--font-head);color:var(--error)}
+.form__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:24px;border-top:1px solid var(--rule)}
+.form__nav [data-next]{margin-left:auto;min-width:168px;justify-content:center}
+.form__nav [data-next]:disabled{opacity:.7;cursor:progress}
+.form__done{padding:8px 0}
+.form__done:focus{outline:none}
+.form__done-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--leaf-text);margin-bottom:16px}
+.form__done-icon svg{width:26px;height:26px}
+.form__done-title{font-size:var(--text-h3);letter-spacing:-.02em;margin-bottom:8px}
+.form__done p{max-width:56ch;color:var(--muted)}
+.form__done .actions{margin-top:22px}
+
+@media (max-width:640px){
+  .form.is-stepped .form__progress{margin-bottom:24px}
+  .form__dot-label{display:none}
+  .review__row{grid-template-columns:1fr;gap:2px}
+  .form__nav [data-next]{min-width:0;flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.form *{transition:none}}

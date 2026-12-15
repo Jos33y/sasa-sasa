@@ -80,44 +80,48 @@
   "split": {
     "title": "Who looks after what.",
     "lead": "On guaranteed rent, the building stays yours and everything inside it is ours to run.",
-    "yours": {
-      "label": "Yours, as the owner",
-      "items": [
-        {
-          "key": "roof",
-          "name": "The roof"
-        },
-        {
-          "key": "structure",
-          "name": "Walls and structure"
-        },
-        {
-          "key": "windows",
-          "name": "Windows and doors"
-        },
-        {
-          "key": "boiler",
-          "name": "The boiler"
-        }
-      ]
-    },
-    "ours": {
-      "label": "Ours",
-      "items": [
-        {
-          "key": "tenants",
-          "name": "Finding and looking after tenants"
-        },
-        {
-          "key": "repairs",
-          "name": "Day to day repairs and maintenance"
-        },
-        {
-          "key": "inspections",
-          "name": "Regular inspections"
-        }
-      ]
-    }
+    "groups": [
+      {
+        "swatch": "sand",
+        "label": "Yours, as the owner",
+        "items": [
+          {
+            "key": "roof",
+            "name": "The roof"
+          },
+          {
+            "key": "structure",
+            "name": "Walls and structure"
+          },
+          {
+            "key": "windows",
+            "name": "Windows and doors"
+          },
+          {
+            "key": "boiler",
+            "name": "The boiler"
+          }
+        ]
+      },
+      {
+        "swatch": "mint",
+        "label": "Ours",
+        "items": [
+          {
+            "key": "tenants",
+            "name": "Finding and looking after tenants"
+          },
+          {
+            "key": "repairs",
+            "name": "Day to day repairs and maintenance"
+          },
+          {
+            "key": "inspections",
+            "name": "Regular inspections"
+          }
+        ]
+      }
+    ]
   },
   "steps": {
     "title": "How it starts.",

@@ -9,12 +9,18 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
 # Old single-page anchors and .html paths go to the clean folders
 RewriteRule ^index\.html$ / [L,R=301]
-RewriteRule ^(uk-services|nigeria-services|about|privacy)/index\.html$ /$1/ [L,R=301]
+RewriteRule ^(uk-services|find-a-home|nigeria-services|about|privacy)/index\.html$ /$1/ [L,R=301]
 
 # Folders without a trailing slash
 DirectorySlash On
 
 ErrorDocument 404 /404.html
+
+# send.php reads the form definitions; nobody else needs them. Mail settings never live in this folder,
+# but refuse them anyway in case a copy is uploaded here by mistake.
+<FilesMatch "^(send-forms\.json|sasa-mail.*\.php)$">
+  Require all denied
+</FilesMatch>
 
 # Security headers
 <IfModule mod_headers.c>

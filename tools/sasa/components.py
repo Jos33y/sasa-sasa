@@ -53,31 +53,43 @@ def areas(letter="D"):
             f'<ul class="areas__list">{"".join(items)}</ul></section>')
 
 
-def guides(letter="F"):
-    """Home: the free guides. One row per guide; the whole row is the link."""
+def guides(letter="F", page=""):
+    """The free guides. One row per guide; the whole row is the link. page ("investors") uses that page's
+    title, lead and guide list from data/guides.json "pages"."""
     import json
     from .config import DATA
     from .icons import icon
     data = json.loads((DATA / "guides.json").read_text(encoding="utf-8"))
+    if page:
+        p = data["pages"][page]
+        data = {**data, "title": p["title"], "lead": p["lead"], "guides": [g for g in data["guides"] if g["key"] in p["keys"]]}
     rows = "".join(
         f'<li><a class="guide-row" href="{g["path"]}"><span class="guide-row__title">{escape(g["title"])}</span>'
         f'<span class="guide-row__line">{escape(g["line"])}</span>'
         f'<span class="guide-row__where">{escape(g["where"])}</span>'
         f'<span class="guide-row__go">Read the guide{icon("arrow")}</span></a></li>'
         for g in data["guides"])
-    return (f'<section class="guides" aria-labelledby="guides-title">'
+    return (f'<section class="guides" id="guides" aria-labelledby="guides-title">'
             f'{section_head(letter, data["title"], data["lead"], heading_id="guides-title")}'
             f'<ul class="guides__list">{rows}</ul>'
             f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p></section>')
 
 
-def listings(letter="G"):
-    """Home: listings. A schedule of current listings from data/listings.json, each linking to its Instagram post,
-    then the two Instagram accounts where new listings go up first. With no listings, the accounts lead."""
+def listings(letter="G", team=""):
+    """Listings: a schedule of current listings from data/listings.json, each linking to its Instagram post,
+    then the Instagram accounts where new listings go up first. With no listings, the accounts lead.
+    team ("uk" or "ng") limits the listings and accounts to one country and uses that page's copy
+    (data/listings.json "pages"), as on Find a home and Nigeria."""
     import json
     from .config import DATA, wa_url
     from .icons import icon
     data = json.loads((DATA / "listings.json").read_text(encoding="utf-8"))
+    if team:
+        page = data["pages"][team]
+        data = {**data, **page, "listings": [l for l in data["listings"] if l.get("team") == team],
+                "feeds": [f for f in data["feeds"] if f.get("team") == team]}
+    ask = data["ask"]
+    ask_href, ask_attr = (ask["href"], "") if ask.get("href") else (wa_url("uk", ask["wa"]), ' data-wa="uk"')
     rows = "".join(
         f'<tr><th scope="row" data-label="Area">{escape(l["area"])}</th><td data-label="Type">{escape(l["type"])}</td>'
         f'<td data-label="Rent">{escape(l["rent"])}</td><td data-label="Included">{escape(l["included"])}</td>'
@@ -95,12 +107,12 @@ def listings(letter="G"):
         f'<span class="feed__where">{escape(f["where"])}</span></span>'
         f'<span class="feed__handle">{escape(f["handle"])}</span></a></li>'
         for f in data["feeds"])
-    ask = data["ask"]
-    return (f'<section class="listings" aria-labelledby="listings-title">'
+    ask_icon = "" if ask.get("href") else icon("whatsapp")
+    return (f'<section class="listings" id="listings" aria-labelledby="listings-title">'
             f'{section_head(letter, data["title"], data["lead"], heading_id="listings-title")}'
             f'<div class="listings__body">{table}<ul class="listings__feeds">{feeds}</ul>'
-            f'<p class="listings__ask"><a class="btn btn--line" href="{wa_url("uk", ask["wa"])}" data-wa="uk">'
-            f'{icon("whatsapp")}{escape(ask["text"])}</a></p></div></section>')
+            f'<p class="listings__ask"><a class="btn btn--line" href="{ask_href}"{ask_attr}>'
+            f'{ask_icon}{escape(ask["text"])}</a></p></div></section>')
 
 
 def talk(letter="H", teams_only="", lead=""):

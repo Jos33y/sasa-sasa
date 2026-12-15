@@ -3,10 +3,9 @@ data/faq.json. Used from the page as {{landlords:hero}}, {{landlords:options:B}}
 import json
 from html import escape
 
-from . import drawing
 from .components import faq, section_head
 from .config import DATA, wa_url
-from .icons import icon
+from .sheet_parts import calm_hero, keyed_split, protections, wa_action
 
 DATA_LL = json.loads((DATA / "landlords.json").read_text(encoding="utf-8"))
 
@@ -14,16 +13,9 @@ DATA_LL = json.loads((DATA / "landlords.json").read_text(encoding="utf-8"))
 def hero():
     """A calm cover: the promise, the two actions, and the three options with their price at a glance."""
     h, items = DATA_LL["hero"], DATA_LL["options"]["items"]
-    rows = "".join(
-        f'<li><a href="#option-{o["key"]}"><span class="glance__name">{escape(o["name"])}</span>'
-        f'<span class="glance__price">{escape(o["price"])}</span></a></li>' for o in items)
-    return (f'<section class="ll-hero" aria-labelledby="ll-hero-title">'
-            f'<div class="ll-hero__copy"><h1 id="ll-hero-title" class="ll-hero__title">{escape(h["title"])}</h1>'
-            f'<p class="ll-hero__lead">{escape(h["lead"])}</p>'
-            f'<div class="actions"><a class="btn btn--solid" href="{wa_url("uk", h["wa"])}" data-wa="uk">{icon("whatsapp")}Message us on WhatsApp</a>'
-            f'<a class="btn btn--line" href="#options">{escape(h["compare"])}</a></div></div>'
-            f'<div class="ll-hero__side drafting-grid"><div class="glance glass"><p class="glass__title">{escape(h["glance"])}</p>'
-            f'<ul class="glance__rows">{rows}</ul></div></div></section>')
+    return calm_hero("ll-hero-title", h["title"], h["lead"],
+                     wa_action("Message us on WhatsApp", h["wa"]), ("#options", h["compare"], "", ""),
+                     h["glance"], [(f'#option-{o["key"]}', o["name"], o["price"]) for o in items])
 
 
 def options(letter="B"):
@@ -35,29 +27,24 @@ def options(letter="B"):
         rows = "".join(f'<div class="option__row"><dt>{escape(r["label"])}</dt><dd>{escape(it[r["key"]])}</dd></div>'
                        for r in o["rows"])
         cols.append(
-            f'<article class="option" id="option-{it["key"]}" aria-labelledby="option-{it["key"]}-title">'
+            f'<article class="option" id="option-{it["key"]}" data-panel aria-labelledby="option-{it["key"]}-title">'
             f'<header class="option__head"><h3 class="option__name" id="option-{it["key"]}-title">{escape(it["name"])}</h3>'
             f'<p class="option__price">{escape(it["price"])}</p></header>'
             f'<dl class="option__rows">{rows}</dl>'
             f'<a class="option__ask" href="{wa_url("uk", it["wa"])}" data-wa="uk">{escape(it["ask"])}</a></article>')
-    return (f'<section class="options" id="options" aria-labelledby="options-title">'
+    # Phones: a switch shows one option at a time (17-switch.js). Without script every option shows.
+    switch = "".join(f'<button type="button" class="switch__btn" data-show="option-{it["key"]}" '
+                     f'aria-pressed="{"true" if n == 0 else "false"}">{escape(it["name"])}</button>'
+                     for n, it in enumerate(o["items"]))
+    return (f'<section class="options" id="options" aria-labelledby="options-title" data-switch>'
             f'{section_head(letter, o["title"], o["lead"], heading_id="options-title")}'
+            f'<div class="switch" role="group" aria-label="Show one option">{switch}</div>'
             f'<div class="options__grid" style="--rows:{len(o["rows"])};--span:{len(o["rows"]) + 2}">{"".join(cols)}</div></section>')
 
 
 def split(letter="C"):
-    """Who looks after what on guaranteed rent: the section drawing beside two plain lists."""
-    s = DATA_LL["split"]
-
-    def group(g, kind):
-        items = "".join(f'<li data-for="{i["key"]}">{escape(i["name"])}</li>' for i in g["items"])
-        return (f'<div class="split__group split__group--{kind}"><h3 class="split__label">{escape(g["label"])}</h3>'
-                f'<ul class="split__items">{items}</ul></div>')
-
-    return (f'<section class="split" aria-labelledby="split-title" data-link-hover>'
-            f'{section_head(letter, s["title"], s["lead"], heading_id="split-title")}'
-            f'<div class="split__body"><div class="split__plan drafting-grid">{drawing.build("section")}</div>'
-            f'<div class="split__lists">{group(s["yours"], "yours")}{group(s["ours"], "ours")}</div></div></section>')
+    """Who looks after what on guaranteed rent: the section drawing beside the owner's and our lists."""
+    return keyed_split(letter, DATA_LL["split"], "section", "who-looks-after")
 
 
 def steps(letter="D"):
@@ -75,12 +62,7 @@ def steps(letter="D"):
 
 def protected(letter="E"):
     """What each registration means for a landlord, in plain words."""
-    p = DATA_LL["protected"]
-    items = "".join(f'<li>{icon(i["icon"], "hex")}<div><h3 class="protect__title">{escape(i["title"])}</h3>'
-                    f'<p class="protect__text">{escape(i["text"])}</p></div></li>' for i in p["items"])
-    return (f'<section class="protect" aria-labelledby="protect-title">'
-            f'{section_head(letter, p["title"], p["lead"], heading_id="protect-title")}'
-            f'<ul class="protect__list">{items}</ul></section>')
+    return protections(letter, DATA_LL["protected"], "protected")
 
 
 PARTS = {"hero": hero, "options": options, "split": split, "steps": steps, "protected": protected,

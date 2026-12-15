@@ -1,0 +1,142 @@
+{
+  "_how": "Find a home sheet (/find-a-home/). No rents or prices on this page: rents change, so prices live only on each listing.",
+  "hero": {
+    "title": "Rooms and homes to rent.",
+    "lead": "Rooms in shared houses and whole homes across South Wales and Bristol, for working professionals, couples and students.",
+    "request": "Request a home",
+    "wa_label": "Ask on WhatsApp",
+    "wa": "Hello SASA Properties, I am looking for a room or home to rent.",
+    "glance": "What we let",
+    "rows": [
+      {
+        "href": "#what-you-rent",
+        "name": "Rooms in shared houses",
+        "detail": "Bills often included"
+      },
+      {
+        "href": "#listings",
+        "name": "Whole homes",
+        "detail": "From 1 bedroom"
+      },
+      {
+        "href": "#ready",
+        "name": "Students",
+        "detail": "International students welcome"
+      }
+    ]
+  },
+  "shared": {
+    "title": "What is yours, what is shared.",
+    "lead": "In a shared house you have your own room and share the kitchen, lounge and bathroom with the other tenants. A whole home is yours alone.",
+    "groups": [
+      {
+        "label": "Yours",
+        "swatch": "mint",
+        "items": [
+          {
+            "key": "room",
+            "name": "Your own room"
+          }
+        ]
+      },
+      {
+        "label": "Shared with the other tenants",
+        "swatch": "sand",
+        "items": [
+          {
+            "key": "kitchen",
+            "name": "The kitchen"
+          },
+          {
+            "key": "lounge",
+            "name": "The lounge"
+          },
+          {
+            "key": "bathroom",
+            "name": "The bathroom"
+          }
+        ]
+      },
+      {
+        "label": "Often included in the rent",
+        "items": [
+          {
+            "name": "Bills"
+          },
+          {
+            "name": "Council tax"
+          }
+        ]
+      }
+    ],
+    "note": "Each listing says what is included."
+  },
+  "ready": {
+    "title": "What to have ready.",
+    "lead": "You do not need to send anything with your request. We will ask you to email these to admin@bosasaglobal.com.",
+    "groups": [
+      {
+        "label": "Everyone",
+        "items": [
+          "Your passport",
+          "3 months of bank statements and payslips",
+          "A letter from your employer",
+          "Your current landlord's details, for a reference",
+          "A guarantor, if you have one"
+        ]
+      },
+      {
+        "label": "Students",
+        "items": [
+          "Your CAS letter, in place of the letter from your employer"
+        ]
+      },
+      {
+        "label": "If you are not British",
+        "items": [
+          "Your visa, or the share code for your eVisa"
+        ]
+      }
+    ]
+  },
+  "request": {
+    "title": "Request a home.",
+    "lead": "It takes about five minutes. Tell us what you are looking for and we will come back to you with rooms and homes that match.",
+    "aside_title": "Prefer to talk?",
+    "aside_text": "You can also message or call the UK team about a room or home.",
+    "sent_title": "Request sent.",
+    "sent_text": "Thank you. We have your request and will be in touch about rooms and homes that match. When we ask, email your documents to admin@bosasaglobal.com.",
+    "fallback_title": "Your request is ready to send.",
+    "fallback_text": "We could not send it from this page just now. Send it by email or WhatsApp instead: your app opens with everything filled in, then press send."
+  },
+  "protected": {
+    "title": "Your protection as a tenant.",
+    "lead": "What our registrations mean for you.",
+    "items": [
+      {
+        "icon": "lock",
+        "title": "Your deposit is protected",
+        "text": "Deposits are held with the Deposit Protection Service, a government approved scheme, not by us."
+      },
+      {
+        "icon": "scales",
+        "title": "Independent redress",
+        "text": "We are members of the Property Redress Scheme, so you can take a complaint to an independent body if we cannot resolve it."
+      },
+      {
+        "icon": "licence",
+        "title": "Licensed in Wales",
+        "text": "Registered and licensed with Rent Smart Wales, so the people managing your home are trained and checked."
+      },
+      {
+        "icon": "shield",
+        "title": "Your details",
+        "text": "Registered with the ICO, the UK's data regulator.",
+        "link": {
+          "href": "/privacy/",
+          "text": "How we use your details."
+        }
+      }
+    ]
+  }
+}

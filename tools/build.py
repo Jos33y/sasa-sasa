@@ -16,7 +16,8 @@ Sources
                        -->
   src/css/*.css      concatenated in name order into assets/css/site.css
   src/js/*.js        concatenated in name order into assets/js/site.js
-  public/            copied as is (fonts, images, favicons, .htaccess)
+  public/            copied as is (fonts, images, favicons, .htaccess, send.php)
+  data/forms.json    copied to send-forms.json for send.php (the form definitions; not reachable from the web)
   tools/sasa/        the builder: layout (shared exterior), components, drawing library, checks
 
 Sheets in data/site.json without a page yet get a "sheet in preparation" page, so every link works.
@@ -79,6 +80,8 @@ def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(PUBLIC, DIST)
+    # send.php checks every answer against the same form definitions the pages are built from.
+    shutil.copyfile(DATA / "forms.json", DIST / "send-forms.json")
     concat("css", DIST / "assets/css/site.css")
     concat("js", DIST / "assets/js/site.js")
 

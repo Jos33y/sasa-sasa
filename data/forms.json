@@ -1,0 +1,204 @@
+{
+  "_how": "Every form the site sends through send.php. The page renders its fields from here (tools/sasa/forms.py), the browser checks them (src/js/20-form.js) and send.php checks them again from the same file before anything is emailed. Change a field here and all three follow. type: text, email, tel, number, textarea, select, choice. max: longest answer accepted. student_label: shown instead of label when work is Student.",
+  "request": {
+    "page": "/find-a-home/",
+    "subject": "Accommodation request: {name}, {area}",
+    "heading": "ACCOMMODATION REQUEST",
+    "reply_to": "email",
+    "steps": [
+      {
+        "title": "Your search",
+        "fields": [
+          {
+            "name": "area",
+            "type": "text",
+            "label": "Which area would you like to live in?",
+            "hint": "For example Cathays in Cardiff, or Newport city centre.",
+            "required": true,
+            "max": 120,
+            "error": "Tell us the area you would like to live in."
+          },
+          {
+            "name": "type",
+            "type": "choice",
+            "label": "What are you looking for?",
+            "options": [
+              "Room in a shared house",
+              "1 bedroom home",
+              "2 bedroom home",
+              "3 or more bedrooms"
+            ],
+            "required": true,
+            "error": "Choose what you are looking for."
+          },
+          {
+            "name": "move",
+            "type": "select",
+            "label": "When would you like to move?",
+            "options": [
+              "As soon as possible",
+              "Within 1 month",
+              "In 1 to 3 months",
+              "In more than 3 months"
+            ],
+            "required": true,
+            "error": "Choose when you would like to move."
+          },
+          {
+            "name": "budget",
+            "type": "number",
+            "label": "Monthly budget in pounds",
+            "hint": "For example 550.",
+            "min": 100,
+            "max": 20000,
+            "required": true,
+            "summary": "£{value} a month",
+            "error": "Enter your monthly budget in pounds, for example 550."
+          },
+          {
+            "name": "upfront",
+            "type": "choice",
+            "label": "Could you pay 2 months' rent upfront if needed?",
+            "options": [
+              "Yes",
+              "No",
+              "Maybe"
+            ],
+            "required": true,
+            "error": "Choose yes, no or maybe."
+          }
+        ]
+      },
+      {
+        "title": "About you",
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Full name",
+            "autocomplete": "name",
+            "required": true,
+            "max": 120,
+            "error": "Enter your full name."
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "label": "Email",
+            "autocomplete": "email",
+            "required": true,
+            "max": 160,
+            "error": "Enter an email address like name@example.com."
+          },
+          {
+            "name": "phone",
+            "type": "tel",
+            "label": "Phone or WhatsApp number",
+            "hint": "With the country code, for example +44 or +234.",
+            "autocomplete": "tel",
+            "required": true,
+            "max": 40,
+            "error": "Enter a phone or WhatsApp number."
+          },
+          {
+            "name": "work",
+            "type": "choice",
+            "label": "Work status",
+            "options": [
+              "Full time",
+              "Part time",
+              "Student",
+              "Not working"
+            ],
+            "required": true,
+            "error": "Choose your work status."
+          },
+          {
+            "name": "occupation",
+            "type": "text",
+            "label": "Job title",
+            "student_label": "Course of study",
+            "required": true,
+            "max": 120,
+            "error": "Enter your job title, or your course if you are a student."
+          },
+          {
+            "name": "employer",
+            "type": "text",
+            "label": "Employer",
+            "student_label": "University or college",
+            "required": true,
+            "max": 120,
+            "error": "Enter your employer, or your university if you are a student."
+          },
+          {
+            "name": "gender",
+            "type": "choice",
+            "label": "Gender",
+            "options": [
+              "Male",
+              "Female",
+              "Other",
+              "Prefer not to say"
+            ],
+            "required": false
+          }
+        ]
+      },
+      {
+        "title": "Household and references",
+        "fields": [
+          {
+            "name": "household",
+            "type": "textarea",
+            "label": "Who will be living with you?",
+            "hint": "For example just me, a couple, a family with two children, or one small dog.",
+            "required": true,
+            "max": 600,
+            "error": "Tell us who will be living with you."
+          },
+          {
+            "name": "landlord",
+            "type": "text",
+            "label": "Your current landlord's name and phone number",
+            "hint": "Or write: first time renting in the UK.",
+            "required": true,
+            "max": 200,
+            "error": "Enter your current landlord's details, or write first time renting in the UK."
+          },
+          {
+            "name": "guarantor",
+            "type": "textarea",
+            "label": "Guarantor",
+            "hint": "Name, phone, email and how you know them. Write none if you do not have one.",
+            "required": true,
+            "max": 600,
+            "error": "Enter your guarantor's details, or write none."
+          },
+          {
+            "name": "emergency",
+            "type": "textarea",
+            "label": "Emergency contact",
+            "hint": "Name, phone and how you know them.",
+            "required": true,
+            "max": 600,
+            "error": "Enter an emergency contact."
+          }
+        ]
+      }
+    ],
+    "review_title": "Check and send",
+    "confirm": [
+      {
+        "name": "documents",
+        "label": "I understand SASA Properties will ask me to email my documents to admin@bosasaglobal.com.",
+        "error": "Tick to confirm you understand about your documents."
+      },
+      {
+        "name": "declaration",
+        "label": "The information I have given is accurate, and SASA Properties may contact my references and the people I have named to check my suitability as a tenant.",
+        "error": "Tick to confirm the declaration."
+      }
+    ]
+  }
+}

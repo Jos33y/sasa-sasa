@@ -22,7 +22,7 @@ MID = 450                # internal wall
 
 
 def _zone(key, d, kind, extra=""):
-    """A part of the building that can be lit. kind is 'yours' or 'ours'."""
+    """A part of the building that can be lit. kind is the swatch: 'sand' (the owner's) or 'mint' (ours)."""
     return f'<path class="sx-zone sx-zone--{kind}" data-for="{key}" d="{d}"{extra}/>'
 
 
@@ -42,8 +42,8 @@ def draw():
         "bed2": _box(MID + 6, EAVES, R - T - MID - 6, F1 - EAVES),
     }
     for name in ("living", "bed1", "bed2"):
-        zones.append(_zone("tenants", rooms[name], "ours"))
-    zones.append(_zone("repairs", rooms["kitchen"], "ours"))
+        zones.append(_zone("tenants", rooms[name], "mint"))
+    zones.append(_zone("repairs", rooms["kitchen"], "mint"))
     # Inspections: every room, drawn as a dashed outline that appears when lit.
     zones.append(f'<path class="sx-inspect" data-for="inspections" d="{"".join(rooms.values())}"/>')
 
@@ -55,8 +55,8 @@ def draw():
     windows = (_box(L, 214, T, 86) + _box(R - T, 214, T, 86)       # first floor windows
                + _box(R - T, 420, T, 76) + _box(L, 410, T, G - 410))  # rear window, front door
     boiler = _box(R - T - 42, 384, 34, 52)
-    zones += [_zone("roof", roof, "yours"), _zone("structure", walls, "yours"),
-              _zone("windows", windows, "yours"), _zone("boiler", boiler, "yours")]
+    zones += [_zone("roof", roof, "sand"), _zone("structure", walls, "sand"),
+              _zone("windows", windows, "sand"), _zone("boiler", boiler, "sand")]
     d.raw("".join(zones), "wash")
 
     # Ink: ground, foundation hatch, walls cut in section, roof with slates, floor, openings.

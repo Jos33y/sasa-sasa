@@ -9,3 +9,6 @@ payload/
 cleanup-s*.ps1
 sasa-s*.zip
 .idea/
+
+# Filled-in mail settings (a password). Only the example in deploy/ is committed.
+sasa-mail.php

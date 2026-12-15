@@ -1,5 +1,5 @@
 {
-  "_how": "Studio-managed. Add a listing when Baba sends one on WhatsApp, remove it when he says it is let. Fields: area, type, rent, included, team (uk or ng), post (the Instagram post link).",
+  "_how": "Studio-managed. Add a listing when Baba sends one on WhatsApp, remove it when he says it is let. Fields: area, type, rent, included, team (uk or ng), post (the Instagram post link). pages: the copy used when a page shows one country only ({{listings:C:uk}}).",
   "title": "Listings.",
   "lead": "Rooms and homes to let in the UK, and property in Lagos. Each listing links to its Instagram post, with the photos and video.",
   "empty": "New listings go up on Instagram first. Follow the account for your country to see them as they come in.",
@@ -8,18 +8,38 @@
       "site": "instagram",
       "label": "UK listings",
       "handle": "@sasapropertiesuk",
-      "where": "Cardiff, South Wales and Bristol"
+      "where": "Cardiff, South Wales and Bristol",
+      "team": "uk"
     },
     {
       "site": "instagram_nigeria",
       "label": "Lagos listings",
       "handle": "@sasapropertiesnigeria",
-      "where": "Lekki, Sangotedo, Yaba and Gbagada"
+      "where": "Lekki, Sangotedo, Yaba and Gbagada",
+      "team": "ng"
     }
   ],
   "ask": {
     "text": "Tell us what you are looking for",
     "wa": "Hello SASA Properties, I am looking for a property. Here is what I need:"
   },
-  "listings": []
+  "listings": [],
+  "pages": {
+    "uk": {
+      "lead": "Rooms and homes to let in South Wales and Bristol. Each listing links to its Instagram post, with the photos and video.",
+      "empty": "New rooms and homes go up on Instagram first. Follow the account to see them as they come in, or send us a request and we will tell you what matches.",
+      "ask": {
+        "text": "Request a home",
+        "href": "#request"
+      }
+    },
+    "ng": {
+      "lead": "Property in Lagos. Each listing links to its Instagram post, with the photos and video.",
+      "empty": "New Lagos listings go up on Instagram first. Follow the account to see them as they come in.",
+      "ask": {
+        "text": "Tell us what you are looking for",
+        "wa": "Hello SASA Properties, I am looking for a property in Lagos. Here is what I need:"
+      }
+    }
+  }
 }

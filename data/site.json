@@ -65,9 +65,9 @@
   "areas_served": ["Cardiff", "Newport", "Bristol", "South Wales", "Lagos"],
   "sheets": [
     { "key": "home", "path": "/", "label": "Home", "drawing": "Street elevation, Cardiff", "type": "Elevation", "scale": "1:100" },
-    { "key": "landlords", "path": "/uk-services/", "label": "Landlords", "drawing": "Section through a let home", "type": "Section", "scale": "1:50" },
+    { "key": "landlords", "path": "/uk-services/", "label": "Landlords", "drawing": "Schedule of letting services", "type": "Schedule", "scale": "Not to scale" },
     { "key": "rent", "path": "/find-a-home/", "label": "Find a home", "drawing": "Floor plan, shared house", "type": "Floor plan", "scale": "1:50" },
-    { "key": "investors", "path": "/investors/", "label": "Investors", "drawing": "Site plan and appraisal", "type": "Site plan", "scale": "1:500" },
+    { "key": "investors", "path": "/investors/", "label": "Investors", "drawing": "Site plan, a rent to rent house", "type": "Site plan", "scale": "1:500" },
     { "key": "nigeria", "path": "/nigeria-services/", "label": "Nigeria", "drawing": "Location survey, Lagos", "type": "Survey", "scale": "1:2500" },
     { "key": "learn", "path": "/learn/", "label": "Learn", "drawing": "Detail sheets", "type": "Details", "scale": "1:5" },
     { "key": "about", "path": "/about/", "label": "About", "drawing": "As-built record", "type": "Record", "scale": "1:100" },

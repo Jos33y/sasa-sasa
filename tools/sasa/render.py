@@ -6,6 +6,10 @@
   {{founder}}  {{ledger}}               components
   {{talk:H}} {{talk:G:uk:Lead text}}  talk to us; optional team filter and lead
   {{landlords:hero}} {{landlords:options:B}} ...  Landlords sheet sections (sasa/landlords.py)
+  {{rent:hero}} {{rent:shared:B}} ...            Find a home sheet sections (sasa/rent.py)
+  {{investors:hero}} {{investors:how:B}} ...     Investors sheet sections (sasa/investors.py)
+  {{guides:E:investors}}               guides for one page, with that page's copy
+  {{listings:C:uk}}                    listings for one country, with that page's copy
   {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}} {{listings:G}} {{talk:H}}  home sections, with their detail letter
   {{sheet_edge}}                       bottom edge of the cover sheet, after a page's opening section
   {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
@@ -13,7 +17,7 @@
 """
 import re
 
-from . import components, drawing, landlords
+from . import components, drawing, investors, landlords, rent
 from .config import SITE, wa_url
 from .icons import icon
 from .layout import sheet_edge, title_block
@@ -45,10 +49,12 @@ HANDLERS = {
     "audiences": lambda a: components.audiences(a or "B"),
     "story": lambda a: components.story(a or "C"),
     "founder_section": lambda a: components.founder_section(a or "E"),
-    "guides": lambda a: components.guides(a or "F"),
-    "listings": lambda a: components.listings(a or "G"),
+    "guides": lambda a: components.guides(*(a or "F").split(":", 1)),
+    "listings": lambda a: components.listings(*(a or "G").split(":", 1)),
     "talk": lambda a: components.talk(*(a or "H").split(":", 2)),
     "landlords": landlords.render,
+    "rent": rent.render,
+    "investors": investors.render,
     "wa": wa_url,
     "sheet_edge": lambda a: sheet_edge(),
     "site": _site,

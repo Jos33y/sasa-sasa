@@ -1,0 +1,51 @@
+/* Sheet 04, Investors. One job per section:
+   hero (what is on offer), B how rent to rent works (the site plan), C the rules that apply, D the consultation,
+   E the Investors Hub, F guides (the Home guides component), G questions, H talk to us.
+   The hero, B and G use the shared patterns in 38-sheet-parts.css. */
+
+.rules,.consult,.hub{margin-top:var(--section);padding:0 var(--gutter)}
+.sp-hatch{fill:none;stroke:var(--rule);stroke-width:1}
+
+/* ---- C: the rules that apply ------------------------------------------------- */
+.rules__cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.rules__col{padding-top:18px;border-top:1.5px solid var(--ink)}
+.rules__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
+.rules__item{padding:14px 0;border-top:1px solid var(--rule)}
+.rules__label + .rules__items .rules__item:first-child{border-top:0}
+.rules__item dt{font:700 var(--text-base)/1.3 var(--font-head)}
+.rules__item dd{margin-top:6px;color:var(--muted);line-height:1.55;max-width:48ch}
+.rules__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid var(--rule)}
+.rules__checked{font-size:var(--text-sm);color:var(--muted);max-width:60ch}
+.rules__sources{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.rules__sources a{font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-underline-offset:4px}
+
+/* ---- D: the consultation --------------------------------------------------------- */
+.consult__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.consult__bring{padding-top:18px;border-top:1.5px solid var(--ink)}
+.consult__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
+.consult__list{list-style:none;padding:0;margin-top:10px}
+.consult__list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--rule);
+  font:600 var(--text-base)/1.4 var(--font-head)}
+.consult__list li:first-child{border-top:0}
+.consult__list svg{width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.consult__with{display:grid;gap:24px;justify-items:start;padding:clamp(22px,3vw,36px);border:1px solid var(--rule);border-radius:var(--radius-glass);background:var(--white)}
+
+/* ---- E: the Investors Hub: one plain row ------------------------------------------- */
+.hub__row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:20px clamp(18px,3vw,36px);align-items:center;
+  padding:clamp(22px,3vw,32px) 0;border-block:1.5px solid var(--ink)}
+.hub__icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--leaf-text)}
+.hub__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.hub__title{font-size:var(--text-h3);letter-spacing:-.02em}
+.hub__text p{margin-top:4px;color:var(--muted);max-width:60ch}
+
+@media (max-width:980px){
+  .rules__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules__col:first-child{grid-column:1 / -1}
+  .consult__body{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .rules__cols{grid-template-columns:1fr}
+  .hub__row{grid-template-columns:auto minmax(0,1fr)}
+  .hub__row .callout{display:none}
+  .hub__row .btn{grid-column:1 / -1;justify-self:start}
+}

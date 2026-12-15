@@ -2,40 +2,132 @@
   "_how": "One list for every FAQ on the site. Each question carries the audiences it is for; pages show their own audience and the FAQ hub shows them all. status draft means written by the studio from Baba's flyer and common landlord questions, waiting for his approval.",
   "questions": [
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
       "q": "Is my rent paid if the property is empty?",
       "a": "Yes, on guaranteed rent. You are paid every month for the whole lease, whether the property is occupied or not. Empty rooms are our risk."
     },
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
-      "q": "Who pays for repairs?",
-      "a": "On guaranteed rent, day to day repairs and maintenance are on us. The roof, windows, doors, boiler and structure stay with you as the owner, the same items your buildings insurance covers. On full management we arrange repairs for you."
+      "q": "How is my guaranteed rent worked out?",
+      "a": "We look at what similar homes let for in your area, and at the size and condition of your property, then agree one fixed monthly figure with you. It is written into the agreement before anything starts and stays the same for the whole lease."
     },
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
+      "status": "draft",
+      "q": "Who pays for repairs?",
+      "a": "On guaranteed rent, day to day repairs and maintenance are on us. The roof, walls and structure, windows and doors, and the boiler stay with you as the owner. On full management we arrange repairs for you."
+    },
+    {
+      "audience": [
+        "landlords"
+      ],
+      "status": "draft",
+      "q": "Who pays council tax and bills?",
+      "a": "On guaranteed rent we do, for the length of the lease: council tax, energy, water and broadband. On full management and let only, the tenants usually pay them under their tenancy."
+    },
+    {
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
       "q": "What fees do you charge?",
       "a": "Guaranteed rent has no agency set-up fees and no commission. Full management is 10% of the gross monthly rent. Let only is 40% of the first month's gross rent, charged once."
     },
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
       "q": "What does full management include?",
       "a": "A rental appraisal, viewings, finding and referencing tenants, the tenancy paperwork and deposit, regular inspections, rent collection, and arranging repairs and maintenance."
     },
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
       "q": "Which properties do you take on?",
       "a": "For guaranteed rent we look for homes with three or more bedrooms, suitable for working professionals, in South Wales and Bristol. For full management and let only, message us about any property and we will tell you which option fits."
     },
     {
-      "audience": ["landlords"],
+      "audience": [
+        "landlords"
+      ],
+      "status": "draft",
+      "q": "Do I need my mortgage lender's or insurer's consent?",
+      "a": "Usually, yes. Most lenders need to agree before a home is let, and your insurer needs to know the property is let. We can talk it through when we visit."
+    },
+    {
+      "audience": [
+        "landlords"
+      ],
       "status": "draft",
       "q": "What happens when the lease ends?",
       "a": "You can take the property back or agree a new term with us. The written agreement sets out the condition it is returned in from the start, so there are no surprises."
+    },
+    {
+      "audience": [
+        "tenants"
+      ],
+      "status": "draft",
+      "q": "Are bills included?",
+      "a": "On many of our rooms in shared houses, yes: bills and council tax are included in the rent. For whole homes it depends on the property. Each listing says what is included."
+    },
+    {
+      "audience": [
+        "tenants"
+      ],
+      "status": "draft",
+      "q": "Do you rent to students?",
+      "a": "Yes, including international students, in Cardiff, Newport and Bristol. Tell us your university in your request and we will look for rooms near it."
+    },
+    {
+      "audience": [
+        "tenants"
+      ],
+      "status": "draft",
+      "q": "Do I need a guarantor?",
+      "a": "Not always. Tell us in your request if you have one. If you do not, we may ask whether you can pay some rent in advance instead."
+    },
+    {
+      "audience": [
+        "tenants"
+      ],
+      "status": "draft",
+      "q": "What happens after I send a request?",
+      "a": "We read it and come back to you with the rooms and homes that match. If one suits you, we arrange a viewing and tell you which documents to email."
+    },
+    {
+      "audience": [
+        "investors"
+      ],
+      "status": "draft",
+      "q": "What is rent to rent?",
+      "a": "An operator leases a whole house from its owner for a fixed term at a fixed rent, then lets the rooms to tenants and runs the house. The owner gets a steady rent; the operator's income is the difference between the room rents and the running costs."
+    },
+    {
+      "audience": [
+        "investors"
+      ],
+      "status": "draft",
+      "q": "Is rent to rent legal?",
+      "a": "Yes, when it is done openly: with the owner's written agreement, their lender's and insurer's consent where needed, and the right licences. In Wales that means Rent Smart Wales, and an HMO licence where the house needs one."
+    },
+    {
+      "audience": [
+        "investors"
+      ],
+      "status": "draft",
+      "q": "What can I bring to a consultation?",
+      "a": "A deal you are weighing up, a house you want to turn into an HMO, questions about licensing in Wales, or how to approach landlords. Bring the details you have and we will go through them together."
     }
   ]
 }

@@ -1,7 +1,10 @@
 {
   "title": "Free guides.",
   "lead": "Plain answers to the questions landlords and investors ask us most. Written for Wales first, with England and Lagos where they differ.",
-  "all": {"text": "All guides and official sources", "path": "/learn/"},
+  "all": {
+    "text": "All guides and official sources",
+    "path": "/learn/"
+  },
   "guides": [
     {
       "key": "rent-to-rent",
@@ -31,5 +34,16 @@
       "line": "Buying or letting in Lagos from abroad: the title documents to check, and how management works when you are not there.",
       "where": "Lagos"
     }
-  ]
+  ],
+  "pages": {
+    "investors": {
+      "title": "Guides for investors.",
+      "lead": "Plain answers to the questions investors ask us most. Written for Wales first, with England where it differs.",
+      "keys": [
+        "rent-to-rent",
+        "hmos",
+        "serviced-accommodation"
+      ]
+    }
+  }
 }

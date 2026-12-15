@@ -1,4 +1,4 @@
-/* Linked highlights: inside [data-link-hover], pointing at a list item with data-for="key" lights every
+/* Linked highlights: inside [data-link-hover], pointing at (or tapping) a list item with data-for="key" lights every
    element with the same data-for (parts of a drawing) and dims the rest. The lists carry the meaning;
    this only adds emphasis, so nothing depends on it. */
 (function () {
@@ -10,8 +10,13 @@
       linked.forEach(function (el) { el.classList.toggle('is-active', !!key && el.getAttribute('data-for') === key); });
     }
     root.querySelectorAll('li[data-for]').forEach(function (item) {
-      item.addEventListener('pointerenter', function () { set(item.getAttribute('data-for')); });
-      item.addEventListener('pointerleave', function () { set(''); });
+      // Mouse: point to light. Touch and pen: tap to light, tap again (or another item) to change.
+      item.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(item.getAttribute('data-for')); });
+      item.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') set(''); });
+      item.addEventListener('click', function () {
+        var key = item.getAttribute('data-for');
+        set(item.classList.contains('is-active') && root.classList.contains('has-active') ? '' : key);
+      });
     });
   });
 })();

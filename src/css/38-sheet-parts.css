@@ -1,0 +1,83 @@
+/* Section patterns shared by the inner sheets (tools/sasa/sheet_parts.py):
+   calm hero with an "at a glance" box, a drawing with linked lists, protections, questions.
+   Page files (40 landlords, 41 find a home) only hold what is unique to that page. */
+
+.split,.protect,.faq{margin-top:var(--section);padding:0 var(--gutter)}
+
+/* ---- calm hero: the information at once ----------------------------------- */
+.calm-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center;
+  padding:clamp(36px,5vw,64px) var(--gutter) clamp(28px,4vw,48px)}
+.calm-hero__title{font-size:clamp(42px,5.4vw,92px);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+.calm-hero__lead{font-size:var(--text-lead);line-height:1.55;max-width:40ch;margin:24px 0 30px}
+.calm-hero__side{display:grid;place-items:center;padding:clamp(28px,4vw,56px);border:1px solid var(--rule);container-type:inline-size}
+.glance{width:100%;max-width:420px}
+.glance__rows{list-style:none;padding:0;margin-top:10px}
+.glance__rows a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px;border-top:1px solid var(--rule);
+  color:inherit;text-decoration:none;transition:background .2s}
+.glance__rows a:hover{background:var(--mint)}
+.glance__name{font:600 var(--text-base) var(--font-head)}
+.glance__detail{font:500 15px var(--font-draft);color:var(--leaf-text);text-align:right}
+/* A narrow box (short laptops, phones): each row stacks its name over its detail instead of squeezing both. */
+@container (max-width:400px){.glance__rows a{flex-direction:column;align-items:flex-start;gap:2px}.glance__detail{text-align:left}}
+
+/* ---- a drawing with linked lists (15-link-hover.js) ------------------------ */
+.split__body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(32px,4vw,52px)}
+.split__plan{padding:clamp(12px,2vw,28px);border:1px solid var(--rule)}
+.split__lists{display:grid;gap:clamp(24px,3vw,36px)}
+.split__label{display:flex;align-items:center;gap:10px;font:500 15px var(--font-draft);letter-spacing:0;color:var(--leaf-text)}
+.split__group--sand .split__label::before,.split__group--mint .split__label::before,.split__group--sky .split__label::before{content:"";width:16px;height:16px;border:1.5px solid var(--ink)}
+.split__group--sand .split__label::before{background:var(--wash-3)}
+.split__group--mint .split__label::before{background:var(--wash-2)}
+.split__group--sky .split__label::before{background:var(--wash-4)}
+.split__items{list-style:none;padding:0;margin-top:8px}
+.split__items li{padding:12px 0;border-top:1px solid var(--rule);font:600 var(--text-base) var(--font-head);transition:color .2s}
+.split__items li.is-active{color:var(--leaf-text)}
+.split__note{color:var(--muted);font-size:var(--text-sm);max-width:44ch}
+.split__note a{color:var(--leaf-text);text-underline-offset:4px}
+
+.sx-zone{stroke:none;fill-opacity:.85;opacity:0;animation:fade .8s ease 1.4s forwards;transition:fill-opacity .3s}
+.sx-zone--sand{fill:var(--wash-3)}
+.sx-zone--mint{fill:var(--wash-2)}
+.sx-zone--sky{fill:var(--wash-4)}
+.split.has-active .sx-zone:not(.is-active){fill-opacity:.12}
+.split.has-active .sx-zone.is-active{fill-opacity:1}
+.sx-inspect{fill:none;stroke:var(--leaf);stroke-width:2.5;stroke-dasharray:8 6;opacity:0;transition:opacity .3s}
+.sx-inspect.is-active{opacity:1}
+.sx-label text{font:500 18px var(--font-draft);fill:var(--muted)}
+
+/* ---- protections ----------------------------------------------------------- */
+.protect__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
+.protect__list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-top:1px solid var(--rule)}
+.protect__title{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
+.protect__text{margin-top:6px;color:var(--muted);max-width:52ch}
+.protect__text a{color:var(--leaf-text);text-underline-offset:4px}
+
+/* ---- questions --------------------------------------------------------------- */
+.faq__list{margin-top:clamp(28px,4vw,48px);max-width:920px;border-bottom:1px solid var(--rule)}
+.faq__item{border-top:1px solid var(--rule)}
+.faq__item summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none;
+  font:700 clamp(18px,1.4vw,21px)/1.3 var(--font-head);letter-spacing:-.01em}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;
+  font:500 20px/1 var(--font-draft);transition:transform .25s var(--ease-out)}
+.faq__item[open] summary::after{transform:rotate(45deg)}
+.faq__item p{padding:0 52px 22px 0;max-width:68ch;color:var(--muted)}
+
+/* A single team in the closing panel takes the full width. */
+.talk__teams:has(> :only-child){grid-template-columns:1fr}
+
+/* ---- smaller screens -------------------------------------------------------- */
+@media (max-width:980px){
+  .calm-hero{grid-template-columns:1fr}
+  .calm-hero__side{justify-items:start}
+  .split__body{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .calm-hero__lead{font-size:var(--text-base)}
+  .calm-hero__side{padding:0;border:0;background:none}
+  .split__lists{grid-template-columns:1fr}
+  .protect__list{grid-template-columns:1fr}
+  .faq__item p{padding-right:0}
+}
+@media (min-width:641px) and (max-width:980px){.split__lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sx-zone{opacity:1;animation:none}}
