@@ -4,6 +4,8 @@
   {{drawing:name}}                     a drawing module from sasa/drawing
   {{title_block:key}}                  title block; options :status=Text :replay
   {{founder}}  {{ledger}}               components
+  {{talk:H}} {{talk:G:uk:Lead text}}  talk to us; optional team filter and lead
+  {{landlords:hero}} {{landlords:options:B}} ...  Landlords sheet sections (sasa/landlords.py)
   {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}} {{listings:G}} {{talk:H}}  home sections, with their detail letter
   {{sheet_edge}}                       bottom edge of the cover sheet, after a page's opening section
   {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
@@ -11,7 +13,7 @@
 """
 import re
 
-from . import components, drawing
+from . import components, drawing, landlords
 from .config import SITE, wa_url
 from .icons import icon
 from .layout import sheet_edge, title_block
@@ -45,7 +47,8 @@ HANDLERS = {
     "founder_section": lambda a: components.founder_section(a or "E"),
     "guides": lambda a: components.guides(a or "F"),
     "listings": lambda a: components.listings(a or "G"),
-    "talk": lambda a: components.talk(a or "H"),
+    "talk": lambda a: components.talk(*(a or "H").split(":", 2)),
+    "landlords": landlords.render,
     "wa": wa_url,
     "sheet_edge": lambda a: sheet_edge(),
     "site": _site,

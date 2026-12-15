@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "title": "Your property, let and looked after.",
+    "lead": "Three ways to work with us across South Wales and Bristol. Pick the one that suits how involved you want to be.",
+    "wa": "Hello SASA Properties, I am a landlord and I would like to talk about my property.",
+    "compare": "Compare the options",
+    "glance": "At a glance"
+  },
+  "options": {
+    "title": "Three ways to work with us.",
+    "lead": "Every option comes with a written agreement, so you know exactly what you get before anything starts.",
+    "rows": [
+      {"key": "cost", "label": "What it costs"},
+      {"key": "term", "label": "How long"},
+      {"key": "rent", "label": "Your rent"},
+      {"key": "tenants", "label": "Tenants"},
+      {"key": "repairs", "label": "Repairs"},
+      {"key": "for", "label": "Best for"}
+    ],
+    "items": [
+      {
+        "key": "guaranteed-rent",
+        "name": "Guaranteed rent",
+        "price": "No agency fees",
+        "cost": "No agency set-up fees and no commission.",
+        "term": "A lease of 2 to 5 years.",
+        "rent": "Paid to you every month, whether the property is occupied or not.",
+        "tenants": "We find, check and look after them.",
+        "repairs": "Day to day repairs and maintenance are on us.",
+        "for": "Owners who want a fixed income and no involvement.",
+        "ask": "Ask about guaranteed rent",
+        "wa": "Hello SASA Properties, I am a landlord and I would like to ask about guaranteed rent for my property."
+      },
+      {
+        "key": "full-management",
+        "name": "Full management",
+        "price": "10% of the monthly rent",
+        "cost": "10% of the gross monthly rent.",
+        "term": "Ongoing, for as long as you want us.",
+        "rent": "Collected for you and paid on to you.",
+        "tenants": "We find, reference and look after them.",
+        "repairs": "We arrange repairs and maintenance for you.",
+        "for": "Owners who want their own tenants on their own terms, without the day to day work.",
+        "ask": "Ask about full management",
+        "wa": "Hello SASA Properties, I am a landlord and I would like to ask about full management for my property."
+      },
+      {
+        "key": "let-only",
+        "name": "Let only",
+        "price": "40% of the first month's rent",
+        "cost": "40% of the first month's gross rent, once.",
+        "term": "One time: we find the tenant, you take it from there.",
+        "rent": "You collect it yourself.",
+        "tenants": "We find and reference them, then hand over the details and the contract.",
+        "repairs": "Yours to arrange.",
+        "for": "Owners who manage their own property and need a good tenant.",
+        "ask": "Ask about let only",
+        "wa": "Hello SASA Properties, I am a landlord and I would like to ask about let only for my property."
+      }
+    ]
+  },
+  "split": {
+    "title": "Who looks after what.",
+    "lead": "On guaranteed rent, the building stays yours and everything inside it is ours to run.",
+    "yours": {
+      "label": "Yours, as the owner",
+      "items": [
+        {"key": "roof", "name": "The roof"},
+        {"key": "structure", "name": "Walls and structure"},
+        {"key": "windows", "name": "Windows and doors"},
+        {"key": "boiler", "name": "The boiler"}
+      ]
+    },
+    "ours": {
+      "label": "Ours",
+      "items": [
+        {"key": "tenants", "name": "Finding and looking after tenants"},
+        {"key": "repairs", "name": "Day to day repairs and maintenance"},
+        {"key": "inspections", "name": "Regular inspections"}
+      ]
+    }
+  },
+  "steps": {
+    "title": "How it starts.",
+    "items": [
+      {"title": "Tell us about your property", "text": "Message us on WhatsApp or call. A few details are enough to begin."},
+      {"title": "We visit", "text": "We look round, talk through the options and agree a rent figure with you."},
+      {"title": "We agree it in writing", "text": "A written agreement sets out the term, the rent and who looks after what."},
+      {"title": "We take it from there", "text": "We find and check tenants. On guaranteed rent, your monthly payments begin."}
+    ],
+    "looking": "For guaranteed rent we look for homes with three or more bedrooms, suitable for working professionals."
+  },
+  "protected": {
+    "title": "Protected and accountable.",
+    "lead": "What our registrations mean for you.",
+    "items": [
+      {"title": "Licensed in Wales", "text": "Registered and licensed with Rent Smart Wales, as the law requires for anyone letting or managing homes in Wales."},
+      {"title": "Independent redress", "text": "Members of the Property Redress Scheme, so you have an independent body to turn to if a complaint is not resolved."},
+      {"title": "Deposits protected", "text": "Tenant deposits are held with the Deposit Protection Service, a government approved scheme."},
+      {"title": "Members and insured", "text": "Members of the NRLA and UKALA, registered with the ICO for your data, and insured with Hiscox and Direct Line."}
+    ]
+  }
+}

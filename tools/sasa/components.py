@@ -103,9 +103,10 @@ def listings(letter="G"):
             f'{icon("whatsapp")}{escape(ask["text"])}</a></p></div></section>')
 
 
-def talk(letter="H"):
-    """Home: talk to us. The closing call to action: one panel per team with the number, WhatsApp and call,
-    then the consultation link, email and office address."""
+def talk(letter="H", teams_only="", lead=""):
+    """Talk to us: the closing call to action. One panel per team with the number, WhatsApp and call, then
+    the consultation link, email and office address. teams_only ("uk") limits the teams; lead overrides
+    the lead from data/contact.json."""
     import json
     from .config import DATA, wa_url
     from .icons import icon
@@ -117,9 +118,9 @@ def talk(letter="H"):
         f'<a class="team__number" href="tel:{ph[t["key"]]["tel"]}">{escape(ph[t["key"]]["display"])}</a>'
         f'<div class="actions"><a class="btn btn--paper" href="{wa_url(t["key"])}" data-wa="{t["key"]}">{icon("whatsapp")}WhatsApp</a>'
         f'<a class="btn btn--outline-light" href="tel:{ph[t["key"]]["tel"]}">{icon("phone")}Call</a></div></li>'
-        for t in data["teams"])
+        for t in data["teams"] if not teams_only or t["key"] in teams_only.split(","))
     return (f'<section class="talk" aria-labelledby="talk-title" data-hide-wa><div class="talk__panel">'
-            f'{section_head(letter, data["title"], data["lead"], heading_id="talk-title")}'
+            f'{section_head(letter, data["title"], lead or data["lead"], heading_id="talk-title")}'
             f'<ul class="talk__teams">{teams}</ul>'
             f'<ul class="talk__more">'
             f'<li><a href="{SITE["social"]["calendly"]}" target="_blank" rel="noopener">{icon("calendar")}{escape(data["consult"])}</a></li>'
@@ -127,6 +128,20 @@ def talk(letter="H"):
             f'<li>{icon("pin")}<span><span class="visually-hidden">{escape(data["office"])}: </span>'
             f'{escape(a["street"])}, {escape(a["locality"])} {escape(a["postcode"])}</span></li></ul>'
             f'</div></section>')
+
+
+def faq(letter, audience, title):
+    """Questions for one audience from data/faq.json, as native disclosure widgets, plus FAQPage schema."""
+    import json
+    from .config import DATA
+    qs = [q for q in json.loads((DATA / "faq.json").read_text(encoding="utf-8"))["questions"] if audience in q["audience"]]
+    items = "".join(f'<details class="faq__item"><summary>{escape(q["q"])}</summary><p>{escape(q["a"])}</p></details>' for q in qs)
+    schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in qs]}
+    return (f'<section class="faq" aria-labelledby="faq-{audience}-title">'
+            f'{section_head(letter, title, heading_id=f"faq-{audience}-title")}'
+            f'<div class="faq__list">{items}</div>'
+            f'<script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script></section>')
 
 
 def audiences(letter="B"):

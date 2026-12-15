@@ -23,7 +23,6 @@
   .hero__drawing .ledger{margin:-56px 20px 0}
   .hero__drawing .ledger__rows li:nth-child(n+4){display:none}
   .hero__title span{white-space:normal}
-  .hero .title-block-row{display:none}
 }
 
 /* Short screens (13 inch laptops, iPad landscape): tighter hero so the drawing shows above the fold. */

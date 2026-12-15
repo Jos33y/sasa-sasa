@@ -8,6 +8,6 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:20px;z-index:100;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:var(--radius-pill)}
 .skip:focus{left:30px}
-h1,h2,h3{font-family:var(--font-head);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+h1,h2,h3{font-family:var(--font-head);font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sheet{max-width:var(--max);margin:0 auto}
