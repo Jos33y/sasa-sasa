@@ -2,6 +2,7 @@
 from html import escape
 
 from .config import SITE
+from .look import is_new
 
 MONTHS = ["January", "February", "March", "April", "May", "June"]
 TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>'
@@ -41,11 +42,13 @@ def portrait(alt, sizes):
 
 def section_head(letter, title, lead="", level=2, heading_id=""):
     """Section header with a drawing callout bubble carrying the detail letter.
-    (The sheet number was dropped from the bubble: repeated as 01 on every section, it read as a mistake.)"""
+    (The sheet number was dropped from the bubble: repeated as 01 on every section, it read as a mistake.)
+    New look: no bubble at all."""
     lead_html = f'<p class="section-head__lead">{escape(lead)}</p>' if lead else ""
     id_attr = f' id="{heading_id}"' if heading_id else ""
-    return (f'<header class="section-head"><span class="callout" aria-hidden="true">{letter}</span>'
-            f'<div><h{level} class="section-head__title"{id_attr}>{escape(title)}</h{level}>{lead_html}</div></header>')
+    bubble = "" if is_new() else f'<span class="callout" aria-hidden="true">{letter}</span>'
+    return (f'<header class="section-head">{bubble}'
+            f'<div><h{level} class="section-head__title"{id_attr}>{escape(title.rstrip(" ."))}</h{level}>{lead_html}</div></header>')
 
 
 def areas(letter="D"):
@@ -79,6 +82,8 @@ def guides(letter="F", page=""):
         p = data["pages"][page]
         data = {**data, "title": p["title"], "lead": p["lead"], "guides": [g for g in data["guides"] if g["key"] in p["keys"]],
                 "all": None if p.get("hide_all") else data["all"]}
+    if is_new():
+        return _guide_cards(data)
     rows = "".join(
         f'<li><a class="guide-row" href="{g["path"]}"><span class="guide-row__title">{escape(g["title"])}</span>'
         f'<span class="guide-row__line">{escape(g["line"])}</span>'
@@ -89,6 +94,27 @@ def guides(letter="F", page=""):
             f'{section_head(letter, data["title"], data["lead"], heading_id="guides-title")}'
             f'<ul class="guides__list">{rows}</ul>'
             + (f'<p class="guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}</a></p>' if data["all"] else "")
+            + '</section>')
+
+
+def _guide_cards(data):
+    """New look: the guides as publication cards. Icon tile, where it applies, title, one line, then the
+    reading time and the date the facts were checked (from the guide file itself, see guide.summary)."""
+    from .guide import summary
+    from .icons import icon
+
+    def card(g):
+        facts = summary(g["key"])
+        foot = (f'<span class="nh-guide__meta">{facts[0]} min read' + (f' · Checked {escape(facts[1])}' if facts[1] else "") + '</span>'
+                if facts else "")
+        return (f'<li><a class="nh-guide" href="{g["path"]}"><span class="nh-guide__top"><span class="nh-guide__icon">{icon(g["icon"])}</span>'
+                f'<span class="nh-guide__where">{escape(g["where"])}</span></span>'
+                f'<span class="nh-guide__title">{escape(g["title"])}</span><span class="nh-guide__line">{escape(g["line"])}</span>'
+                f'<span class="nh-guide__foot">{foot}<span class="nh-guide__go" aria-hidden="true">{icon("arrow")}</span></span></a></li>')
+    return (f'<section class="nh-guides" id="guides" aria-labelledby="guides-title">'
+            f'{section_head("", data["title"], data["lead"], heading_id="guides-title")}'
+            f'<ul class="nh-guides__list">{"".join(card(g) for g in data["guides"])}</ul>'
+            + (f'<p class="nh-guides__all"><a href="{data["all"]["path"]}">{escape(data["all"]["text"])}{icon("arrow")}</a></p>' if data["all"] else "")
             + '</section>')
 
 
@@ -145,13 +171,16 @@ def talk(letter="H", teams_only="", lead="", faq=False):
     from .icons import icon
     data = json.loads((DATA / "contact.json").read_text(encoding="utf-8"))
     ph, a = SITE["phones"], SITE["address"]
+    chosen = [t for key in teams_only.split(",") for t in data["teams"] if t["key"] == key] if teams_only else data["teams"]
+    if is_new():
+        return _talk_new(data, chosen, lead or data["lead"], faq)
     teams = "".join(
         f'<li class="team"><h3 class="team__label">{escape(t["label"])}</h3>'
         f'<p class="team__where">{escape(t["where"])}</p>'
         f'<a class="team__number" href="tel:{ph[t["key"]]["tel"]}">{escape(ph[t["key"]]["display"])}</a>'
         f'<div class="actions"><a class="btn btn--paper" href="{wa_url(t["key"])}" data-wa="{t["key"]}">{icon("whatsapp")}WhatsApp</a>'
         f'<a class="btn btn--outline-light" href="tel:{ph[t["key"]]["tel"]}">{icon("phone")}Call</a></div></li>'
-        for t in ([t for key in teams_only.split(",") for t in data["teams"] if t["key"] == key] if teams_only else data["teams"]))
+        for t in chosen)
     return (f'<section class="talk" aria-labelledby="talk-title" data-hide-wa><div class="talk__panel">'
             f'{section_head(letter, data["title"], lead or data["lead"], heading_id="talk-title")}'
             f'<ul class="talk__teams">{teams}</ul>'
@@ -162,6 +191,36 @@ def talk(letter="H", teams_only="", lead="", faq=False):
             f'<li>{icon("pin")}<span><span class="visually-hidden">{escape(data["office"])}: </span>'
             f'{escape(a["street"])}, {escape(a["locality"])} {escape(a["postcode"])}</span></li></ul>'
             f'</div></section>')
+
+
+def _talk_new(data, teams, lead, faq):
+    """New look: the page closes on the hero's soft green. Left: the heading, the lead, the founder's name and
+    face, and the other ways in (consultation, questions, email, office) as plain rows. Right: a white card per
+    team with the number, WhatsApp and Call. No hours or reply times: none are confirmed."""
+    from .config import wa_url
+    from .icons import icon
+    ph, a, f = SITE["phones"], SITE["address"], SITE["founder"]
+    cards = "".join(
+        f'<li class="nh-team"><h3 class="nh-team__label">{escape(t["label"])}</h3>'
+        f'<p class="nh-team__where">{escape(t["where"])}</p>'
+        f'<a class="nh-team__number" href="tel:{ph[t["key"]]["tel"]}">{escape(ph[t["key"]]["display"])}</a>'
+        f'<div class="nh-team__actions"><a class="btn btn--solid" href="{wa_url(t["key"])}" data-wa="{t["key"]}">{icon("whatsapp")}WhatsApp</a>'
+        f'<a class="btn btn--line" href="tel:{ph[t["key"]]["tel"]}">{icon("phone")}Call</a></div></li>'
+        for t in teams)
+
+    def row(ic, label, value):
+        return f'<li><span class="nh-talk__icon">{icon(ic)}</span><span><small>{escape(label)}</small>{value}</span></li>'
+    rows = (row("calendar", "Consultation", f'<a href="{SITE["social"]["calendly"]}" target="_blank" rel="noopener">{escape(data["consult_new"])}</a>')
+            + (row("message", "Questions", f'<a href="/faq/">{escape(data["faq"])}</a>') if faq else "")
+            + row("mail", "Email", f'<a href="mailto:{SITE["email"]}">{escape(SITE["email"])}</a>')
+            + row("pin", data["office"], f'{escape(a["street"])}, {escape(a["locality"])} {escape(a["postcode"])}'))
+    person = (f'<div class="nh-talk__person"><picture><source srcset="{f["photo"]}-avatar.webp" type="image/webp">'
+              f'<img src="{f["photo"]}-avatar.jpg" alt="" width="56" height="56" loading="lazy"></picture>'
+              f'<p><strong>{escape(f["name"])}</strong><span>Founder, {escape(SITE["name"])}</span></p></div>')
+    return (f'<section class="nh-talk" aria-labelledby="talk-title" data-hide-wa><div class="nh-talk__inner">'
+            f'<div class="nh-talk__intro"><h2 id="talk-title" class="nh-talk__title">{escape(data["title"].rstrip(" ."))}</h2>'
+            f'<p class="nh-talk__lead">{escape(lead)}</p>{person}<ul class="nh-talk__rows">{rows}</ul></div>'
+            f'<ul class="nh-talk__teams nh-talk__teams--{len(teams)}">{cards}</ul></div></section>')
 
 
 def _and(items):
@@ -198,18 +257,23 @@ def faq(letter, audience, title):
 
 
 def audiences(letter="B"):
-    """Home: one door per visitor. The whole card is the link; hovering or focusing it opens the door."""
+    """Home: one door per visitor. The whole card is the link; hovering or focusing it opens the door.
+    New look: an index of four rows: an icon tile from the shared set (icon in audiences.json), who, what we do
+    for you, where to go. No pictures."""
     import json
     from . import drawing
     from .config import DATA
+    from .icons import icon
     data = json.loads((DATA / "audiences.json").read_text(encoding="utf-8"))
+    new = is_new()  # new look: one plain row per visitor, no drawing, no photo, no hover detail
     cards = "".join(
         f'<li><a class="door-card" href="{a["link"]}">'
-        f'<span class="door-card__door">{drawing.build("doors:" + a["key"])}</span>'
-        f'<span class="door-card__body"><span class="door-card__title">{escape(a["title"])}</span>'
+        + (f'<span class="door-card__icon">{icon(a["icon"])}</span>' if new else "")
+        + ("" if new else f'<span class="door-card__door">{drawing.build("doors:" + a["key"])}</span>')
+        + f'<span class="door-card__body"><span class="door-card__title">{escape(a["title"])}</span>'
         f'<span class="door-card__fact">{escape(a["fact"])}</span>'
-        f'<span class="door-card__detail">{escape(a["detail"])}</span>'
-        f'<span class="door-card__cta">{escape(a["cta"])}</span></span></a></li>'
+        + ("" if new else f'<span class="door-card__detail">{escape(a["detail"])}</span>')
+        + f'<span class="door-card__cta">{escape(a["cta"])}{icon("arrow") if new else ""}</span></span></a></li>'
         for a in data["audiences"])
     return (f'<section class="doors" aria-labelledby="doors-title">'
             f'{section_head(letter, data["title"], data["lead"], heading_id="doors-title")}'
@@ -267,5 +331,5 @@ def founder_section(letter="E"):
             f'<div class="people__about"><h3 class="people__name">{escape(f["name"])}</h3>'
             f'<ul class="people__creds" aria-label="Qualifications">{creds}</ul>'
             f'<div class="people__bio">{bio}</div>{more}<div class="actions">{links}</div></div></div>'
-            f'<h3 class="people__subtitle">{escape(data["testimonials_title"])}</h3>'
+            f'<h3 class="people__subtitle">{escape(data["testimonials_title"].rstrip(" ."))}</h3>'
             f'<div class="people__quotes">{quotes}</div></section>')

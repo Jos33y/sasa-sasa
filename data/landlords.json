@@ -1,10 +1,15 @@
 {
   "hero": {
+    "eyebrow": "For landlords in South Wales and Bristol",
     "title": "Your property, let and looked after.",
     "lead": "Three ways to work with us across South Wales and Bristol. Pick the one that suits how involved you want to be.",
     "wa": "Hello SASA Properties, I am a landlord and I would like to talk about my property.",
     "compare": "Compare the options",
-    "glance": "At a glance"
+    "glance": "At a glance",
+    "photo": {
+      "src": "/assets/img/photos/landlords-street",
+      "alt": "A street of red brick bay-fronted houses in the sun"
+    }
   },
   "options": {
     "title": "Three ways to work with us.",
@@ -40,6 +45,7 @@
         "key": "guaranteed-rent",
         "name": "Guaranteed rent",
         "price": "No agency fees",
+        "glance": "No agency fees",
         "cost": "No agency set-up fees and no commission.",
         "term": "A lease of 2 to 5 years.",
         "rent": "Paid to you every month, whether the property is occupied or not.",
@@ -53,6 +59,7 @@
         "key": "full-management",
         "name": "Full management",
         "price": "10% of the monthly rent",
+        "glance": "10% of rent",
         "cost": "10% of the gross monthly rent.",
         "term": "Ongoing, for as long as you want us.",
         "rent": "Collected for you and paid on to you.",
@@ -66,6 +73,7 @@
         "key": "let-only",
         "name": "Let only",
         "price": "40% of the first month's rent",
+        "glance": "40% first month",
         "cost": "40% of the first month's gross rent, once.",
         "term": "One time: we find the tenant, you take it from there.",
         "rent": "You collect it yourself.",

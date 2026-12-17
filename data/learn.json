@@ -1,8 +1,10 @@
 {
   "_how": "Learn hub (/learn/). Law watch and sources were checked on 15 December 2026 against the official pages linked here. Check again before launch, and whenever an item's status says it is starting or awaiting a decision.",
   "hero": {
+    "eyebrow": "Free guides and a law watch",
     "title": "Guides for landlords and investors.",
     "lead": "Plain answers to the questions we are asked most, written for Wales first, with England and Lagos where they differ. Every rule is checked against the official source and dated.",
+    "photo": {"src": "/assets/img/photos/learn-street", "alt": "A narrow street of brick terraced houses with a 20 miles per hour sign"},
     "read": "Read the guides",
     "watch": "What is changing",
     "glance": "In this section",

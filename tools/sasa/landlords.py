@@ -11,11 +11,13 @@ DATA_LL = json.loads((DATA / "landlords.json").read_text(encoding="utf-8"))
 
 
 def hero():
-    """A calm cover: the promise, the two actions, and the three options with their price at a glance."""
+    """The opening: the promise, the two actions, and a street photo with the three options and their price
+    at a glance over its corner."""
     h, items = DATA_LL["hero"], DATA_LL["options"]["items"]
     return calm_hero("ll-hero-title", h["title"], h["lead"],
                      wa_action("Message us on WhatsApp", h["wa"]), ("#options", h["compare"], "", ""),
-                     h["glance"], [(f'#option-{o["key"]}', o["name"], o["price"]) for o in items])
+                     h["glance"], [(f'#option-{o["key"]}', o["name"], o["glance"]) for o in items],
+                     photo=h["photo"], eyebrow=h["eyebrow"])
 
 
 def options(letter="B"):
@@ -43,7 +45,7 @@ def options(letter="B"):
 
 
 def split(letter="C"):
-    """Who looks after what on guaranteed rent: the section drawing beside the owner's and our lists."""
+    """Who looks after what on guaranteed rent: the owner's list beside ours."""
     return keyed_split(letter, DATA_LL["split"], "section", "who-looks-after")
 
 

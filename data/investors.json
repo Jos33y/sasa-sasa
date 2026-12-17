@@ -1,8 +1,13 @@
 {
   "_how": "Investors sheet (/investors/). No returns, yields, prices or deal sourcing on this page until Baba confirms them (SASA-confirmations.md points 3, 12, 19, 26, 27). The rules in C were checked against official sources on 15 December 2026: check them again before launch and once a year.",
   "hero": {
+    "eyebrow": "For property investors",
     "title": "Rent to rent and HMOs, one to one.",
-    "lead": "Talk through a deal with Baba, a rent to rent and HMO specialist, and learn alongside other investors in the Investors Hub.",
+    "lead": "Talk through a deal with a rent to rent and HMO specialist, get the rules in plain words, and join other investors in the Investors Hub.",
+    "photo": {
+      "src": "/assets/img/photos/investors-terrace",
+      "alt": "A row of brick terraced houses, the tallest three storeys, with coloured front doors"
+    },
     "book": "Book a consultation",
     "hub": "Join the Investors Hub",
     "glance": "At a glance",
@@ -92,7 +97,7 @@
         ]
       },
       {
-        "label": "Both",
+        "label": "Wales and England",
         "items": [
           {
             "title": "Consent in writing",
@@ -120,6 +125,7 @@
   "consult": {
     "title": "The consultation.",
     "lead": "Thirty minutes, one to one with Baba, booked online.",
+    "with_label": "Who you talk to",
     "bring_label": "What you can bring",
     "bring": [
       "A rent to rent deal you are weighing up",

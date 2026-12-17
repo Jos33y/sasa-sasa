@@ -9,6 +9,7 @@ checked: 15 December 2026
 checked_iso: 2026-12-15
 drawing: stay
 next: consult
+look: new
 ---
 :::key
 - Serviced accommodation means furnished homes let by the night or the week, to guests rather than tenants.

@@ -1,6 +1,7 @@
 """The FAQ hub (/faq/): every question in data/faq.json, grouped by audience, with filters and a search
 (src/js/22-faq.js). Without script every group shows in full. Each answer has its own address (#q-...), so a
-single answer can be sent on WhatsApp. Page words: data/faq_page.json. Used as {{faq_page:hero}} and {{faq_page:list:B}}."""
+single answer can be sent on WhatsApp. Page words: data/faq_page.json. Used as {{faq_page:hero}} and {{faq_page:list:B}}.
+New look: the shared plain header (sheet_parts.plain_hero) with the search and filters under the lead."""
 import json
 import re
 from html import escape
@@ -8,6 +9,8 @@ from html import escape
 from .components import faq_questions, faq_schema, section_head
 from .config import DATA, wa_url
 from .icons import icon
+from .look import is_new
+from .sheet_parts import plain_hero
 
 PAGE = json.loads((DATA / "faq_page.json").read_text(encoding="utf-8"))
 
@@ -21,14 +24,16 @@ def hero():
     buttons = [f'<button type="button" class="faq-filter__btn" data-filter="all" aria-pressed="true">{escape(p["all"])}</button>']
     buttons += [f'<button type="button" class="faq-filter__btn" data-filter="{g["key"]}" aria-pressed="false">{escape(g["label"])}</button>'
                 for g in p["groups"]]
+    tools = (f'<div class="faq-tools" data-faq-tools hidden>'
+             f'<div class="faq-search"><label class="faq-search__label" for="faq-search">{escape(p["search_label"])}</label>'
+             f'<div class="faq-search__box">{icon("search")}<input id="faq-search" type="search" autocomplete="off" '
+             f'placeholder="{escape(p["search_placeholder"])}" data-faq-search></div></div>'
+             f'<div class="faq-filter" role="group" aria-label="{escape(p["filter_label"])}">{"".join(buttons)}</div></div>')
+    if is_new():
+        return plain_hero("faq-hero-title", p["title"], escape(p["lead"]), extra=tools)
     return (f'<section class="faq-hero" aria-labelledby="faq-hero-title">'
             f'<h1 class="faq-hero__title" id="faq-hero-title">{escape(p["title"])}</h1>'
-            f'<p class="faq-hero__lead">{escape(p["lead"])}</p>'
-            f'<div class="faq-tools" data-faq-tools hidden>'
-            f'<div class="faq-search"><label class="faq-search__label" for="faq-search">{escape(p["search_label"])}</label>'
-            f'<div class="faq-search__box">{icon("search")}<input id="faq-search" type="search" autocomplete="off" '
-            f'placeholder="{escape(p["search_placeholder"])}" data-faq-search></div></div>'
-            f'<div class="faq-filter" role="group" aria-label="{escape(p["filter_label"])}">{"".join(buttons)}</div></div></section>')
+            f'<p class="faq-hero__lead">{escape(p["lead"])}</p>{tools}</section>')
 
 
 def listing(letter="B"):

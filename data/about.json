@@ -1,16 +1,18 @@
 {
   "_how": "The About sheet (/about/). Words only; tools/sasa/about.py decides the markup. Items marked as drafts in SASA-confirmations.md (points 57 and 58) wait on Baba. The founder's name, photo and links come from site.json and people.json.",
   "hero": {
+    "eyebrow": "About SASA Property Group Ltd",
     "title": "The people behind SASA Properties.",
     "lead": "We let and look after homes across South Wales, Bristol and Lagos. Founded in Cardiff by Babatunde Agbosasa, with a team in each country.",
+    "photo": {"src": "/assets/img/photos/about-street", "alt": "A quiet residential street of red brick houses with trees and parked cars"},
     "talk": "Message the UK team",
     "talk_wa": "Hello SASA Properties, I found you on your website and I would like to ask about your services.",
     "book": "Book a consultation",
     "glance": "At a glance",
     "rows": [
-      {"href": "#founder", "name": "The founder", "detail": "Baba Agbosasa, MSc, MBA"},
       {"href": "#story", "name": "Since {founded}", "detail": "How we got here"},
-      {"href": "#registered", "name": "Registered", "detail": "In the UK and Lagos"}
+      {"href": "#registered", "name": "Registered", "detail": "In the UK and Lagos"},
+      {"href": "#founder", "name": "The founder", "detail": "Baba Agbosasa, MSc, MBA"}
     ]
   },
   "founder": {
@@ -38,9 +40,9 @@
   },
   "story": {
     "title": "How we got here.",
-    "lead": "Kept like the revisions on a drawing: each line is a change to the record, the latest at the bottom.",
+    "lead": "The main steps since {founded}, the latest last.",
     "cols": ["Rev", "Year", "What changed"],
-    "current": "Current",
+    "current": "Now",
     "items": [
       {"year": "{founded}", "text": "Baba starts the business in Cardiff, letting and looking after homes."},
       {"year": "2021", "text": "The first Property Investment Blueprint event for investors."},

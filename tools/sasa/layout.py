@@ -1,10 +1,13 @@
 """The shared exterior: head, sheet frame, navigation, title block, footer and
-WhatsApp panel. Every page is wrapped in exactly this markup."""
+WhatsApp panel. Every page is wrapped in exactly this markup.
+Pages on the new look (look.py) get no frame, sheet edges, title block or scale bar, a plain menu and a plain
+company line in the footer."""
 import json
 from html import escape
 
 from .config import FACTS, SITE, SHEETS, SHEET_BY_KEY, asset_url, sheet_number, wa_url
 from .icons import icon
+from .look import is_new
 
 NAV_KEYS = ["landlords", "rent", "investors", "nigeria", "learn", "about"]
 GRID_COLS = "ABCDEF"
@@ -72,7 +75,7 @@ def head(meta):
 <meta name="description" content="{desc}">
 {canonical}
 {robots}
-<meta name="theme-color" content="#F6F5F0">
+<meta name="theme-color" content="{'#EAF1EB' if is_new() else '#F6F5F0'}">
 <meta property="og:type" content="{og_type}">
 {modified}
 <meta property="og:site_name" content="{SITE['name']}">
@@ -94,27 +97,34 @@ def head(meta):
 <script>document.documentElement.className='js';</script>
 {_schema(meta)}
 </head>
-<body data-sheet="{meta.get('sheet', '')}">"""
+<body data-sheet="{meta.get('sheet', '')}"{' data-look="new"' if is_new() else ''}>"""
 
 
 def frame():
     """Thin rails fixed down both margins of every page, plus the cover sheet's top edge.
     The rails never cross content. The top edge, and the bottom edge each page places after its opening
     section with {{sheet_edge}}, join them into a closed drawing border on the first view only."""
+    if is_new():
+        return ""
     return '<div class="frame" aria-hidden="true"></div>' + sheet_edge("top")
 
 
 def sheet_edge(side="bottom"):
     """A horizontal edge of the cover sheet, with the grid references along it."""
+    if is_new():
+        raise SystemExit("{{sheet_edge}} is part of the drafting sheet: remove it from pages on the new look.")
     cols = "".join(f"<span>{c}</span>" for c in GRID_COLS)
     return f'<div class="sheet-edge sheet-edge--{side}" aria-hidden="true">{cols}</div>'
 
 
 def _register(active):
-    """Mobile menu: the drawing register, every sheet listed by number."""
+    """Mobile menu: the drawing register, every sheet listed by number. New look: just the page names."""
     items = []
     for i, s in enumerate(SHEETS, 1):
         cur = ' aria-current="page"' if s["key"] == active else ""
+        if is_new():
+            items.append(f'<li><a href="{s["path"]}"{cur}><span class="register__label">{s["label"]}</span></a></li>')
+            continue
         items.append(f'<li><a href="{s["path"]}"{cur}><span class="register__no">{i:02d}</span>'
                      f'<span class="register__label">{s["label"]}</span>'
                      f'<span class="register__type">{s["type"]}</span></a></li>')
@@ -128,13 +138,13 @@ def header(active):
         for k in NAV_KEYS)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="masthead__brand" href="/" aria-label="{SITE['name']} home"><img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="118" height="48"></a>
+  <a class="masthead__brand" href="/" aria-label="{SITE['name']} home"><img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="152" height="38"></a>
   <nav class="masthead__nav" aria-label="Main"><ul>{links}</ul></nav>
   <a class="btn btn--solid masthead__cta" href="{wa_url('uk')}" data-wa="uk">{icon('whatsapp')}WhatsApp us</a>
   <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="register">Menu</button>
 </header>
 <div class="register" id="register" hidden>
-  <p class="register__title">Drawing register</p>
+  <p class="register__title">{'Menu' if is_new() else 'Drawing register'}</p>
   <ol class="register__list">{_register(active)}</ol>
   <a class="btn btn--solid" href="{wa_url('uk')}" data-wa="uk">{icon('whatsapp')}Message us on WhatsApp</a>
 </div>"""
@@ -142,6 +152,8 @@ def header(active):
 
 def title_block(key, status="", issued="December 2026", replay=False):
     """The drawing title block. Shared by every sheet; morphs between pages."""
+    if is_new():
+        raise SystemExit("{{title_block}} is part of the drafting sheet: remove it from pages on the new look.")
     s = SHEET_BY_KEY[key]
     no, total = sheet_number(key)
     last = ('<td><button class="title-block__replay" type="button" data-replay>Replay drawing</button></td>'
@@ -158,18 +170,74 @@ def _scale_bar():
     return f'<div class="scale-bar" aria-hidden="true"><div class="scale-bar__bar">{ticks}</div><div class="scale-bar__labels"><span>0</span><span>5m</span><span>10m</span></div></div>'
 
 
+def _company():
+    """The company details UK law asks for. Old look: a title block with a scale bar. New look: one plain line."""
+    if is_new():
+        return (f'<p class="colophon__company">{SITE["legal_name"]}, trading as {SITE["name"]}. '
+                f'Registered in England and Wales, company {SITE["company_number"]}. '
+                f'Registered office: {SITE["registered_office"]}. Registered in Nigeria, RC {SITE["nigeria_rc"]}.</p>')
+    return f"""<div class="colophon__base">
+    <table class="colophon__block">
+      <tr><td><small>Company</small><b>{SITE['legal_name']}, trading as {SITE['name']}</b></td>
+      <td><small>Registered in England and Wales</small><b>Company {SITE['company_number']}</b></td>
+      <td><small>Registered office</small><b>{SITE['registered_office']}</b></td>
+      <td><small>Registered in Nigeria</small><b>RC {SITE['nigeria_rc']}</b></td></tr>
+    </table>
+    {_scale_bar()}
+  </div>"""
+
+
+def _footer_new():
+    """New look: a compact dark footer. Brand and four short link columns on one row, the registrations as one
+    plain line, then the company details, copyright and status link in small type."""
+    a, ph = SITE["address"], SITE["phones"]
+    sheets = "".join(f'<li><a href="{s["path"]}">{s["label"]}</a></li>' for s in SHEETS[1:])
+    members = ", ".join(m for g in SITE["trust"]["groups"] for m in g["items"])
+    return f"""<footer class="nh-foot">
+  <div class="nh-foot__inner">
+    <div class="nh-foot__top">
+      <div class="nh-foot__brand">
+        <img src="/assets/img/sasa-horizontal-white.svg" alt="{SITE['name']}" width="160" height="40" loading="lazy">
+        <p>Letting, management and guaranteed rent across South Wales and Bristol, with property services in Lagos.</p>
+      </div>
+      <nav class="nh-foot__col nh-foot__col--wide" aria-label="Explore"><h2>Explore</h2><ul>{sheets}<li><a href="/privacy/">Privacy notice</a></li></ul></nav>
+      <div class="nh-foot__col"><h2>Contact</h2><ul>
+        <li><a href="{wa_url('uk')}" data-wa="uk">UK WhatsApp</a> <span>or</span> <a href="tel:{ph['uk']['tel']}">call {ph['uk']['display']}</a></li>
+        <li><a href="{wa_url('ng')}" data-wa="ng">Nigeria {ph['ng']['display']}</a></li>
+        <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
+        <li>{a['street']}, {a['locality']} {a['postcode']}</li>
+      </ul></div>
+      <div class="nh-foot__col"><h2>Follow</h2><ul>
+        <li><a href="{SITE['social']['instagram_founder']}" rel="noopener" target="_blank">Baba on Instagram</a></li>
+        <li><a href="{SITE['social']['instagram']}" rel="noopener" target="_blank">SASA UK on Instagram</a></li>
+        <li><a href="{SITE['social']['instagram_nigeria']}" rel="noopener" target="_blank">SASA Nigeria on Instagram</a></li>
+        <li><a href="{SITE['social']['telegram']}" rel="noopener" target="_blank">Investors Hub on Telegram</a></li>
+      </ul></div>
+    </div>
+    <p class="nh-foot__members"><span>Accredited and insured</span> {members}</p>
+    <div class="nh-foot__base">
+      {_company()}
+      <p class="colophon__note">&copy; <span data-year>2026</span> {SITE['legal_name']}. Services are subject to a property assessment and a written agreement. Nothing on this website is legal, tax or financial advice.</p>
+      <a class="colophon__status" href="/status/" rel="nofollow">Website status</a>
+    </div>
+  </div>
+</footer>"""
+
+
 def footer():
+    if is_new():
+        return _footer_new()
     a, ph = SITE["address"], SITE["phones"]
     members = "".join(f"<li>{escape(m)}</li>" for g in SITE["trust"]["groups"] for m in g["items"])
     sheets = "".join(f'<li><a href="{s["path"]}">{s["label"]}</a></li>' for s in SHEETS[1:])
     return f"""<footer class="colophon">
   <div class="colophon__grid">
     <div class="colophon__brand">
-      <img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="148" height="60" loading="lazy">
+      <img class="logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="{SITE['name']}" width="240" height="60" loading="lazy">
       <p>{SITE['tagline']} Letting, management and guaranteed rent across South Wales and Bristol, with property services in Lagos.</p>
       <ul class="colophon__members" aria-label="Registrations, memberships and insurance">{members}</ul>
     </div>
-    <nav aria-label="Sheets"><h2>Sheets</h2><ul>{sheets}<li><a href="/privacy/">Privacy notice</a></li></ul></nav>
+    <nav aria-label="Explore"><h2>Explore</h2><ul>{sheets}<li><a href="/privacy/">Privacy notice</a></li></ul></nav>
     <div><h2>Contact</h2><ul>
       <li><a href="{wa_url('uk')}" data-wa="uk">UK WhatsApp {ph['uk']['display']}</a></li>
       <li><a href="tel:{ph['uk']['tel']}">Call {ph['uk']['display']}</a></li>
@@ -184,15 +252,7 @@ def footer():
       <li><a href="{SITE['social']['telegram']}" rel="noopener" target="_blank">Investors Hub on Telegram</a></li>
     </ul></div>
   </div>
-  <div class="colophon__base">
-    <table class="colophon__block">
-      <tr><td><small>Company</small><b>{SITE['legal_name']}, trading as {SITE['name']}</b></td>
-      <td><small>Registered in England and Wales</small><b>Company {SITE['company_number']}</b></td>
-      <td><small>Registered office</small><b>{SITE['registered_office']}</b></td>
-      <td><small>Registered in Nigeria</small><b>RC {SITE['nigeria_rc']}</b></td></tr>
-    </table>
-    {_scale_bar()}
-  </div>
+  {_company()}
   <div class="colophon__foot">
     <p class="colophon__note">&copy; <span data-year>2026</span> {SITE['legal_name']}. Services are subject to a property assessment and a written agreement. Nothing on this website is legal, tax or financial advice.</p>
     <a class="colophon__status" href="/status/" rel="nofollow">Website status</a>

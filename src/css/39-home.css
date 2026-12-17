@@ -1,0 +1,59 @@
+/* Sheet 01, Home: the parts only Home has. The page is on the new look ("look: new"), so the shared style,
+   the hero, the panel and the trust strip are in 50-look.css, and no drafting markup is built at all. */
+
+/* ---- Numbers band ---- */
+.nh-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;margin-top:var(--section)}
+.nh-stat__k{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:clamp(34px,3.4vw,44px);color:var(--ink);line-height:1}
+.nh-stat__k--todo{color:var(--leaf-text)}
+.nh-stat__l{display:block;font:500 14px var(--font-body);color:var(--muted);margin-top:8px}
+
+/* ---- Guaranteed rent detail ---- */
+.nh-gr{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,4vw,56px);align-items:center;margin-top:var(--section)}
+.nh-gr__title{font-size:var(--text-h2);margin:14px 0 0;max-width:16ch}
+.nh-gr__points{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.nh-gr__points li{position:relative;padding-left:24px;font-size:16px;line-height:1.5;color:var(--ink)}
+.nh-gr__points li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--leaf)}
+.nh-gr .btn{margin-top:28px}
+.nh-gr__card{background:var(--ink);color:var(--white);border-radius:16px;padding:14px clamp(22px,2.4vw,32px)}
+.nh-gr__row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.nh-gr__row:last-child{border-bottom:0}
+.nh-gr__row span{font:500 16px var(--font-body);color:#d7e6dd}
+.nh-gr__row strong{font-family:"Fraunces",serif;font-weight:600;font-size:26px}
+.nh-gr__row small{font-size:14px;font-weight:500;margin-left:6px}
+
+/* ---- Which door is yours: an index of four rows, no pictures ----
+   Who you are, what we do for you, where to go. The whole row is the link. */
+body[data-sheet="home"] .doors{margin-top:var(--section);padding-inline:var(--gutter)}
+.doors__grid{list-style:none;padding:0;margin-top:var(--head-gap);border-bottom:1px solid var(--rule)}
+.doors__grid li{border-top:1px solid var(--rule)}
+.door-card{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:24px;padding:22px 12px;color:inherit;text-decoration:none;transition:background-color .2s}
+.door-card__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:#EAF1EB;color:var(--ink);transition:background-color .2s,color .2s}
+.door-card__icon svg{width:28px;height:28px}
+.door-card:hover .door-card__icon,.door-card:focus-visible .door-card__icon{background:var(--ink);color:var(--white)}
+.door-card__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 180px;align-items:center;gap:24px}
+.door-card__title{font:500 clamp(24px,2.2vw,32px)/1.15 "Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+.door-card__fact{color:var(--muted);font-size:16px;line-height:1.5}
+.door-card__cta{display:inline-flex;align-items:center;gap:10px;justify-self:end;color:var(--leaf-text);font-weight:600;font-size:15px;white-space:nowrap}
+.door-card__cta svg{width:18px;height:18px;transition:transform .2s}
+.door-card:hover,.door-card:focus-visible{background:#F4F8F5}
+.door-card:hover .door-card__cta svg,.door-card:focus-visible .door-card__cta svg{transform:translateX(4px)}
+
+/* ---- Responsive ---- */
+@media (max-width:980px){
+  .nh-numbers{grid-template-columns:repeat(2,1fr);gap:28px}
+  .nh-gr{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:640px){
+  .door-card{grid-template-columns:44px 1fr;gap:14px;padding:16px 4px;align-items:start}
+  .door-card__icon{width:44px;height:44px;border-radius:12px}
+  .door-card__icon svg{width:24px;height:24px}
+  .door-card__body{grid-template-columns:1fr auto;gap:4px 12px}
+  .door-card__title{font-size:24px}
+  .door-card__fact{grid-column:1;font-size:15px}
+  .door-card__cta{grid-column:2;grid-row:1 / span 2;font-size:0;gap:0}
+  .door-card__cta svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .door-card,.door-card__icon,.door-card__cta svg{transition:none}
+  .door-card:hover .door-card__cta svg{transform:none}
+}

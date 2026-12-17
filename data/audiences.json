@@ -4,6 +4,7 @@
   "audiences": [
     {
       "key": "landlords",
+      "icon": "home",
       "title": "Landlords",
       "fact": "Guaranteed rent for 2 to 5 years, or full management at 10%.",
       "detail": "No voids and no agency set-up fees. We look after the tenants, the rent and the repairs.",
@@ -13,6 +14,7 @@
     },
     {
       "key": "tenants",
+      "icon": "key-flat",
       "title": "Tenants and students",
       "fact": "Rooms and homes, often with bills included.",
       "detail": "Furnished rooms near universities and transport, and family homes for working professionals.",
@@ -22,6 +24,7 @@
     },
     {
       "key": "investors",
+      "icon": "chart",
       "title": "Investors",
       "fact": "Rent to rent and HMO consultations.",
       "detail": "Talk through a deal with us one to one, and learn alongside others in the Investors Hub.",
@@ -31,6 +34,7 @@
     },
     {
       "key": "nigeria",
+      "icon": "globe",
       "title": "Owners in Nigeria",
       "fact": "Lettings, sales and management in Lagos.",
       "detail": "For owners at home or abroad, with reports back to you and a UK contact you can call.",

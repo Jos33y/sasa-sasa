@@ -17,11 +17,12 @@ def hero():
     h = RENT["hero"]
     return calm_hero("rent-hero-title", h["title"], h["lead"],
                      ("#request", h["request"], "clipboard", ""), wa_action(h["wa_label"], h["wa"]),
-                     h["glance"], [(r["href"], r["name"], r["detail"]) for r in h["rows"]])
+                     h["glance"], [(r["href"], r["name"], r["detail"]) for r in h["rows"]],
+                     photo=h["photo"], eyebrow=h["eyebrow"])
 
 
 def shared(letter="B"):
-    """What is yours and what is shared in a shared house: the floor plan beside the lists."""
+    """What is yours and what is shared in a shared house: the floor plan beside the lists (new look: cards)."""
     return keyed_split(letter, RENT["shared"], "plan", "what-you-rent")
 
 

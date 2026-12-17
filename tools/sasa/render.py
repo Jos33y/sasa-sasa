@@ -17,12 +17,15 @@
   {{listings:C:uk}}                    listings for one country, with that page's copy
   {{audiences:B}} {{story:C}} {{areas:D}} {{founder_section:E}} {{guides:F}} {{listings:G}} {{talk:H}}  home sections, with their detail letter
   {{sheet_edge}}                       bottom edge of the cover sheet, after a page's opening section
+  {{page_head:id|Title|Lead}}          new look: the plain header without a photo (sheet_parts.plain_hero); the lead
+                                       is written in the page source as HTML, so it can hold a link
   {{wa:uk}}  {{wa:ng}}                 WhatsApp URL with the default message
   {{site:a.b}}                         a value from data/site.json
 """
 import re
 
 from . import about, components, drawing, faq_page, investors, landlords, learn, legal, nigeria, rent
+from .sheet_parts import plain_hero, trust_strip
 from .config import SITE, wa_url
 from .icons import icon
 from .layout import sheet_edge, title_block
@@ -67,6 +70,8 @@ HANDLERS = {
     "legal": legal.render,
     "wa": wa_url,
     "sheet_edge": lambda a: sheet_edge(),
+    "trust_strip": trust_strip,
+    "page_head": lambda a: plain_hero(*a.split("|", 2)),
     "site": _site,
 }
 PATTERN = re.compile(r"\{\{(\w+)(?::([^}]*))?\}\}")

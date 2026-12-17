@@ -10,6 +10,7 @@ Sources
                        title: ...
                        description: ...
                        sheet: landlords          (key from data/site.json, omit for pages outside the set)
+                       look: new                 (optional: the new house style, see tools/sasa/look.py)
                        js: /assets/js/apply.js   (optional extra scripts)
                        noindex: yes              (optional)
                        out: 404.html             (optional output file)
@@ -34,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sasa import checks, guide, layout                 # noqa: E402
+from sasa.look import set_look                         # noqa: E402
 from sasa.config import DATA, DIST, PUBLIC, SHEETS, SITE, SRC, fill_facts  # noqa: E402
 from sasa.render import render                         # noqa: E402
 
@@ -70,6 +72,7 @@ def output_path(meta):
 def write(meta, body):
     out = output_path(meta)
     out.parent.mkdir(parents=True, exist_ok=True)
+    set_look(meta.get("look"))
     out.write_text(fill_facts(layout.page(meta, render(body))), encoding="utf-8")
 
 

@@ -60,7 +60,11 @@
           "Direct Line"
         ]
       }
-    ]
+    ],
+    "strips": {
+      "home": ["Property Redress Scheme", "NRLA", "UKALA", "Rent Smart Wales", "Deposit Protection Service", "LASRERA", "AEAN"],
+      "uk": ["Property Redress Scheme", "NRLA", "UKALA", "Rent Smart Wales", "Deposit Protection Service", "Hiscox", "Direct Line"]
+    }
   },
   "areas_served": ["Cardiff", "Newport", "Bristol", "South Wales", "Lagos"],
   "sheets": [

@@ -7,6 +7,11 @@
     "wa_label": "Ask on WhatsApp",
     "wa": "Hello SASA Properties, I am looking for a room or home to rent.",
     "glance": "What we let",
+  "eyebrow": "Homes to rent in South Wales and Bristol",
+  "photo": {
+   "src": "/assets/img/photos/rent-living-room",
+   "alt": "A bright furnished living room with a dining table by the window"
+  },
     "rows": [
       {
         "href": "#what-you-rent",
@@ -21,7 +26,7 @@
       {
         "href": "#ready",
         "name": "Students",
-        "detail": "International students welcome"
+        "detail": "International welcome"
       }
     ]
   },

@@ -8,6 +8,11 @@
     "uk": "Living in the UK? Talk to the UK team",
     "uk_wa": "Hello SASA Properties, I live in the UK and I would like to talk about my property in Lagos.",
     "glance": "At a glance",
+  "eyebrow": "Property services in Lagos",
+  "photo": {
+   "src": "/assets/img/photos/lagos-lekki-bridge",
+   "alt": "Lagos from the air, with the Lekki-Ikoyi Link Bridge over the lagoon"
+  },
     "rows": [
       {"href": "#from-abroad", "name": "Owners abroad", "detail": "A UK team you can call"},
       {"href": "#services", "name": "Services", "detail": "Management, lettings, sales"},
@@ -29,11 +34,16 @@
   "services": {
     "title": "What we do in Lagos.",
     "items": [
-      {"name": "Management", "text": "Tenants, rent and the day to day care of your property."},
-      {"name": "Lettings", "text": "Finding and checking tenants for your property."},
-      {"name": "Sales", "text": "Marketing property for sale in Lagos."},
-      {"name": "Renovation", "text": "Repairs and renovation, arranged and overseen for you."},
-      {"name": "Inspections and reports", "text": "Visits to your property, with a report back to you."}
+      {"name": "Management",
+    "icon": "clipboard", "text": "Tenants, rent and the day to day care of your property."},
+      {"name": "Lettings",
+    "icon": "key-flat", "text": "Finding and checking tenants for your property."},
+      {"name": "Sales",
+    "icon": "tag", "text": "Marketing property for sale in Lagos."},
+      {"name": "Renovation",
+    "icon": "hammer", "text": "Repairs and renovation, arranged and overseen for you."},
+      {"name": "Inspections and reports",
+    "icon": "eye", "text": "Visits to your property, with a report back to you."}
     ]
   },
   "areas": {

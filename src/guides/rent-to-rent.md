@@ -8,6 +8,7 @@ checked: 15 December 2026
 checked_iso: 2026-12-15
 drawing: siteplan
 next: consult
+look: new
 ---
 :::key
 - Rent to rent is legal when it is done openly: a written agreement with the owner, the right consents and the right licences.

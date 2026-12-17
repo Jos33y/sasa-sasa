@@ -1,51 +1,73 @@
-/* Sheet 04, Investors. One job per section:
-   hero (what is on offer), B how rent to rent works (the site plan), C the rules that apply, D the consultation,
-   E the Investors Hub, F guides (the Home guides component), G questions, H talk to us.
-   The hero, B and G use the shared patterns in 38-sheet-parts.css. */
+/* Sheet 04, Investors (new look). One job per section:
+   hero (a photo, with what is on offer at a glance), trust strip, B how rent to rent works (the shared split cards),
+   C the rules that apply, D the consultation, E the Investors Hub, F guides for investors, G questions, H talk to us.
+   The hero, B, F, G and H use the shared patterns in 50-look.css; C, D and E are this page's own (inv- classes). */
 
-.rules,.consult,.hub{margin-top:var(--section);padding:0 var(--gutter)}
-.sp-hatch{fill:none;stroke:var(--rule);stroke-width:1}
+.inv-rules,.inv-consult,.inv-hub{margin-top:var(--section)}
 
-/* ---- C: the rules that apply ------------------------------------------------- */
-.rules__cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:var(--head-gap)}
-.rules__col{padding-top:18px;border-top:1.5px solid var(--ink)}
-.rules__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
-.rules__item{padding:14px 0;border-top:1px solid var(--rule)}
-.rules__label + .rules__items .rules__item:first-child{border-top:0}
-.rules__item dt{font:700 var(--text-base)/1.3 var(--font-head)}
-.rules__item dd{margin-top:6px;color:var(--muted);line-height:1.55;max-width:48ch}
-.rules__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid var(--rule)}
-.rules__checked{font-size:var(--text-sm);color:var(--muted);max-width:60ch}
-.rules__sources{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
-.rules__sources a{font:600 var(--text-sm) var(--font-head);color:var(--leaf-text);text-underline-offset:4px}
+/* ---- C: the rules that apply: a card per rule, marked with where it applies ---- */
+.inv-rules__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:var(--head-gap)}
+.inv-rules__card{border:1px solid var(--rule);border-radius:16px;padding:24px}
+.inv-rules__where{display:inline-block;margin:0;padding:5px 10px;border-radius:6px;background:#EAF1EB;
+  font:600 12px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--leaf-text)}
+.inv-rules__title{margin-top:18px;font-size:clamp(20px,1.6vw,23px);line-height:1.2}
+.inv-rules__text{margin-top:8px;color:var(--muted);font-size:15.5px;line-height:1.55}
+.inv-rules__foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:center;margin-top:20px;
+  padding:18px 22px;border-radius:12px;background:#EAF1EB}
+.inv-rules__checked{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);max-width:58ch}
+.inv-rules__sources{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.inv-rules__sources li{flex:none;max-width:100%}
+.inv-rules__sources a{display:inline-block;padding-block:5px;margin-block:-2px;font:600 14px var(--font-body);color:var(--leaf-text);
+  text-decoration:underline;text-decoration-color:rgba(44,122,56,.35);text-underline-offset:4px}
+.inv-rules__sources a:hover{text-decoration-color:var(--leaf-text)}
+.inv-rules__sources svg{display:inline-block;width:15px;height:15px;margin-left:6px;vertical-align:-2px}
 
-/* ---- D: the consultation --------------------------------------------------------- */
-.consult__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:var(--head-gap)}
-.consult__bring{padding-top:18px;border-top:1.5px solid var(--ink)}
-.consult__label{font-size:clamp(19px,1.5vw,22px);letter-spacing:-.015em}
-.consult__list{list-style:none;padding:0;margin-top:10px}
-.consult__list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--rule);
-  font:600 var(--text-base)/1.4 var(--font-head)}
-.consult__list li:first-child{border-top:0}
-.consult__list svg{width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--leaf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.consult__with{display:grid;gap:24px;justify-items:start;padding:clamp(22px,3vw,36px);border:1px solid var(--rule);border-radius:var(--radius-glass);background:var(--white)}
+/* ---- D: the consultation: what to bring, and who it is with ---- */
+.inv-consult__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:var(--head-gap);align-items:stretch}
+.inv-consult__bring{border:1px solid var(--rule);border-radius:16px;padding:clamp(22px,2.4vw,32px)}
+.inv-consult__label{font-size:clamp(21px,1.7vw,24px)}
+.inv-consult__list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.inv-consult__list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.5}
+.inv-consult__list svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--leaf-text);stroke-width:2}
+.inv-consult__with{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(22px,2.4vw,32px);border-radius:16px;background:#EAF1EB}
+.inv-consult__eyebrow{margin:0;font:600 13px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-text)}
+.inv-consult__person{display:flex;align-items:center;gap:14px}
+.inv-consult__person img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
+.inv-consult__person p{margin:0;line-height:1.35}
+.inv-consult__person strong{display:block;font:500 22px/1.2 "Fraunces",Georgia,serif;color:var(--ink)}
+.inv-consult__person span{font-size:14.5px;color:var(--muted)}
+.inv-consult__with .btn{margin-top:auto}
 
-/* ---- E: the Investors Hub: one plain row ------------------------------------------- */
-.hub__row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:20px clamp(18px,3vw,36px);align-items:center;
-  padding:clamp(22px,3vw,32px) 0;border-block:1.5px solid var(--ink)}
-.hub__icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--leaf-text)}
-.hub__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.hub__title{font-size:var(--text-h3);letter-spacing:-.02em}
-.hub__text p{margin-top:4px;color:var(--muted);max-width:60ch}
+/* ---- E: the Investors Hub: one dark card ---- */
+.inv-hub__card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px clamp(18px,2.6vw,32px);align-items:center;
+  padding:clamp(24px,3vw,36px);border-radius:20px;background:var(--ink-deep);color:#d8e6dd}
+.inv-hub__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.1);color:var(--leaf-light)}
+.inv-hub__icon svg{width:26px;height:26px}
+body[data-look="new"] .inv-hub__title{font-size:clamp(24px,2.2vw,32px);line-height:1.15;color:var(--white)}
+.inv-hub__text p{margin:6px 0 0;max-width:58ch;color:#c4d8cc;line-height:1.55}
+.inv-hub :focus-visible{outline:2px solid var(--leaf-light);outline-offset:3px}
 
+/* ---- F: three investor guides fill one row ---- */
+body[data-sheet="investors"] .nh-guides__list{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+@media (max-width:1100px){
+  .inv-rules__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inv-rules__foot{grid-template-columns:1fr}
+  .inv-consult__list{grid-template-columns:1fr}
+}
 @media (max-width:980px){
-  .rules__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rules__col:first-child{grid-column:1 / -1}
-  .consult__body{grid-template-columns:1fr}
+  .inv-consult__body{grid-template-columns:1fr}
+  body[data-sheet="investors"] .nh-guides__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .inv-hub__card{grid-template-columns:auto minmax(0,1fr)}
+  .inv-hub__card .btn{grid-column:1 / -1;justify-self:start}
 }
 @media (max-width:640px){
-  .rules__cols{grid-template-columns:1fr}
-  .hub__row{grid-template-columns:auto minmax(0,1fr)}
-  .hub__row .callout{display:none}
-  .hub__row .btn{grid-column:1 / -1;justify-self:start}
+  .inv-rules__list{grid-template-columns:1fr;gap:12px}
+  .inv-rules__card{padding:20px}
+  .inv-rules__foot{padding:16px 18px}
+  body[data-sheet="investors"] .nh-guides__list{grid-template-columns:1fr}
+  .inv-hub__card{grid-template-columns:1fr;gap:14px}
+  .inv-hub__icon{width:48px;height:48px}
 }

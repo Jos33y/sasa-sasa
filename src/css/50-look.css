@@ -1,0 +1,298 @@
+/* The new house style, shared by every redesigned page (header line "look: new", see tools/sasa/look.py).
+   Pages on this look are built without any drafting markup (frame, sheet edges, title blocks, section letters,
+   drawings, scale bar), so nothing here hides old parts: it styles the page and the new nh- patterns.
+   Page-only rules stay in the page's own file (39-home.css, 40-landlords.css). */
+
+/* New logo sits flush (the old wordmark needed a negative bearing). Global, since the logo changed site wide. */
+.logo-edge{margin-left:0}
+
+/* ---- Page ----
+   The soft green runs edge to edge and up behind the masthead, so nav + hero + trust strip read as one block.
+   The white content starts below the strip: main is white, and the hero and strip carry the green over it.
+   Labels that used the drafting face use the body face. */
+body[data-look="new"]{background:#EAF1EB;padding:0;--font-draft:var(--font-body)}
+body[data-look="new"] main{background:var(--white)}
+body[data-look="new"] .masthead{background:transparent;padding-top:20px}
+
+/* Headings in a serif: the single strongest "established agent" signal. */
+body[data-look="new"] h1,
+body[data-look="new"] h2,
+body[data-look="new"] h3,
+body[data-look="new"] .section-head__title{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.015em}
+
+/* Section rhythm */
+body[data-look="new"] > main > section{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+body[data-look="new"] .section-head{gap:0}
+body[data-look="new"] .section-head__title{max-width:22ch}
+
+/* ---- Phone menu: a plain list of pages ---- */
+body[data-look="new"] .register{background:#EAF1EB}
+body[data-look="new"] .register__title{font:600 13px var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+body[data-look="new"] .register__list{border-top-color:var(--rule)}
+body[data-look="new"] .register__list a{grid-template-columns:1fr}
+body[data-look="new"] .register__label{font:500 26px/1.15 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+
+/* ---- Footer: compact and dark, closing the page after the soft-green Talk to us ---- */
+.nh-foot{background:var(--forest-deep,#0E2E20);color:#d8e6dd}
+.nh-foot__inner{max-width:var(--max);margin-inline:auto;padding:clamp(40px,4vw,56px) var(--gutter) var(--edge-y)}
+.nh-foot__top{display:grid;grid-template-columns:1.3fr 1.3fr 1.2fr 1fr;gap:clamp(24px,3vw,48px)}
+.nh-foot__brand img{height:40px;width:auto;display:block}
+.nh-foot__brand p{margin:16px 0 0;font-size:14px;line-height:1.6;max-width:32ch;color:#b9cfc2}
+body[data-look="new"] .nh-foot h2{font:600 12px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-light);margin:6px 0 14px}
+.nh-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;line-height:1.45}
+.nh-foot__col--wide ul{grid-template-columns:repeat(2,max-content);column-gap:32px}
+.nh-foot a{color:#fff;text-decoration:none;display:inline-block;padding-block:2px}
+.nh-foot a:hover{text-decoration:underline;text-decoration-color:var(--leaf-light);text-underline-offset:4px}
+.nh-foot :focus-visible{outline:2px solid var(--leaf-light);outline-offset:2px}
+.nh-foot li span{color:#b9cfc2}
+.nh-foot__members{margin:clamp(28px,3vw,40px) 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;line-height:1.6;color:#b9cfc2}
+.nh-foot__members span{color:#fff;font-weight:600;margin-right:8px}
+.nh-foot__base{display:grid;grid-template-columns:1fr auto;gap:4px 32px;margin-top:14px;font-size:13px;line-height:1.6;color:#9fb8aa}
+.nh-foot__base p{margin:0;padding:0;border:0;font-size:13px;color:inherit;max-width:none}
+.nh-foot__base .colophon__status{grid-column:2;grid-row:1 / span 2;align-self:end;color:#d8e6dd;font:500 13px var(--font-body);
+  text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;min-height:24px}
+@media (max-width:980px){
+  .nh-foot__top{grid-template-columns:1fr 1fr}
+  .nh-foot__brand{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .nh-foot__top{grid-template-columns:1fr}
+  .nh-foot__base{grid-template-columns:1fr}
+  .nh-foot__base .colophon__status{grid-column:1;grid-row:auto;justify-self:start}
+}
+
+/* ---- Hero ----
+   Copy on the left; a real photo on the right in a rounded card, with a dark panel layered over its
+   bottom-left corner. Height is capped so the whole hero, panel included, fits a short 13in laptop fold. */
+body[data-look="new"] > main > section.nh-hero,
+body[data-look="new"] > main > section.nh-trust{max-width:none;margin-inline:0;padding-inline:0;background:#EAF1EB}
+.nh-hero__inner{max-width:var(--max);margin-inline:auto;padding:clamp(24px,3vw,44px) var(--gutter) clamp(48px,4.5vw,70px);
+  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(36px,4.5vw,72px);align-items:center}
+.nh-hero__media{position:relative}
+.nh-hero__media picture{display:block}
+.nh-hero__photo{width:100%;height:clamp(320px,34vw,460px);object-fit:cover;border-radius:18px;display:block;
+  box-shadow:0 24px 50px -26px rgba(14,46,32,.5)}
+.nh-hero__media .nh-promise{position:absolute;left:clamp(-26px,-2vw,-16px);bottom:-28px;width:min(290px,80%);padding:20px 22px}
+.nh-eyebrow{font:600 13px/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-text);margin:0}
+.nh-hero__title{font-size:clamp(44px,6vw,74px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 0}
+.nh-hero__title span{display:inline}
+.nh-hero__lead{font-size:var(--text-lead);line-height:1.55;color:var(--muted);max-width:32ch;margin:22px 0 0}
+.nh-hero__lead a{color:var(--leaf-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.nh-hero .actions{margin-top:30px}
+.nh-hero__note{font:500 14px var(--font-body);color:var(--muted);margin:26px 0 0}
+
+/* The dark panel: a promise with ticks (Home) or a glance list of options and prices (inner pages). */
+.nh-promise{background:var(--ink);color:var(--white);border-radius:16px;padding:22px 24px;box-shadow:0 18px 38px -20px rgba(14,46,32,.55)}
+.nh-promise__eyebrow{font:600 12px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-light);margin:0}
+.nh-promise__big{font-family:"Fraunces",serif;font-weight:600;font-size:22px;line-height:1.15;margin:8px 0 0}
+.nh-promise__list{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:11px}
+.nh-promise__list li{position:relative;padding-left:28px;font:500 14px var(--font-body);color:#eaf3ee}
+.nh-promise__list li::before{content:"";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.14)}
+.nh-promise__list li::after{content:"";position:absolute;left:6px;top:5px;width:8px;height:5px;border-left:2px solid var(--leaf-light);border-bottom:2px solid var(--leaf-light);transform:rotate(-45deg)}
+.nh-hero__media .nh-glance{width:min(370px,88%)}
+.nh-glance__rows{list-style:none;margin:10px 0 0;padding:0}
+.nh-glance__rows a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16);
+  color:var(--white);text-decoration:none}
+.nh-glance__rows li:first-child a{border-top:0}
+.nh-glance__rows span{font:500 15px var(--font-body);color:#eaf3ee}
+.nh-glance__rows strong{font:600 16px/1.25 "Fraunces",Georgia,serif;text-align:right;max-width:62%}
+.nh-glance__rows a:hover span,.nh-glance__rows a:focus-visible span{text-decoration:underline;text-decoration-color:var(--leaf-light);text-underline-offset:4px}
+.nh-promise :focus-visible{outline:2px solid var(--leaf-light);outline-offset:2px}
+
+/* ---- Trust strip: continues the hero's soft block, divided from the white content below ---- */
+.nh-trust{border-bottom:1px solid var(--rule)}
+.nh-trust__inner{max-width:var(--max);margin-inline:auto;padding:24px var(--gutter);
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
+.nh-trust__label{font:600 14px var(--font-body);color:var(--ink);white-space:nowrap}
+.nh-trust__badges{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:0;padding:0}
+.nh-trust__badges li{font:600 13px var(--font-body);color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:9px 14px}
+
+/* ---- Who looks after what: two cards side by side, ours on soft green ---- */
+.nh-split,.nh-steps,.nh-protect{margin-top:var(--section)}
+.nh-split__groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:var(--head-gap);align-items:start}
+.nh-split__group{border:1px solid var(--rule);border-radius:16px;padding:clamp(22px,2.4vw,32px)}
+.nh-split__group--mint{background:#EAF1EB;border-color:transparent}
+.nh-split__label{font-size:clamp(21px,1.7vw,24px)}
+.nh-split__items{list-style:none;margin:18px 0 0;padding:0}
+.nh-split__items li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.5}
+.nh-split__items svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--leaf-text);stroke-width:2}
+.nh-split__group--mint .nh-split__items li{border-top-color:rgba(20,67,46,.14)}
+.nh-split__note{margin-top:20px;color:var(--muted);max-width:70ch}
+
+/* ---- Steps: a real sequence, plain serif numbers ---- */
+.nh-steps__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:var(--head-gap)}
+.nh-step{border-top:1px solid var(--rule);padding-top:20px}
+.nh-step__no{display:block;font:500 clamp(36px,3.2vw,46px)/1 "Fraunces",Georgia,serif;color:var(--leaf-text)}
+.nh-step__title{font-size:clamp(19px,1.5vw,22px);margin-top:16px}
+.nh-step__text{margin-top:8px;color:var(--muted)}
+.nh-steps__note{margin-top:clamp(28px,3vw,40px);padding:18px 22px;border-radius:12px;background:#EAF1EB;max-width:70ch}
+.nh-steps__note a{color:var(--leaf-text);text-underline-offset:4px}
+
+/* ---- Protections: cards with a plain icon ---- */
+.nh-protect__list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:var(--head-gap)}
+.nh-protect__item{border:1px solid var(--rule);border-radius:16px;padding:24px}
+.nh-protect__icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#EAF1EB;color:var(--leaf-text)}
+.nh-protect__icon svg{width:24px;height:24px}
+.nh-protect__title{font-size:clamp(19px,1.5vw,21px);margin-top:18px}
+.nh-protect__text{margin-top:8px;color:var(--muted);font-size:15.5px;line-height:1.55}
+.nh-protect__text a{color:var(--leaf-text);text-underline-offset:4px}
+
+/* ---- Questions: cleaner disclosure markers ---- */
+body[data-look="new"] .faq__item summary{font-weight:600}
+body[data-look="new"] .faq__item summary::after{border:0;background:#EAF1EB;color:var(--ink);font-family:var(--font-body)}
+
+/* ---- Founder portrait: a rounded photo like the hero, not a framed drawing ---- */
+body[data-look="new"] .people__portrait{border:0;padding:0;background:none}
+body[data-look="new"] .people__portrait img{border-radius:18px;box-shadow:0 24px 50px -26px rgba(14,46,32,.5)}
+body[data-look="new"] .people__portrait figcaption{padding-top:12px}
+
+/* ---- Talk to us: rounded like the other panels ---- */
+body[data-look="new"] .talk__panel{border-radius:20px}
+
+/* ---- Responsive ---- */
+@media (max-width:1100px){
+  .nh-protect__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .nh-hero__inner{grid-template-columns:1fr;gap:28px}
+  .nh-hero__media .nh-promise{position:static;width:auto;margin-top:14px;padding:22px 24px}
+  .nh-steps__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .nh-hero__title{font-size:clamp(38px,11vw,48px)}
+  .nh-hero__photo{height:210px}          /* a tidy landscape strip, not a tall block */
+  .nh-trust{justify-content:flex-start}
+  .nh-split__groups,.nh-steps__list,.nh-protect__list{grid-template-columns:1fr}
+  .nh-steps__list{gap:0}
+  .nh-step{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 0}
+  .nh-step__no{grid-row:span 2;font-size:32px}
+  .nh-step__title{margin-top:0}
+  body[data-look="new"] .talk__panel{border-radius:16px}
+}
+/* Short laptops (13in, landscape iPad): trim the hero so the panel stays above the fold. */
+@media (min-width:981px) and (max-height:820px){
+  .nh-hero__inner{padding-top:20px;padding-bottom:40px}
+  .nh-hero__title{font-size:min(clamp(44px,6vw,74px),8.4vh)}
+  .nh-hero__photo{height:clamp(300px,32vw,420px)}
+  body[data-look="new"] .masthead{padding-top:14px}
+}
+
+/* ---- Talk to us: the page closes on the hero's soft green ----
+   Left: heading, lead, the founder, and the other ways in as plain rows. Right: a white card per team. */
+body[data-look="new"] > main > section.nh-talk{max-width:none;margin-inline:0;padding-inline:0}
+.nh-talk{margin-top:var(--section);background:#EAF1EB;border-top:1px solid var(--rule)}
+body[data-look="new"] main{padding-bottom:0}
+.nh-talk__inner{max-width:var(--max);margin-inline:auto;padding:clamp(48px,6vw,88px) var(--gutter);
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.nh-talk__title{font-size:var(--text-h2);line-height:1.08;margin:0}
+.nh-talk__lead{margin:14px 0 0;font-size:var(--text-lead);line-height:1.55;color:var(--muted);max-width:34ch}
+.nh-talk__person{display:flex;align-items:center;gap:14px;margin-top:28px}
+.nh-talk__person img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block}
+.nh-talk__person p{margin:0;line-height:1.35}
+.nh-talk__person strong{display:block;font:600 16px var(--font-body);color:var(--ink)}
+.nh-talk__person span{font-size:14.5px;color:var(--muted)}
+.nh-talk__rows{list-style:none;margin:28px 0 0;padding:0;max-width:440px}
+.nh-talk__rows li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(20,67,46,.14)}
+.nh-talk__rows small{display:block;font:600 12px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--leaf-text)}
+.nh-talk__rows li > span:last-child{font-size:15.5px;line-height:1.45}
+.nh-talk__rows a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(20,67,46,.3);text-underline-offset:4px;
+  display:inline-block;padding-block:2px}
+.nh-talk__rows a:hover{text-decoration-color:var(--ink)}
+.nh-talk__icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--white);color:var(--leaf-text)}
+.nh-talk__icon svg{width:20px;height:20px}
+.nh-talk__teams{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.nh-team{background:var(--white);border-radius:18px;padding:clamp(24px,2.6vw,36px);box-shadow:0 20px 44px -30px rgba(14,46,32,.45)}
+body[data-look="new"] .nh-team__label{font:600 13px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-text)}
+.nh-team__where{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.nh-team__number{display:inline-block;margin-top:18px;font:600 clamp(30px,3vw,42px)/1.1 "Fraunces",Georgia,serif;
+  letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nh-team__number:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nh-team__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* Two teams: shorter cards, so both sit beside the intro */
+.nh-talk__teams--2 .nh-team__number{margin-top:12px;font-size:clamp(28px,2.4vw,34px)}
+.nh-talk__teams--2 .nh-team__actions{margin-top:16px}
+@media (max-width:980px){
+  .nh-talk__inner{grid-template-columns:1fr}
+  .nh-talk__teams{order:-1}
+  .nh-talk__intro{display:contents}
+  .nh-talk__title{order:-3}.nh-talk__lead{order:-2;margin-top:-18px}
+  .nh-talk__person{margin-top:0}
+  .nh-talk__rows{margin-top:-8px}
+}
+@media (max-width:640px){
+  .nh-team{padding:22px}
+  .nh-team__number{font-size:30px}
+}
+
+/* ---- Guides: publication cards (Home, later Investors and Learn) ---- */
+.nh-guides{margin-top:var(--section)}
+.nh-guides__list{list-style:none;padding:0;margin-top:var(--head-gap);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nh-guide{display:flex;flex-direction:column;height:100%;padding:24px;border:1px solid var(--rule);border-radius:16px;background:var(--white);
+  color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.nh-guide:hover,.nh-guide:focus-visible{border-color:var(--leaf);box-shadow:0 18px 40px -28px rgba(14,46,32,.45);transform:translateY(-2px)}
+.nh-guide__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nh-guide__icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#EAF1EB;color:var(--ink)}
+.nh-guide__icon svg{width:24px;height:24px}
+.nh-guide__where{font:600 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--leaf-text);text-align:right}
+.nh-guide__title{margin-top:28px;font:500 clamp(22px,1.8vw,26px)/1.15 "Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+.nh-guide__line{margin-top:10px;font-size:15px;line-height:1.55;color:var(--muted)}
+.nh-guide__foot{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid var(--rule);margin-bottom:-4px}
+.nh-guide__line{margin-bottom:22px}
+.nh-guide__meta{font-size:13px;color:var(--muted)}
+.nh-guide__go{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#EAF1EB;color:var(--ink);flex:none;transition:background-color .2s,color .2s}
+.nh-guide__go svg{width:18px;height:18px}
+.nh-guide:hover .nh-guide__go,.nh-guide:focus-visible .nh-guide__go{background:var(--ink);color:var(--white)}
+.nh-guides__all{margin-top:24px}
+.nh-guides__all a{display:inline-flex;align-items:center;gap:8px;padding-block:3px;font-weight:600;color:var(--leaf-text);text-decoration:underline;
+  text-decoration-color:var(--rule);text-underline-offset:5px}
+.nh-guides__all a:hover{text-decoration-color:var(--leaf)}
+.nh-guides__all svg{width:18px;height:18px}
+@media (max-width:1100px){.nh-guides__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .nh-guides__list{grid-template-columns:1fr;gap:12px}
+  .nh-guide{padding:20px}
+  .nh-guide__title{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.nh-guide,.nh-guide__go{transition:none}.nh-guide:hover{transform:none}}
+
+/* ---- Listings (Home, Find a home, later Nigeria): no listings yet, so a soft-green panel pointing to
+   Instagram, where they go up first, with the request as the other way in ---- */
+body[data-look="new"] .listings__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(20px,3vw,48px);align-items:center;
+  padding:clamp(24px,3vw,40px);border-radius:20px;background:#EAF1EB}
+body[data-look="new"] .listings__empty{font-size:var(--text-lead);max-width:44ch;margin:0}
+body[data-look="new"] .listings__feeds{grid-column:2;grid-row:1 / span 2;grid-template-columns:1fr;gap:12px}
+body[data-look="new"] .listings__ask{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+body[data-look="new"] .feed{border:0;border-radius:16px;background:var(--white);padding:18px 20px;box-shadow:0 18px 40px -30px rgba(14,46,32,.45)}
+body[data-look="new"] .feed__icon{border:0;border-radius:12px;background:#EAF1EB;color:var(--ink)}
+body[data-look="new"] .feed__label{font:500 22px/1.15 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+body[data-look="new"] .feed__handle{font:600 14px var(--font-body)}
+@media (max-width:860px){
+  body[data-look="new"] .listings__body{grid-template-columns:1fr}
+  body[data-look="new"] .listings__feeds{grid-column:auto;grid-row:auto}
+}
+
+/* ---- Plain header (sheet_parts.plain_hero): pages without a photo, such as the guides, FAQ, privacy and 404.
+   Title and lead on the hero's soft green; an optional white facts card beside them. ---- */
+body[data-look="new"] > main > section.nh-head{max-width:none;margin-inline:0;padding-inline:0;background:#EAF1EB;border-bottom:1px solid var(--rule)}
+.nh-head__inner{max-width:var(--max);margin-inline:auto;padding:clamp(24px,3vw,44px) var(--gutter) clamp(40px,4.5vw,64px)}
+.nh-head--facts .nh-head__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(32px,5vw,80px);align-items:end}
+.nh-head__title{margin-top:16px;font-size:clamp(42px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em}
+.nh-head__copy > .nh-head__title:first-child{margin-top:0}
+.nh-head__lead{margin:20px 0 0;font-size:var(--text-lead);line-height:1.55;color:var(--muted);max-width:52ch}
+.nh-head__facts{background:var(--white);border-radius:16px;padding:22px 24px;box-shadow:0 20px 44px -30px rgba(14,46,32,.45)}
+.nh-head__label{margin:0;font:600 12px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-text)}
+.nh-head__facts dl{margin:8px 0 0}
+.nh-head__facts dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--rule)}
+.nh-head__facts dl div:first-child{border-top:0}
+.nh-head__facts dt{font-size:14px;color:var(--muted)}
+.nh-head__facts dd{margin:0;font:600 15px/1.35 var(--font-body);text-align:right}
+@media (max-width:980px){
+  .nh-head--facts .nh-head__inner{grid-template-columns:1fr;align-items:start;gap:24px}
+}
+@media (max-width:640px){
+  .nh-head__title{font-size:clamp(36px,10vw,46px)}
+}
+.nh-head__lead a{color:var(--leaf-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+/* 404: the Home doors under the plain header */
+body[data-look="new"] > main > .nh-head + .doors{margin-top:var(--section)}

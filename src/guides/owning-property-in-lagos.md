@@ -9,6 +9,7 @@ checked: 15 December 2026
 checked_iso: 2026-12-15
 drawing: bridges:lekki
 next: lagos
+look: new
 ---
 :::key
 - In Lagos you hold a right to occupy land, granted by the state. The Certificate of Occupancy is the main title, and every later sale needs the Governor's Consent.

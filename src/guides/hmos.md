@@ -8,6 +8,7 @@ checked: 15 December 2026
 checked_iso: 2026-12-15
 drawing: plan
 next: consult
+look: new
 ---
 :::key
 - A house is an HMO when three or more people from two or more households share a kitchen, bathroom or toilet.

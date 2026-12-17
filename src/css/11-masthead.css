@@ -1,6 +1,6 @@
 /* Navigation. Desktop: plain links. Phones: the drawing register. */
 .masthead{position:relative;z-index:45;display:flex;align-items:center;gap:32px;padding:var(--edge-y) var(--gutter) 0;max-width:var(--max);margin:0 auto;view-transition-name:masthead}
-.masthead__brand img{--logo-h:46px}
+.masthead__brand img{--logo-h:38px}
 .masthead__nav{margin-left:auto}
 .masthead__nav ul{display:flex;gap:26px;list-style:none;padding:0;font:500 var(--text-sm) var(--font-body)}
 .masthead__nav a{text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
@@ -23,5 +23,5 @@ html.menu-open{overflow:hidden}
   .masthead__nav,.masthead__cta{display:none}
   .masthead__menu{display:block}
 }
-@media (max-width:640px){.masthead__brand img{--logo-h:38px}}
-@media (min-width:1900px){.masthead__brand img{--logo-h:56px}.masthead__nav ul{gap:34px}}
+@media (max-width:640px){.masthead__brand img{--logo-h:32px}}
+@media (min-width:1900px){.masthead__brand img{--logo-h:46px}.masthead__nav ul{gap:34px}}

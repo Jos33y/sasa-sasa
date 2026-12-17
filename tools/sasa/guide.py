@@ -12,6 +12,7 @@ The guide files use a small, plain format, so the studio or Baba can edit the wo
   checked: 15 December 2026             the date every legal point was last checked
   drawing: siteplan                     optional, a module from sasa/drawing
   next: consult                         consult, lagos or landlords: the closing step
+  look: new                             optional: the new house style (no drawing, sheet edge or title block)
   ---
   :::key                                the "in short" box: one line per point
   - A point.
@@ -30,7 +31,8 @@ The guide files use a small, plain format, so the studio or Baba can edit the wo
   - [Name](https://...)
   :::
 
-Styles: src/css/45-learn.css. The "On this page" highlight: src/js/21-toc.js.
+Styles: src/css/45-learn.css (new look: rules under body[data-look="new"] and the gd- header).
+The "On this page" highlight: src/js/21-toc.js.
 """
 import json
 import re
@@ -39,6 +41,7 @@ from html import escape
 from . import drawing
 from .config import DATA, SITE, SRC
 from .icons import icon
+from .sheet_parts import plain_hero
 
 GUIDES_DIR = SRC / "guides"
 WORDS_PER_MINUTE = 220
@@ -183,6 +186,19 @@ def in_short_box(key_points):
             "<ul>" + "".join(f"<li>{icon('check')}<span>{k}</span></li>" for k in key_points) + "</ul></aside>")
 
 
+def summary(key):
+    """(minutes to read, checked date as "15 Dec 2026") for one guide, or None if the guide is not written yet.
+    Shared by the guide page and the guide cards, so both always agree."""
+    path = GUIDES_DIR / f"{key}.md"
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8")
+    meta, _ = parse(text)
+    checked = meta.get("checked", "").split()
+    short = " ".join(checked[:1] + [w[:3] for w in checked[1:2]] + checked[2:]) if len(checked) == 3 else " ".join(checked)
+    return max(1, round(_words(text) / WORDS_PER_MINUTE)), short
+
+
 def build(key):
     """Returns (page meta, page body) for one guide."""
     text = (GUIDES_DIR / f"{key}.md").read_text(encoding="utf-8")
@@ -190,21 +206,27 @@ def build(key):
     if meta.get("key") != key:
         raise SystemExit(f"guide {key}.md: its key line says {meta.get('key')!r}")
     listing = {g["key"]: g for g in json.loads((DATA / "guides.json").read_text(encoding="utf-8"))["guides"]}[key]
-    minutes = max(1, round(_words(text) / WORDS_PER_MINUTE))
+    minutes = summary(key)[0]
 
     key_points, sources, toc, html = sections(blocks)
+    new = meta.get("look") == "new"
 
     art = (f'<div class="guide-hero__art drafting-grid">{drawing.build(meta["drawing"])}</div>'
-           if meta.get("drawing") else "")
+           if meta.get("drawing") and not new else "")
     facts = [("For", meta["for"]), ("Applies to", meta["applies"]), ("Reading time", f"About {minutes} minutes"),
              ("Checked", meta["checked"])]
     facts_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
-    hero = (f'<section class="guide-hero{" guide-hero--art" if art else ""}" aria-labelledby="guide-title">'
-            f'<div class="guide-hero__copy"><nav class="crumbs" aria-label="Breadcrumb"><ol>'
-            f'<li><a href="/learn/">Learn</a></li><li aria-current="page">{escape(meta["title"])}</li></ol></nav>'
-            f'<h1 class="guide-hero__title" id="guide-title">{escape(meta["title"])}</h1>'
-            f'<p class="guide-hero__lead">{_inline(meta["lead"])}</p>'
-            f'<dl class="guide-hero__facts">{facts_html}</dl></div>{art}</section>')
+    if new:
+        # New look: no drawing. Title and lead on the soft green, the facts in a white card beside them.
+        hero = plain_hero("guide-title", meta["title"], _inline(meta["lead"]), [("/learn/", "Learn"), ("", meta["title"])],
+                          ("About this guide", facts))
+    else:
+        hero = (f'<section class="guide-hero{" guide-hero--art" if art else ""}" aria-labelledby="guide-title">'
+                f'<div class="guide-hero__copy"><nav class="crumbs" aria-label="Breadcrumb"><ol>'
+                f'<li><a href="/learn/">Learn</a></li><li aria-current="page">{escape(meta["title"])}</li></ol></nav>'
+                f'<h1 class="guide-hero__title" id="guide-title">{escape(meta["title"])}</h1>'
+                f'<p class="guide-hero__lead">{_inline(meta["lead"])}</p>'
+                f'<dl class="guide-hero__facts">{facts_html}</dl></div>{art}</section>')
 
     in_short = in_short_box(key_points)
     toc_html = toc_nav(toc)
@@ -226,13 +248,15 @@ def build(key):
     # Breadcrumbs (Home > Learn > guide) come from layout.py, like every other page.
     ld = f'<script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script>'
 
-    body = (f'{hero}<div class="title-block-row">{{{{title_block:learn:status=Guide}}}}</div>{{{{sheet_edge}}}}'
+    drafting = "" if new else '<div class="title-block-row">{{title_block:learn:status=Guide}}</div>{{sheet_edge}}'
+    body = (f'{hero}{drafting}'
             f'<div class="guide">{in_short}{toc_html}<article class="guide__body">{html}</article>{src_html}</div>'
             f'{next_html}{ld}')
     # seo_title (optional in the guide header) keeps the search title near 60 characters.
     search_title = meta.get("seo_title") or f'{meta["title"]}: a guide for {meta["applies"]}'
     page_meta = {"path": listing["path"], "sheet": "learn", "description": listing["line"],
-                 "title": f'{search_title} | {SITE["name"]}', "og_type": "article", "modified": meta.get("checked_iso", "")}
+                 "title": f'{search_title} | {SITE["name"]}', "og_type": "article", "modified": meta.get("checked_iso", ""),
+                 "look": meta.get("look", "")}
     return page_meta, body
 
 

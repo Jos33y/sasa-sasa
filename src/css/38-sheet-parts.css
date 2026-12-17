@@ -101,3 +101,7 @@
 }
 @media (min-width:641px) and (max-width:980px){.split__lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.sx-zone{opacity:1;animation:none}}
+
+/* Drawing labels that carry the subject (site plan on Investors). Moved from 41-rent.css in s44. */
+.sx-label .sx-label--strong{fill:var(--ink);font-weight:600}
+.sp-hatch{fill:none;stroke:var(--rule);stroke-width:1}

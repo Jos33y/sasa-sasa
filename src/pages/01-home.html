@@ -3,39 +3,73 @@ path: /
 title: SASA Properties: letting agents in Cardiff, Bristol and Lagos
 description: Your Property, Our Priority. Guaranteed rent, full management and lettings across Cardiff, Newport, Bristol and South Wales, with property services in Lagos.
 sheet: home
+look: new
 -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <div class="hero__main">
-      <h1 id="hero-title" class="hero__title"><span>Your Property,</span> <span>Our Priority.</span></h1>
+<section class="nh-hero" aria-labelledby="hero-title">
+  <div class="nh-hero__inner">
+    <div class="nh-hero__copy">
+      <p class="nh-eyebrow">Letting agents in Cardiff, Bristol and Lagos</p>
+      <h1 id="hero-title" class="nh-hero__title"><span>Your property,</span> <span>our priority</span></h1>
+      <p class="nh-hero__lead">Guaranteed rent and full management for landlords, <a href="/find-a-home/">homes to rent</a> for tenants, and trusted care for owners letting from abroad.</p>
       <div class="actions">
-        <a class="btn btn--solid" href="{{wa:uk}}" data-wa="uk">Message us on WhatsApp</a>
-        <a class="btn btn--line" href="/uk-services/">See landlord services</a>
+        <a class="btn btn--solid" href="/uk-services/">For landlords</a>
+        <a class="btn btn--line" href="/find-a-home/">Find a home</a>
       </div>
+      <p class="nh-hero__note">Licensed by Rent Smart Wales, members of the Property Redress Scheme.</p>
     </div>
-    <div class="hero__side">
-      <p class="hero__lead">Guaranteed rent and management for landlords, and <a href="/find-a-home/">homes to rent</a> for tenants, across South Wales, Bristol and Lagos.</p>
-      {{founder}}
+    <div class="nh-hero__media">
+      <picture>
+        <source srcset="/assets/img/photos/hero-terrace.webp" type="image/webp">
+        <img class="nh-hero__photo" src="/assets/img/photos/hero-terrace.jpg" alt="A row of terraced houses on a South Wales street" width="1320" height="880">
+      </picture>
+      <aside class="nh-promise" aria-label="Guaranteed rent">
+        <p class="nh-promise__eyebrow">Guaranteed rent</p>
+        <p class="nh-promise__big">Paid every month, on time</p>
+        <ul class="nh-promise__list">
+          <li>Rent collected and paid to you</li>
+          <li>No agency set-up fees</li>
+        </ul>
+      </aside>
     </div>
   </div>
-  <div class="hero__drawing drafting-grid plays" id="hero-drawing">
-    {{drawing:terrace}}
-    {{ledger}}
-  </div>
-  <div class="title-block-row">{{title_block:home:status=For letting:replay}}</div>
 </section>
-{{sheet_edge}}
+
+{{trust_strip:home}}
+
+<section class="nh-numbers" aria-label="SASA Properties at a glance">
+  <div class="nh-stat"><span class="nh-stat__k">2020</span><span class="nh-stat__l">Letting and managing since</span></div>
+  <div class="nh-stat"><span class="nh-stat__k">10%</span><span class="nh-stat__l">Full management, no set-up fees</span></div>
+  <div class="nh-stat"><span class="nh-stat__k">3</span><span class="nh-stat__l">Regions: South Wales, Bristol and Lagos</span></div>
+  <div class="nh-stat"><span class="nh-stat__k">7</span><span class="nh-stat__l">Accreditations and memberships</span></div>
+</section>
 
 {{audiences:B}}
 
-{{story:C}}
+<section class="nh-gr" aria-labelledby="nh-gr-title">
+  <div class="nh-gr__text">
+    <p class="nh-eyebrow">For landlords</p>
+    <h2 id="nh-gr-title" class="nh-gr__title">Guaranteed rent, with none of the worry</h2>
+    <ul class="nh-gr__points">
+      <li>One fixed rent, paid every month, whether the property is let or empty</li>
+      <li>Council tax, energy, water and broadband covered on guaranteed rent</li>
+      <li>Repairs and tenants handled by us, start to finish</li>
+      <li>Full management also available at 10% of the monthly rent</li>
+    </ul>
+    <a class="btn btn--solid" href="{{wa:uk}}" data-wa="uk">Talk about guaranteed rent</a>
+  </div>
+  <div class="nh-gr__card">
+    <div class="nh-gr__row"><span>Full management</span><strong>10%</strong></div>
+    <div class="nh-gr__row"><span>Let only</span><strong>40%<small>first month</small></strong></div>
+    <div class="nh-gr__row"><span>Set-up fees</span><strong>None</strong></div>
+  </div>
+</section>
 
 {{areas:D}}
+
+{{listings:G}}
 
 {{founder_section:E}}
 
 {{guides:F}}
-
-{{listings:G}}
 
 {{talk:H|faq}}

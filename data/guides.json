@@ -8,6 +8,7 @@
   "guides": [
     {
       "key": "rent-to-rent",
+      "icon": "key-flat",
       "title": "Rent to rent",
       "path": "/learn/rent-to-rent/",
       "line": "How renting a property to let it out works, what the owner must agree to in writing, and the licensing rules in Wales.",
@@ -15,6 +16,7 @@
     },
     {
       "key": "hmos",
+      "icon": "users",
       "title": "HMOs",
       "path": "/learn/hmos/",
       "line": "When a shared house counts as an HMO, which licence it needs, and the safety standards that come with it.",
@@ -22,6 +24,7 @@
     },
     {
       "key": "serviced-accommodation",
+      "icon": "calendar",
       "title": "Serviced accommodation",
       "path": "/learn/serviced-accommodation/",
       "line": "How short stays compare with long lets, and the planning, tax and licensing points to check before you start.",
@@ -29,6 +32,7 @@
     },
     {
       "key": "owning-property-in-lagos",
+      "icon": "licence",
       "title": "Owning property in Lagos",
       "path": "/learn/owning-property-in-lagos/",
       "line": "Buying or letting in Lagos from abroad: the title documents to check, and how management works when you are not there.",

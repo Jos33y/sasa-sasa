@@ -139,14 +139,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $secret !== '') {
 if (!signed_in($secret)) {
     http_response_code($secret === '' ? 503 : 200);
     page_start('Website status', 'st--signin');
-    // A sheet from the same drawing set: the frame and grid references round the page, the sign-in in a glass panel.
-    $cols = '<span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>';
-    echo '<div class="frame" aria-hidden="true"></div>'
-        . '<div class="sheet-edge sheet-edge--top" aria-hidden="true">' . $cols . '</div>'
-        . '<div class="sheet-edge sheet-edge--bottom" aria-hidden="true">' . $cols . '</div>'
-        . '<main class="st-signin"><div class="st-signin__panel">'
+    // The new look: the site's soft green, the sign-in in one white card, centred.
+    echo '<main class="st-signin"><div class="st-signin__panel">'
         . '<img class="st-signin__logo logo-edge" src="/assets/img/sasa-horizontal-colour.svg" alt="SASA Properties" width="148" height="60">'
-        . '<h1 class="st-signin__title">Website status.</h1>';
+        . '<h1 class="st-signin__title">Website status</h1>';
     if ($secret === '') {
         echo '<p class="st-signin__lead">This page is not set up yet. Add the status password to the website settings file (DEPLOY.md, Status page).</p>';
     } else {
@@ -271,7 +267,7 @@ foreach (RANGES as $r) {
 echo '</nav><form method="post" action="/status/" class="st-bar__out"><input type="hidden" name="token" value="' . h(form_token($secret)) . '">'
     . '<button class="st-bar__signout" type="submit" name="signout" value="1">Sign out</button></form></header>';
 
-echo '<main class="st-main"><div class="st-head"><h1 class="st-title">Website status.</h1>'
+echo '<main class="st-main"><div class="st-head"><h1 class="st-title">Website status</h1>'
     . '<p class="st-lead">The last ' . $days . ' days, ' . h($rangeText) . '. Counted without cookies; nobody is identified.</p></div>';
 
 if (!$store) {
@@ -279,7 +275,7 @@ if (!$store) {
 }
 
 // A. Enquiries: what the website is for.
-echo '<section class="st-sec st-enq" aria-labelledby="st-enq-title"><div class="st-sec__head"><span class="callout" aria-hidden="true">A</span>'
+echo '<section class="st-sec st-enq" aria-labelledby="st-enq-title"><div class="st-sec__head">'
     . '<h2 id="st-enq-title">Enquiries</h2></div><div class="st-enq__grid"><div class="st-hero">'
     . '<p class="st-hero__value">' . n($enquiries) . '</p><p class="st-hero__label">taps on WhatsApp, call, email and booking, and requests sent</p>'
     . change($enquiries, $prevEnquiries, $days) . '</div>';
@@ -297,7 +293,7 @@ echo '<p class="st-also">Also counted: ' . implode(', ', $others) . '</p></div><
 
 // B. Visitors over time.
 $perVisitor = $visitors > 0 ? number_format($views / $visitors, 1) : '0';
-echo '<section class="st-sec st-visits" aria-labelledby="st-vis-title"><div class="st-sec__head"><span class="callout" aria-hidden="true">B</span>'
+echo '<section class="st-sec st-visits" aria-labelledby="st-vis-title"><div class="st-sec__head">'
     . '<h2 id="st-vis-title">Visitors</h2></div>'
     . '<dl class="st-figures"><div><dt>Visitors</dt><dd>' . n($visitors) . change($visitors, $prev['visitors'], $days) . '</dd></div>'
     . '<div><dt>Page views</dt><dd>' . n($views) . change($views, $prev['views'], $days) . '</dd></div>'
@@ -313,7 +309,7 @@ echo '</tbody></table></div></figure>'
 
 // C. Pages.
 arsort($sum['pages']);
-echo '<section class="st-sec st-pages" aria-labelledby="st-pages-title"><div class="st-sec__head"><span class="callout" aria-hidden="true">C</span>'
+echo '<section class="st-sec st-pages" aria-labelledby="st-pages-title"><div class="st-sec__head">'
     . '<h2 id="st-pages-title">Pages</h2></div>';
 if (!$sum['pages']) {
     echo '<p class="st-none">Nothing counted yet.</p>';
@@ -331,7 +327,7 @@ if (!$sum['pages']) {
 echo '</section>';
 
 // D. Where visitors come from.
-echo '<section class="st-sec st-from" aria-labelledby="st-from-title"><div class="st-sec__head"><span class="callout" aria-hidden="true">D</span>'
+echo '<section class="st-sec st-from" aria-labelledby="st-from-title"><div class="st-sec__head">'
     . '<h2 id="st-from-title">Where visitors come from</h2></div><div class="st-from__grid">'
     . '<div><h3 class="st-sub">Arrived from</h3>' . bars(ranked($sum['sources'], SOURCES), $visitors, 'Arrived from', 'visitors') . '</div>'
     . '<div><h3 class="st-sub">Country</h3>' . bars(ranked($sum['regions'], REGIONS), $visitors, 'Country', 'visitors') . '</div>'
@@ -342,7 +338,6 @@ if ($empty) {
     echo '<p class="st-empty">Nothing has been counted in this period yet. Counting starts with the first visit after the website goes live.</p>';
 }
 
-echo '<footer class="st-foot"><table class="title-block st-foot__block"><tr><td colspan="2"><small>Project</small><b>SASA Properties</b></td><td><small>Sheet</small><b>Status</b></td></tr>'
-    . '<tr><td><small>Drawing</small><b>Record of visits</b></td><td><small>Period</small><b>' . $days . ' days</b></td><td><small>Issued</small><b>' . h($today->format('j M Y')) . '</b></td></tr></table></footer></main>';
+echo '</main>';
 echo '<script type="application/json" id="st-data">' . json_encode($series, JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'
     . '<script src="' . asset('status.js') . '" defer></script></body></html>';
